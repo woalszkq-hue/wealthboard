@@ -665,163 +665,744 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
 <script>
 const STORAGE_KEY = "fp_pro_v2";
 const SEED_DATA = {
-  baseMonth: "2026-12",
-  closeMonth: "2027-01",
-  krBuy: 23000000,
-  annDiv: 1380000,
-  groups: [
+  "baseMonth": "2026-12",
+  "closeMonth": "2027-01",
+  "krBuy": 70000000,
+  "annDiv": 4200000,
+  "groups": [
     {
-      id: "self_cash", icon: "💵", title: "본인 현금성", kind: "asset", color: "#38bdf8",
-      items: [
-        { id: "c1", name: "입출금 계좌", val: 3500000 },
-        { id: "c2", name: "예/적금 (정기예금)", val: 18000000 },
-        { id: "c3", name: "자유적금", val: 4800000 },
-        { id: "c4", name: "비상금 CMA/예금", val: 25000000 },
-        { id: "c5", name: "전세/월세 보증금", val: 5000000 },
-        { id: "c6", name: "주택청약 예치금", val: 2400000 }
+      "id": "self_cash",
+      "icon": "💵",
+      "title": "본인 현금성",
+      "kind": "asset",
+      "color": "#38bdf8",
+      "items": [
+        {
+          "id": "c1",
+          "name": "입출금 계좌",
+          "val": 6000000
+        },
+        {
+          "id": "c2",
+          "name": "예/적금 (정기예금)",
+          "val": 20000000
+        },
+        {
+          "id": "c3",
+          "name": "자유적금",
+          "val": 9000000
+        },
+        {
+          "id": "c4",
+          "name": "비상금 CMA/예금",
+          "val": 75000000
+        },
+        {
+          "id": "c5",
+          "name": "전세/월세 보증금",
+          "val": 5000000
+        },
+        {
+          "id": "c6",
+          "name": "주택청약 예치금",
+          "val": 3000000
+        }
       ]
     },
     {
-      id: "spouse_cash", icon: "🏦", title: "배우자 현금성", kind: "asset", color: "#34d399",
-      items: [
-        { id: "s1", name: "주택청약 (+10)", val: 4200000 },
-        { id: "s2", name: "정기적금 (+50)", val: 6000000 }
+      "id": "spouse_cash",
+      "icon": "🏦",
+      "title": "배우자 현금성",
+      "kind": "asset",
+      "color": "#34d399",
+      "items": [
+        {
+          "id": "s1",
+          "name": "주택청약 (+10)",
+          "val": 7000000
+        },
+        {
+          "id": "s2",
+          "name": "정기적금 (+50)",
+          "val": 18000000
+        }
       ]
     },
     {
-      id: "dividend", icon: "📈", title: "배당주 (증권사)", kind: "asset", color: "#f59e0b",
-      items: [
-        { id: "d1", name: "본인 ISA/배당주", val: 22500000 },
-        { id: "d2", name: "배우자 배당주", val: 5000000 }
+      "id": "dividend",
+      "icon": "📈",
+      "title": "배당주 (증권사)",
+      "kind": "asset",
+      "color": "#f59e0b",
+      "items": [
+        {
+          "id": "d1",
+          "name": "본인 ISA/배당주",
+          "val": 66000000
+        },
+        {
+          "id": "d2",
+          "name": "배우자 배당주",
+          "val": 18000000
+        }
       ]
     },
     {
-      id: "safe", icon: "🛡️", title: "안전자산 (달러·금·채권)", kind: "asset", color: "#a78bfa",
-      items: [
-        { id: "a1", name: "달러 RP", val: 3000000 },
-        { id: "a2", name: "미국채 ETF", val: 4500000 },
-        { id: "a3", name: "엔화 RP", val: 2000000 },
-        { id: "a4", name: "금 현물", val: 6000000 },
-        { id: "a5", name: "리츠 미국부동산", val: 1500000 },
-        { id: "a6", name: "예수금", val: 500000 }
+      "id": "safe",
+      "icon": "🛡️",
+      "title": "안전자산 (달러·금·채권)",
+      "kind": "asset",
+      "color": "#a78bfa",
+      "items": [
+        {
+          "id": "a1",
+          "name": "달러 RP",
+          "val": 16000000
+        },
+        {
+          "id": "a2",
+          "name": "미국채 ETF",
+          "val": 8000000
+        },
+        {
+          "id": "a3",
+          "name": "엔화 RP",
+          "val": 11000000
+        },
+        {
+          "id": "a4",
+          "name": "금 현물",
+          "val": 30000000
+        },
+        {
+          "id": "a5",
+          "name": "리츠 미국부동산",
+          "val": 14000000
+        },
+        {
+          "id": "a6",
+          "name": "예수금",
+          "val": 2000000
+        }
       ]
     },
     {
-      id: "coin", icon: "🪙", title: "코인 (가상자산)", kind: "asset", color: "#22d3ee",
-      items: [
-        { id: "k1", name: "비트/알트 총평가", val: 4200000 },
-        { id: "k2", name: "예수금", val: 300000 }
+      "id": "coin",
+      "icon": "🪙",
+      "title": "코인 (가상자산)",
+      "kind": "asset",
+      "color": "#22d3ee",
+      "items": [
+        {
+          "id": "k1",
+          "name": "비트/알트 총평가",
+          "val": 17000000
+        },
+        {
+          "id": "k2",
+          "name": "예수금",
+          "val": 2000000
+        }
       ]
     },
     {
-      id: "pension", icon: "🌱", title: "연금자산·보장성보험", kind: "asset", color: "#14b8a6",
-      items: [
-        { id: "p1", name: "연금저축/IRP 합계", val: 8400000 }
+      "id": "pension",
+      "icon": "🌱",
+      "title": "연금자산·보장성보험",
+      "kind": "asset",
+      "color": "#14b8a6",
+      "items": [
+        {
+          "id": "p1",
+          "name": "연금저축/IRP 합계",
+          "val": 22000000
+        }
       ]
     },
     {
-      id: "tangible", icon: "🏠", title: "유형 (변동) 자산", kind: "tangible", color: "#94a3b8",
-      items: [
-        { id: "t1", name: "차량 (중고 시세)", val: 24000000 },
-        { id: "t2", name: "부동산 지분", val: 0 },
-        { id: "t3", name: "실물 골드바", val: 1000000 }
+      "id": "tangible",
+      "icon": "🏠",
+      "title": "유형 (변동) 자산",
+      "kind": "tangible",
+      "color": "#94a3b8",
+      "items": [
+        {
+          "id": "t1",
+          "name": "차량 (중고 시세)",
+          "val": 22000000
+        },
+        {
+          "id": "t2",
+          "name": "부동산 지분",
+          "val": 0
+        },
+        {
+          "id": "t3",
+          "name": "실물 골드바",
+          "val": 3000000
+        }
       ]
     },
     {
-      id: "debt_short", icon: "💳", title: "유동부채", kind: "debt_s", color: "#f87171",
-      items: [
-        { id: "ls1", name: "마이너스통장", val: 0 },
-        { id: "ls2", name: "신용카드 미결제", val: 1200000 }
+      "id": "debt_short",
+      "icon": "💳",
+      "title": "유동부채",
+      "kind": "debt_s",
+      "color": "#f87171",
+      "items": [
+        {
+          "id": "ls1",
+          "name": "마이너스통장",
+          "val": 5000000
+        },
+        {
+          "id": "ls2",
+          "name": "신용카드 미결제",
+          "val": 0
+        }
       ]
     },
     {
-      id: "debt_long", icon: "🏦", title: "비유동부채", kind: "debt_l", color: "#ef4444",
-      items: [
-        { id: "ll1", name: "주택담보대출", val: 0 },
-        { id: "ll2", name: "신용대출", val: 0 },
-        { id: "ll3", name: "차량할부금", val: 8500000 }
+      "id": "debt_long",
+      "icon": "🏦",
+      "title": "비유동부채",
+      "kind": "debt_l",
+      "color": "#ef4444",
+      "items": [
+        {
+          "id": "ll1",
+          "name": "주택담보대출",
+          "val": 0
+        },
+        {
+          "id": "ll2",
+          "name": "신용대출",
+          "val": 0
+        },
+        {
+          "id": "ll3",
+          "name": "차량할부금",
+          "val": 22000000
+        }
       ]
     }
   ],
-  plans: [
-    { id: "pl1", done: false, asset: "달러", step: "1차 매수", price: "1,320원", weight: 40, amt: "200만 환전" },
-    { id: "pl2", done: false, asset: "달러", step: "2차 매수", price: "1,300원", weight: 60, amt: "300만 환전" },
-    { id: "pl3", done: false, asset: "금", step: "1차 매수", price: "2,800달러", weight: 50, amt: "500만" },
-    { id: "pl4", done: false, asset: "금", step: "2차 매수", price: "2,600달러", weight: 50, amt: "500만" },
-    { id: "pl5", done: false, asset: "코인", step: "비트코인 1차 매수", price: "42,000달러", weight: 40, amt: "300만" },
-    { id: "pl6", done: false, asset: "코인", step: "비트코인 2차 매수", price: "37,000달러", weight: 60, amt: "400만" },
-    { id: "pl7", done: false, asset: "엔화", step: "1차 매수", price: "8.0원", weight: 100, amt: "200만 환전" }
+  "plans": [
+    {
+      "id": "pl1",
+      "done": false,
+      "asset": "달러",
+      "step": "달러 1차 매수",
+      "price": "1,320원",
+      "amt": "500만 환전"
+    },
+    {
+      "id": "pl2",
+      "done": false,
+      "asset": "달러",
+      "step": "달러 2차 매수",
+      "price": "1,300원",
+      "amt": "700만 환전"
+    },
+    {
+      "id": "pl3",
+      "done": false,
+      "asset": "엔화",
+      "step": "엔화 1차 매수",
+      "price": "8.0원",
+      "amt": "300만 환전"
+    },
+    {
+      "id": "pl4",
+      "done": false,
+      "asset": "금",
+      "step": "금현물 1차 매수",
+      "price": "2,800달러",
+      "amt": "500만"
+    },
+    {
+      "id": "pl5",
+      "done": false,
+      "asset": "코인",
+      "step": "비트코인 1차 매수",
+      "price": "42,000달러",
+      "amt": "400만"
+    }
   ],
-  memo: [
-    "원화: 비상금 CMA 최소 2,500만 원 상시 유지",
-    "배당: 월 적립식 ISA 매수 후 배당금 전액 재투자",
-    "골드: 금 비중 10% 초과 시 초과분 매도 → ETF 리밸런싱",
-    "달러·엔화: 목표 환율 구간 진입 시 분할 환전",
-    "리츠: 미국 부동산 리츠 ETF 비중 5%까지 분할 매수",
-    "코인: 전체 순 현금자본의 5% 이내로 비중 제한",
-    "ISA: 연 배당 비과세/분리과세 한도 활용 후 만기 전략 점검"
-  ].join("\n"),
-  annual: [
-    { ym:"2026-01", jc:42000000, sc:4500000, div:14000000, coin:2000000, safe:11000000, pen:6000000, tan:28000000, ds:1000000, dl:12000000, plan:80000000, krBuy:12000000, annDiv:720000 },
-    { ym:"2026-02", jc:43200000, sc:5100000, div:15200000, coin:2400000, safe:11500000, pen:6200000, tan:27800000, ds:900000, dl:11700000, plan:82500000, krBuy:13000000, annDiv:780000 },
-    { ym:"2026-03", jc:44500000, sc:5700000, div:16500000, coin:2800000, safe:12000000, pen:6400000, tan:27500000, ds:1100000, dl:11400000, plan:85000000, krBuy:14000000, annDiv:840000 },
-    { ym:"2026-04", jc:45800000, sc:6300000, div:17800000, coin:3100000, safe:12600000, pen:6600000, tan:27200000, ds:1000000, dl:11100000, plan:87500000, krBuy:15000000, annDiv:900000 },
-    { ym:"2026-05", jc:47000000, sc:6900000, div:19000000, coin:3300000, safe:13200000, pen:6800000, tan:26900000, ds:800000, dl:10800000, plan:90000000, krBuy:16000000, annDiv:960000 },
-    { ym:"2026-06", jc:48200000, sc:7500000, div:20300000, coin:3600000, safe:13900000, pen:7000000, tan:26600000, ds:1000000, dl:10500000, plan:92500000, krBuy:17000000, annDiv:1020000 },
-    { ym:"2026-07", jc:49500000, sc:8000000, div:21500000, coin:3800000, safe:14600000, pen:7200000, tan:26300000, ds:900000, dl:10200000, plan:95000000, krBuy:18000000, annDiv:1080000 },
-    { ym:"2026-08", jc:50800000, sc:8500000, div:22800000, coin:3900000, safe:15200000, pen:7450000, tan:26000000, ds:1100000, dl:9900000, plan:97500000, krBuy:19000000, annDiv:1140000 },
-    { ym:"2026-09", jc:52000000, sc:9000000, div:24000000, coin:4000000, safe:15800000, pen:7700000, tan:25700000, ds:1000000, dl:9500000, plan:100000000, krBuy:20000000, annDiv:1200000 },
-    { ym:"2026-10", jc:53500000, sc:9400000, div:25200000, coin:4100000, safe:16400000, pen:7950000, tan:25400000, ds:1000000, dl:9200000, plan:102500000, krBuy:21000000, annDiv:1260000 },
-    { ym:"2026-11", jc:55100000, sc:9800000, div:26400000, coin:4300000, safe:17000000, pen:8200000, tan:25200000, ds:1100000, dl:8800000, plan:105000000, krBuy:22000000, annDiv:1320000 },
-    { ym:"2026-12", jc:58700000, sc:10200000, div:27500000, coin:4500000, safe:17500000, pen:8400000, tan:25000000, ds:1200000, dl:8500000, plan:108000000, krBuy:23000000, annDiv:1380000 }
+  "memo": "원화: 비상금 CMA 25% 기준(7,500만 원대) 상시 유지\n배당: 월 적립식 ISA 매수 후 배당금 전액 재투자 (기준 25%)\n골드: 금 현물·골드바 합산 비중 10% 구간 유지\n달러·엔화: 목표 환율 구간 진입 시 분할 환전 (기준 7%·3%)\n리츠: 미국 부동산 리츠 ETF 비중 5%까지 분할 매수\n코인: 비트코인 중심 분할 매수, 기준 비중 5% 내외 관리\nISA: 연 배당 비과세/분리과세 한도 활용 후 만기 전략 점검",
+  "annual": [
+    {
+      "ym": "2026-01",
+      "jc": 96000000,
+      "sc": 16000000,
+      "div": 62000000,
+      "coin": 12000000,
+      "safe": 60000000,
+      "pen": 15000000,
+      "tan": 27000000,
+      "ds": 6000000,
+      "dl": 27000000,
+      "plan": 250000000,
+      "krBuy": 50000000,
+      "annDiv": 3000000
+    },
+    {
+      "ym": "2026-02",
+      "jc": 98000000,
+      "sc": 16800000,
+      "div": 64000000,
+      "coin": 12700000,
+      "safe": 61900000,
+      "pen": 15600000,
+      "tan": 26800000,
+      "ds": 5800000,
+      "dl": 26600000,
+      "plan": 257000000,
+      "krBuy": 51800000,
+      "annDiv": 3108000
+    },
+    {
+      "ym": "2026-03",
+      "jc": 100000000,
+      "sc": 17600000,
+      "div": 66000000,
+      "coin": 13400000,
+      "safe": 63800000,
+      "pen": 16200000,
+      "tan": 26600000,
+      "ds": 5900000,
+      "dl": 26200000,
+      "plan": 264000000,
+      "krBuy": 53600000,
+      "annDiv": 3216000
+    },
+    {
+      "ym": "2026-04",
+      "jc": 102000000,
+      "sc": 18400000,
+      "div": 68000000,
+      "coin": 14000000,
+      "safe": 65700000,
+      "pen": 16800000,
+      "tan": 26400000,
+      "ds": 5600000,
+      "dl": 25800000,
+      "plan": 271000000,
+      "krBuy": 55400000,
+      "annDiv": 3324000
+    },
+    {
+      "ym": "2026-05",
+      "jc": 104000000,
+      "sc": 19200000,
+      "div": 70000000,
+      "coin": 14700000,
+      "safe": 67600000,
+      "pen": 17400000,
+      "tan": 26200000,
+      "ds": 5500000,
+      "dl": 25400000,
+      "plan": 278000000,
+      "krBuy": 57200000,
+      "annDiv": 3432000
+    },
+    {
+      "ym": "2026-06",
+      "jc": 106000000,
+      "sc": 20000000,
+      "div": 72000000,
+      "coin": 15300000,
+      "safe": 69500000,
+      "pen": 18100000,
+      "tan": 26000000,
+      "ds": 5700000,
+      "dl": 25000000,
+      "plan": 285000000,
+      "krBuy": 59000000,
+      "annDiv": 3540000
+    },
+    {
+      "ym": "2026-07",
+      "jc": 108000000,
+      "sc": 20900000,
+      "div": 74000000,
+      "coin": 16000000,
+      "safe": 71400000,
+      "pen": 18700000,
+      "tan": 25800000,
+      "ds": 5400000,
+      "dl": 24600000,
+      "plan": 292000000,
+      "krBuy": 60800000,
+      "annDiv": 3648000
+    },
+    {
+      "ym": "2026-08",
+      "jc": 110000000,
+      "sc": 21700000,
+      "div": 76000000,
+      "coin": 16600000,
+      "safe": 73300000,
+      "pen": 19400000,
+      "tan": 25600000,
+      "ds": 5300000,
+      "dl": 24100000,
+      "plan": 299000000,
+      "krBuy": 62600000,
+      "annDiv": 3756000
+    },
+    {
+      "ym": "2026-09",
+      "jc": 112000000,
+      "sc": 22500000,
+      "div": 78000000,
+      "coin": 17200000,
+      "safe": 75200000,
+      "pen": 20000000,
+      "tan": 25400000,
+      "ds": 5200000,
+      "dl": 23600000,
+      "plan": 306000000,
+      "krBuy": 64400000,
+      "annDiv": 3864000
+    },
+    {
+      "ym": "2026-10",
+      "jc": 114000000,
+      "sc": 23300000,
+      "div": 80000000,
+      "coin": 17800000,
+      "safe": 77100000,
+      "pen": 20700000,
+      "tan": 25300000,
+      "ds": 5100000,
+      "dl": 23100000,
+      "plan": 313000000,
+      "krBuy": 66200000,
+      "annDiv": 3972000
+    },
+    {
+      "ym": "2026-11",
+      "jc": 116000000,
+      "sc": 24100000,
+      "div": 82000000,
+      "coin": 18400000,
+      "safe": 79000000,
+      "pen": 21300000,
+      "tan": 25100000,
+      "ds": 5100000,
+      "dl": 22500000,
+      "plan": 320000000,
+      "krBuy": 68100000,
+      "annDiv": 4086000
+    },
+    {
+      "ym": "2026-12",
+      "jc": 118000000,
+      "sc": 25000000,
+      "div": 84000000,
+      "coin": 19000000,
+      "safe": 81000000,
+      "pen": 22000000,
+      "tan": 25000000,
+      "ds": 5000000,
+      "dl": 22000000,
+      "plan": 327000000,
+      "krBuy": 70000000,
+      "annDiv": 4200000
+    }
   ],
-  expAccounts: [
-    { id: "acc1", name: "본인 주거래 통장", main: true, items: [
-      { id:"e1", day:"10일", name:"실손·종합보험", cat:"보험비", note:"예시 항목", val:120000 },
-      { id:"e2", day:"10일", name:"하이패스·교통", cat:"가계비", note:"월평균", val:80000 },
-      { id:"e3", day:"10일", name:"청약 저축", cat:"청약 저축", note:"매월 자동이체", val:100000 },
-      { id:"e4", day:"10일", name:"부부 통장 이체", cat:"내부이체", note:"상단 합산 제외", val:1500000 },
-      { id:"e5", day:"21일", name:"통신 요금", cat:"통신 요금", note:"알뜰폰 예시", val:45000 },
-      { id:"e6", day:"25일", name:"집 인터넷", cat:"가계비", note:"약정 만기 확인", val:25000 }
-    ]},
-    { id: "acc2", name: "배우자 주거래 통장", main: true, items: [
-      { id:"e7", day:"5일", name:"건강·운전자보험", cat:"보험비", note:"예시 항목", val:110000 },
-      { id:"e8", day:"10일", name:"청약 저축", cat:"청약 저축", note:"매월 자동이체", val:100000 },
-      { id:"e9", day:"10일", name:"건강보험료", cat:"배우자 건보료", note:"직장가입 시 0원", val:0 },
-      { id:"e10", day:"21일", name:"통신 요금", cat:"통신 요금", note:"예시 항목", val:45000 },
-      { id:"e11", day:"말일", name:"국민연금", cat:"국민 연금", note:"직장가입 시 0원", val:0 }
-    ]},
-    { id: "acc3", name: "부부 공용 통장", main: true, items: [
-      { id:"e12", day:"1일", name:"생활비 예산", cat:"생활비", note:"식비·생필품 통합", val:1200000 },
-      { id:"e13", day:"1일", name:"안전자산 적립", cat:"자산전환 이동", note:"매달 금·달러 매수", val:300000 },
-      { id:"e14", day:"1일", name:"본인 정기적금", cat:"정기적금", note:"12개월 만기", val:400000 },
-      { id:"e15", day:"1일", name:"배우자 정기적금", cat:"정기적금", note:"12개월 만기", val:400000 },
-      { id:"e16", day:"1일", name:"양가 경조사비", cat:"양가 경조사비", note:"명절·생일 적립", val:100000 },
-      { id:"e17", day:"1일", name:"부부 용돈", cat:"부부 용돈", note:"각 20만 원 예시", val:400000 },
-      { id:"e18", day:"15일", name:"ISA 배당투자", cat:"ISA 배당투자", note:"월 적립식 ETF", val:800000 },
-      { id:"e19", day:"20일", name:"구독 서비스(OTT)", cat:"구독 서비스", note:"매월 갱신", val:17000 }
-    ]},
-    { id: "acc4", name: "별도 관리 통장 (미합산)", main: false, items: [
-      { id:"e20", day:"말일", name:"아파트 관리비", cat:"별도", note:"기한 없음", val:180000 },
-      { id:"e21", day:"말일", name:"도시가스/공과금", cat:"별도", note:"계절별 변동", val:50000 }
-    ]}
+  "expAccounts": [
+    {
+      "id": "acc1",
+      "name": "본인 주거래 통장",
+      "main": true,
+      "items": [
+        {
+          "id": "e1",
+          "day": "10일",
+          "name": "실손·종합보험",
+          "cat": "보험비",
+          "note": "예시 항목",
+          "val": 120000
+        },
+        {
+          "id": "e2",
+          "day": "10일",
+          "name": "하이패스·교통",
+          "cat": "가계비",
+          "note": "월평균",
+          "val": 80000
+        },
+        {
+          "id": "e3",
+          "day": "10일",
+          "name": "청약 저축",
+          "cat": "청약 저축",
+          "note": "매월 자동이체",
+          "val": 100000
+        },
+        {
+          "id": "e4",
+          "day": "10일",
+          "name": "부부 통장 이체",
+          "cat": "내부이체",
+          "note": "상단 합산 제외",
+          "val": 1500000
+        },
+        {
+          "id": "e5",
+          "day": "21일",
+          "name": "통신 요금",
+          "cat": "통신 요금",
+          "note": "알뜰폰 예시",
+          "val": 45000
+        },
+        {
+          "id": "e6",
+          "day": "25일",
+          "name": "집 인터넷",
+          "cat": "가계비",
+          "note": "약정 만기 확인",
+          "val": 25000
+        }
+      ]
+    },
+    {
+      "id": "acc2",
+      "name": "배우자 주거래 통장",
+      "main": true,
+      "items": [
+        {
+          "id": "e7",
+          "day": "5일",
+          "name": "건강·운전자보험",
+          "cat": "보험비",
+          "note": "예시 항목",
+          "val": 110000
+        },
+        {
+          "id": "e8",
+          "day": "10일",
+          "name": "청약 저축",
+          "cat": "청약 저축",
+          "note": "매월 자동이체",
+          "val": 100000
+        },
+        {
+          "id": "e9",
+          "day": "10일",
+          "name": "건강보험료",
+          "cat": "배우자 건보료",
+          "note": "직장가입 시 0원",
+          "val": 0
+        },
+        {
+          "id": "e10",
+          "day": "21일",
+          "name": "통신 요금",
+          "cat": "통신 요금",
+          "note": "예시 항목",
+          "val": 45000
+        },
+        {
+          "id": "e11",
+          "day": "말일",
+          "name": "국민연금",
+          "cat": "국민 연금",
+          "note": "직장가입 시 0원",
+          "val": 0
+        }
+      ]
+    },
+    {
+      "id": "acc3",
+      "name": "부부 공용 통장",
+      "main": true,
+      "items": [
+        {
+          "id": "e12",
+          "day": "1일",
+          "name": "생활비 예산",
+          "cat": "생활비",
+          "note": "식비·생필품 통합",
+          "val": 1200000
+        },
+        {
+          "id": "e13",
+          "day": "1일",
+          "name": "안전자산 적립",
+          "cat": "자산전환 이동",
+          "note": "매달 금·달러 매수",
+          "val": 300000
+        },
+        {
+          "id": "e14",
+          "day": "1일",
+          "name": "본인 정기적금",
+          "cat": "정기적금",
+          "note": "12개월 만기",
+          "val": 400000
+        },
+        {
+          "id": "e15",
+          "day": "1일",
+          "name": "배우자 정기적금",
+          "cat": "정기적금",
+          "note": "12개월 만기",
+          "val": 400000
+        },
+        {
+          "id": "e16",
+          "day": "1일",
+          "name": "양가 경조사비",
+          "cat": "양가 경조사비",
+          "note": "명절·생일 적립",
+          "val": 100000
+        },
+        {
+          "id": "e17",
+          "day": "1일",
+          "name": "부부 용돈",
+          "cat": "부부 용돈",
+          "note": "각 20만 원 예시",
+          "val": 400000
+        },
+        {
+          "id": "e18",
+          "day": "15일",
+          "name": "ISA 배당투자",
+          "cat": "ISA 배당투자",
+          "note": "월 적립식 ETF",
+          "val": 800000
+        },
+        {
+          "id": "e19",
+          "day": "20일",
+          "name": "구독 서비스(OTT)",
+          "cat": "구독 서비스",
+          "note": "매월 갱신",
+          "val": 17000
+        }
+      ]
+    },
+    {
+      "id": "acc4",
+      "name": "별도 관리 통장 (미합산)",
+      "main": false,
+      "items": [
+        {
+          "id": "e20",
+          "day": "말일",
+          "name": "아파트 관리비",
+          "cat": "별도",
+          "note": "기한 없음",
+          "val": 180000
+        },
+        {
+          "id": "e21",
+          "day": "말일",
+          "name": "도시가스/공과금",
+          "cat": "별도",
+          "note": "계절별 변동",
+          "val": 50000
+        }
+      ]
+    }
   ],
-  sim: { annual: 12000000, rate: 8, startYear: 2026, years: 5 },
-  salary: [
-    { age:"1년차", role:"사원 1년", base:2800000, reg:2400000, irreg:3000000 },
-    { age:"2년차", role:"사원 2년", base:2950000, reg:2400000, irreg:3200000 },
-    { age:"3년차", role:"대리 1년", base:3200000, reg:2400000, irreg:4000000 },
-    { age:"4년차", role:"대리 2년", base:3380000, reg:2400000, irreg:4200000 },
-    { age:"5년차", role:"대리 3년", base:3550000, reg:2400000, irreg:4500000 },
-    { age:"6년차", role:"과장 1년", base:3900000, reg:3000000, irreg:5500000 },
-    { age:"7년차", role:"과장 2년", base:4100000, reg:3000000, irreg:6000000 },
-    { age:"8년차", role:"과장 3년", base:4300000, reg:3000000, irreg:6500000 },
-    { age:"9년차", role:"차장 1년", base:4700000, reg:3600000, irreg:7500000 },
-    { age:"10년차", role:"차장 2년", base:4950000, reg:3600000, irreg:8000000 },
-    { age:"12년차", role:"부장 1년", base:5500000, reg:4200000, irreg:10000000 },
-    { age:"15년차", role:"부장 4년", base:6200000, reg:4800000, irreg:12000000 }
+  "sim": {
+    "annual": 22000000,
+    "rate": 6,
+    "startYear": 2027,
+    "years": 5
+  },
+  "salary": [
+    {
+      "age": "1년차",
+      "role": "사원 1년",
+      "base": 2800000,
+      "reg": 2400000,
+      "irreg": 3000000
+    },
+    {
+      "age": "2년차",
+      "role": "사원 2년",
+      "base": 2950000,
+      "reg": 2400000,
+      "irreg": 3200000
+    },
+    {
+      "age": "3년차",
+      "role": "대리 1년",
+      "base": 3200000,
+      "reg": 2400000,
+      "irreg": 4000000
+    },
+    {
+      "age": "4년차",
+      "role": "대리 2년",
+      "base": 3380000,
+      "reg": 2400000,
+      "irreg": 4200000
+    },
+    {
+      "age": "5년차",
+      "role": "대리 3년",
+      "base": 3550000,
+      "reg": 2400000,
+      "irreg": 4500000
+    },
+    {
+      "age": "6년차",
+      "role": "과장 1년",
+      "base": 3900000,
+      "reg": 3000000,
+      "irreg": 5500000
+    },
+    {
+      "age": "7년차",
+      "role": "과장 2년",
+      "base": 4100000,
+      "reg": 3000000,
+      "irreg": 6000000
+    },
+    {
+      "age": "8년차",
+      "role": "과장 3년",
+      "base": 4300000,
+      "reg": 3000000,
+      "irreg": 6500000
+    },
+    {
+      "age": "9년차",
+      "role": "차장 1년",
+      "base": 4700000,
+      "reg": 3600000,
+      "irreg": 7500000
+    },
+    {
+      "age": "10년차",
+      "role": "차장 2년",
+      "base": 4950000,
+      "reg": 3600000,
+      "irreg": 8000000
+    },
+    {
+      "age": "12년차",
+      "role": "부장 1년",
+      "base": 5500000,
+      "reg": 4200000,
+      "irreg": 10000000
+    },
+    {
+      "age": "15년차",
+      "role": "부장 4년",
+      "base": 6200000,
+      "reg": 4800000,
+      "irreg": 12000000
+    }
   ],
-  salaryNote: "수당 산출 근거 (예시)\n• 정기수당: 식대·직급수당·가족수당 등 매월 고정 수당 × 12개월\n• 비정기수당: 명절 상여금 + 성과급 + 연차보상비 합계\n• 총연봉(세전) = (기본급 × 12) + 정기수당 + 비정기수당\n• 물가상승률 미반영 (원하는 대로 직접 수정 가능)"
+  "salaryNote": "수당 산출 근거 (예시)\n• 정기수당: 식대·직급수당·가족수당 등 매월 고정 수당 × 12개월\n• 비정기수당: 명절 상여금 + 성과급 + 연차보상비 합계\n• 총연봉(세전) = (기본급 × 12) + 정기수당 + 비정기수당\n• 물가상승률 미반영 (원하는 대로 직접 수정 가능)"
 };
 
 const EXP_CATS = ["보험비","통신 요금","양가 경조사비","구독 서비스","계 회비","배우자 건보료","가계비","생활비","부부 용돈","내부이체","청약 저축","자산전환 이동","ISA 배당투자","정기적금","국민 연금"];
@@ -2303,7 +2884,6 @@ render();
   const err = document.getElementById("wbLockErr");
   const showLock = () => { lockEl.style.display = "flex"; lockEl.classList.remove("wb-hide"); inp.value = ""; err.textContent = ""; setTimeout(()=>inp.focus(), 60); };
   const hideLock = () => { lockEl.classList.add("wb-hide"); setTimeout(()=>{ lockEl.style.display = "none"; }, 260); };
-
   async function sha256Hex(txt) {
     if (window.crypto && crypto.subtle) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
@@ -2311,14 +2891,12 @@ render();
     }
     return "";
   }
-
   try {
     const active = getActiveHash();
     if (localStorage.getItem(UNLOCK_KEY) === active || sessionStorage.getItem(UNLOCK_KEY) === active) {
       lockEl.style.display = "none";
     }
   } catch(e) {}
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const val = (inp.value || "").trim();
@@ -2340,8 +2918,6 @@ render();
       inp.focus();
     }
   });
-
-  // Mount 🔒 버튼 beside themeBtn
   const modal = document.getElementById("wbPwModal");
   const pwForm = document.getElementById("wbPwForm");
   const pwCur = document.getElementById("wbPwCur");
@@ -2349,14 +2925,10 @@ render();
   const pwChk = document.getElementById("wbPwChk");
   const pwMsg = document.getElementById("wbPwMsg");
   const btn = document.createElement("button");
-  btn.type = "button";
-  btn.id = "wbPwBtn";
-  btn.title = "비밀번호 변경 / 잠금";
-  btn.textContent = "🔒";
+  btn.type = "button"; btn.id = "wbPwBtn"; btn.title = "비밀번호 변경 / 잠금"; btn.textContent = "🔒";
   const themeBtn = document.getElementById("themeBtn");
   if (themeBtn && themeBtn.parentNode) themeBtn.parentNode.insertBefore(btn, themeBtn);
   else document.body.appendChild(btn);
-
   btn.addEventListener("click", () => {
     pwCur.value = ""; pwNew.value = ""; pwChk.value = "";
     pwMsg.textContent = ""; pwMsg.classList.remove("wb-lock-ok");
@@ -2366,33 +2938,19 @@ render();
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
   document.getElementById("wbLockNowBtn").addEventListener("click", () => {
     try { localStorage.removeItem(UNLOCK_KEY); sessionStorage.removeItem(UNLOCK_KEY); } catch(e) {}
-    modal.classList.remove("open");
-    showLock();
+    modal.classList.remove("open"); showLock();
   });
   pwForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     pwMsg.classList.remove("wb-lock-ok");
     const curH = await sha256Hex((pwCur.value || "").trim());
-    if (curH !== getActiveHash()) {
-      pwMsg.textContent = "현재 비밀번호가 맞지 않습니다.";
-      return;
-    }
+    if (curH !== getActiveHash()) { pwMsg.textContent = "현재 비밀번호가 맞지 않습니다."; return; }
     const nv = (pwNew.value || "").trim();
-    if (nv.length < 4) {
-      pwMsg.textContent = "새 비밀번호는 4자 이상으로 입력해 주세요.";
-      return;
-    }
-    if (nv !== (pwChk.value || "").trim()) {
-      pwMsg.textContent = "새 비밀번호 확인이 일치하지 않습니다.";
-      return;
-    }
+    if (nv.length < 4) { pwMsg.textContent = "새 비밀번호는 4자 이상으로 입력해 주세요."; return; }
+    if (nv !== (pwChk.value || "").trim()) { pwMsg.textContent = "새 비밀번호 확인이 일치하지 않습니다."; return; }
     const newH = await sha256Hex(nv);
-    try {
-      localStorage.setItem(CUSTOM_HASH_KEY, newH);
-      localStorage.setItem(UNLOCK_KEY, newH);
-    } catch(e) {}
-    pwMsg.textContent = "비밀번호가 변경되었습니다!";
-    pwMsg.classList.add("wb-lock-ok");
+    try { localStorage.setItem(CUSTOM_HASH_KEY, newH); localStorage.setItem(UNLOCK_KEY, newH); } catch(e) {}
+    pwMsg.textContent = "비밀번호가 변경되었습니다!"; pwMsg.classList.add("wb-lock-ok");
     pwCur.value = ""; pwNew.value = ""; pwChk.value = "";
     setTimeout(() => modal.classList.remove("open"), 900);
   });

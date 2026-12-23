@@ -1,0 +1,25 @@
+{
+  "name": "웰스보드 · 자산·현금흐름 대시보드",
+  "short_name": "웰스보드",
+  "description": "황금비율 자산배분 & 고정지출·배당·순자산 대시보드 (오프라인 PWA)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06101b",
+  "theme_color": "#06101b",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

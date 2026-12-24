@@ -601,6 +601,48 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 @media (max-width:420px){.wb-pin-key{height:48px}.wb-pin-dots{gap:9px}}
 @media (max-width:959px){#themeBtn{flex:0 0 auto}.hero-row-top{gap:6px!important}}
 @media (min-width:960px){#wbPinSetBtn{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;font-size:13px!important;flex:0 0 auto!important}}
+/* 데이터 복원 (초기화 모달 안) */
+.rst-box{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:11px}
+.rst-box.rst-restore{background:linear-gradient(180deg,rgba(52,224,161,.08),rgba(52,224,161,.015));border-color:rgba(52,224,161,.32)}
+.rst-head{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:12.5px;font-weight:800;color:var(--text);line-height:1.25}
+.rst-head small{margin-left:auto;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.rst-ico{width:22px;height:22px;border-radius:7px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-size:11px;background:rgba(52,224,161,.14);border:1px solid rgba(52,224,161,.3);font-style:normal}
+.rst-head-danger .rst-ico{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.32)}
+.rst-desc{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.rst-desc b{color:var(--text);font-weight:700}
+.rst-fileinp{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0}
+.rst-pick{width:100%;justify-content:center;background:rgba(52,224,161,.14);border-color:rgba(52,224,161,.45);color:#6ee7b7;font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none}
+.rst-pick:hover{background:rgba(52,224,161,.2)}
+.rst-pair{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}
+.rst-save{width:100%;justify-content:center;white-space:nowrap;font-weight:800}
+.rst-pair .rst-pick{white-space:nowrap}
+html[data-theme="light"] .rst-pick{color:#047857;background:rgba(16,185,129,.1)}
+.rst-msg{margin:0;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--muted)}
+.rst-msg:not(:empty){margin-top:8px;padding:7px 9px;border-radius:9px}
+.rst-msg.bad{color:#fca5a5;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.28)}
+.rst-msg.ok{color:#6ee7b7;background:rgba(52,224,161,.1);border:1px solid rgba(52,224,161,.28)}
+html[data-theme="light"] .rst-msg.bad{color:#b91c1c}
+html[data-theme="light"] .rst-msg.ok{color:#047857}
+.rst-confirm{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(148,197,225,.22)}
+.rst-confirm[hidden]{display:none!important}
+.rst-file{display:flex;flex-direction:column;gap:2px;margin-bottom:7px}
+.rst-file b{font-size:12px;font-weight:800;color:var(--text);word-break:break-all;line-height:1.35}
+.rst-file span{font-size:10.5px;color:var(--muted);line-height:1.4}
+.rst-summary{display:flex;flex-direction:column;gap:5px;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.rst-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.rst-stat{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:4px 3px 5px;text-align:center;line-height:1.3}
+.rst-stat span{display:block;font-size:9.5px;font-weight:700;color:var(--muted)}
+.rst-stat b{display:block;font-size:11.5px;font-weight:800;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rst-sum-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;line-height:1.45}
+.rst-sum-row span{color:var(--muted);flex:0 0 auto}
+.rst-sum-row b{font-weight:800;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.rst-sum-row b i{font-style:normal;color:var(--muted);font-weight:700}
+.rst-warn{font-size:11px;line-height:1.5;color:#fbbf24;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.26);border-radius:10px;padding:7px 9px;margin-bottom:9px}
+html[data-theme="light"] .rst-warn{color:#b45309}
+.rst-warn b{font-weight:800}
+.rst-actions{display:flex;gap:7px;justify-content:flex-end}
+.rst-exec{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:800}
+.rst-exec:disabled{opacity:.6;cursor:default}
 </style>
 </head>
 <body>
@@ -646,7 +688,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
           <div class="hero-backup-wrap">
             <span class="save-badge">모든 입력 자동 저장</span>
             <button type="button" class="btn btn-green btn-backup-sm" id="topExportBtn" style="min-width:108px;justify-content:center;text-align:center">⬇ 엑셀 백업</button>
-            <button type="button" class="btn btn-backup-sm" id="topResetBtn" title="예시 데이터를 모두 0원/빈 상태로 초기화" style="min-width:108px;justify-content:center;text-align:center;background:var(--red);border-color:var(--red);color:#fff">↺ 초기화</button>
+            <button type="button" class="btn btn-backup-sm" id="topResetBtn" title="데이터 복원 · 전체 데이터 초기화" style="min-width:108px;justify-content:center;text-align:center;background:var(--red);border-color:var(--red);color:#fff">↺ 초기화</button>
           </div>
         </div>
       </header>
@@ -689,25 +731,47 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <div class="modal-bg" id="resetModal">
   <div class="modal">
     <div class="modal-head">
-      <h3>⚠️ 전체 데이터 초기화</h3>
+      <h3>💾 데이터 복원 · 초기화</h3>
       <button type="button" class="modal-x" id="resetClose" aria-label="닫기">×</button>
     </div>
-    <p style="font-size:13px;line-height:1.55;margin:0 0 10px;color:var(--text)">
-      현재 입력된 <strong>자산·부채·연간추이·고정지출·배당·연봉·운용표</strong> 데이터가 모두 <strong>0원 / 빈 상태</strong>로 초기화돼요.<br>
-      <span style="color:var(--muted);font-size:12px">※ 그룹·통장·연봉 뼈대는 그대로 남아서 바로 내 숫자를 입력할 수 있어요.</span>
-    </p>
-    <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28);border-radius:10px;padding:9px 11px;font-size:12px;color:#fbbf24;margin-bottom:12px">
-      💡 사용 중이라면 지우기 전에 먼저 <strong>[⬇ 엑셀 백업]</strong>을 받아 두세요. 초기화 후에는 되돌릴 수 없어요.
-    </div>
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--text);cursor:pointer;margin-bottom:14px;padding:8px 10px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)">
-      <input type="checkbox" id="resetConfirmChk" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto">
-      <span>백업 없이는 복구할 수 없음을 확인했으며, 전체 데이터를 초기화합니다.</span>
-    </label>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button type="button" class="btn btn-sm" id="resetBackupFirst">⬇ 먼저 백업</button>
-      <button type="button" class="btn btn-sm" id="resetCancelBtn">취소</button>
-      <button type="button" class="btn btn-sm" id="resetExecBtn" disabled style="background:var(--red);border-color:var(--red);color:#fff;opacity:.45">완전 초기화</button>
-    </div>
+    <section class="rst-box rst-restore" id="restoreSec" aria-labelledby="restoreTitle">
+      <div class="rst-head"><i class="rst-ico">📂</i><span id="restoreTitle">JSON 백업 · 복원</span><small>내보내기 · 불러오기</small></div>
+      <p class="rst-desc"><b>JSON 백업</b>으로 지금 데이터를 파일로 내려받고, 그 파일(또는 웰스보드 JSON 복원 파일)을 골라 이 기기에 그대로 되살려요.<br><span style="font-size:10.5px">※ 엑셀 백업(.xls)은 사람이 보는 표라 복원 파일로 쓸 수 없어요.</span></p>
+      <input type="file" id="restoreFileInp" accept=".json,application/json" class="rst-fileinp" tabindex="-1" aria-hidden="true">
+      <div class="rst-pair">
+        <button type="button" class="btn btn-sm rst-save" id="jsonBackupBtn" title="지금 데이터를 JSON 파일로 내려받기">⬇ JSON 백업</button>
+        <label class="btn btn-sm rst-pick" id="restorePickBtn" for="restoreFileInp" role="button" title="JSON 백업 파일을 골라 불러오기">📂 복원 파일 고르기</label>
+      </div>
+      <div class="rst-msg" id="restoreMsg" role="alert" aria-live="polite"></div>
+      <div class="rst-confirm" id="restoreConfirm" hidden>
+        <div class="rst-file"><b id="restoreFileName">—</b><span id="restoreFileMeta">—</span></div>
+        <div class="rst-summary" id="restoreSummary"></div>
+        <div class="rst-warn">⚠️ 지금 이 기기에 저장된 데이터는 이 파일 내용으로 <b>덮어써지고 되돌릴 수 없어요.</b> 필요하면 먼저 <b>[⬇ 엑셀 백업]</b>을 받아 두세요.</div>
+        <div class="rst-actions">
+          <button type="button" class="btn btn-sm" id="restoreCancelBtn">취소</button>
+          <button type="button" class="btn btn-sm rst-exec" id="restoreExecBtn">덮어쓰고 복원</button>
+        </div>
+      </div>
+    </section>
+    <section class="rst-danger">
+      <div class="rst-head rst-head-danger"><i class="rst-ico">⚠️</i><span>전체 데이터 초기화</span><small>0원 · 빈 상태</small></div>
+      <p style="font-size:12.5px;line-height:1.55;margin:0 0 9px;color:var(--text)">
+        현재 입력된 <strong>자산·부채·연간추이·고정지출·배당·연봉·운용표</strong> 데이터가 모두 <strong>0원 / 빈 상태</strong>로 초기화돼요.<br>
+        <span style="color:var(--muted);font-size:11.5px">※ 그룹·통장·연봉 뼈대는 그대로 남아서 바로 내 숫자를 입력할 수 있어요.</span>
+      </p>
+      <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.28);border-radius:10px;padding:8px 10px;font-size:11.5px;color:#fbbf24;margin-bottom:10px">
+        💡 사용 중이라면 지우기 전에 먼저 <strong>[⬇ 엑셀 백업]</strong>을 받아 두세요. 초기화 후에는 되돌릴 수 없어요.
+      </div>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text);cursor:pointer;margin-bottom:12px;padding:8px 10px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)">
+        <input type="checkbox" id="resetConfirmChk" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto">
+        <span>백업 없이는 복구할 수 없음을 확인했으며, 전체 데이터를 초기화합니다.</span>
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-sm" id="resetBackupFirst">⬇ 먼저 백업</button>
+        <button type="button" class="btn btn-sm" id="resetCancelBtn">취소</button>
+        <button type="button" class="btn btn-sm" id="resetExecBtn" disabled style="background:var(--red);border-color:var(--red);color:#fff;opacity:.45">완전 초기화</button>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -2873,11 +2937,13 @@ function closeResetModal(){
   resetChk.checked = false;
   resetExec.disabled = true;
   resetExec.style.opacity = ".45";
+  resetRestoreFlow();
 }
 document.getElementById("topResetBtn").addEventListener("click", ()=>{
   resetChk.checked = false;
   resetExec.disabled = true;
   resetExec.style.opacity = ".45";
+  resetRestoreFlow();
   resetModal.classList.add("open");
 });
 document.getElementById("resetClose").addEventListener("click", closeResetModal);
@@ -2893,6 +2959,256 @@ resetExec.addEventListener("click", ()=>{
   closeResetModal();
   resetAllDataToZero();
 });
+
+/* ───────────── JSON 백업 · 복원 (저장 키 fp_pro_v2 · state 모양 그대로) ───────────── */
+const RESTORE_MAX_BYTES = 20 * 1024 * 1024;
+const restoreFileInp = document.getElementById("restoreFileInp");
+const restorePickBtn = document.getElementById("restorePickBtn");
+const restoreMsg = document.getElementById("restoreMsg");
+const restoreConfirm = document.getElementById("restoreConfirm");
+const restoreExecBtn = document.getElementById("restoreExecBtn");
+const restoreCancelBtn = document.getElementById("restoreCancelBtn");
+const jsonBackupBtn = document.getElementById("jsonBackupBtn");
+let pendingRestore = null;
+
+function canUseRestore(){
+  // PIN 잠금 · 구매자 코드 인증을 통과한 상태에서만 백업/복원을 허용한다.
+  const lockEl = document.getElementById("wbLock");
+  if (!lockEl) return false;
+  const gateOpen = lockEl.style.display === "none" || lockEl.classList.contains("wb-hide");
+  let authed = false;
+  try { authed = !!(window.WBLicense && typeof window.WBLicense.getAuth === "function" && window.WBLicense.getAuth()); } catch (e) { authed = false; }
+  return gateOpen && authed;
+}
+function restoreBig(v){
+  const a = Math.abs(v || 0), s = v < 0 ? "-" : "";
+  if (a >= 1e8) return s + (a / 1e8).toFixed(2).replace(/\.?0+$/, "") + "억원";
+  if (a >= 1e4) return s + Math.round(a / 1e4).toLocaleString("ko-KR") + "만원";
+  return s + won(a);
+}
+function restoreNum(v){
+  if (typeof v === "number") return isFinite(v) ? v : 0;
+  const n = Number(String(v ?? "").replace(/[^0-9.eE+-]/g, ""));
+  return isFinite(n) ? n : 0;
+}
+function restoreIsDebtGroup(g){
+  return /^debt/.test(String((g && g.kind) || "")) || /^debt/.test(String((g && g.id) || ""));
+}
+function restoreStats(st){
+  let assets = 0, debts = 0, assetGroups = 0, debtGroups = 0, assetItems = 0, debtItems = 0;
+  ((st && st.groups) || []).forEach(g => {
+    const items = Array.isArray(g.items) ? g.items : [];
+    const sum = items.reduce((s, it) => s + restoreNum(it && it.val), 0);
+    if (restoreIsDebtGroup(g)) { debts += sum; debtGroups++; debtItems += items.length; }
+    else { assets += sum; assetGroups++; assetItems += items.length; }
+  });
+  return { assets, debts, net: assets - debts, assetGroups, debtGroups, assetItems, debtItems, annual: Array.isArray(st && st.annual) ? st.annual.length : 0 };
+}
+function buildRestoredState(raw){
+  let obj = raw;
+  if (obj && typeof obj === "object" && !Array.isArray(obj) && Object.prototype.hasOwnProperty.call(obj, STORAGE_KEY)) {
+    obj = obj[STORAGE_KEY];
+    if (typeof obj === "string") {
+      try { obj = JSON.parse(obj); } catch (e) { return { ok: false, error: "fp_pro_v2 저장 값이 JSON 문자열이 아니에요. 파일을 다시 만들어 주세요." }; }
+    }
+  }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+    return { ok: false, error: "웰스보드 복원 파일 모양(JSON 객체)이 아니에요. JSON 백업 파일을 골라 주세요." };
+  }
+  if (!Array.isArray(obj.groups)) {
+    return { ok: false, error: "‘groups’ 그룹 목록이 없어 웰스보드 복원 파일로 볼 수 없어요." };
+  }
+  if (!obj.groups.length) {
+    return { ok: false, error: "자산·부채 그룹(groups)이 비어 있어 복원할 수 없어요." };
+  }
+  for (let i = 0; i < obj.groups.length; i++) {
+    const g = obj.groups[i];
+    if (!g || typeof g !== "object" || Array.isArray(g)) return { ok: false, error: `${i + 1}번째 그룹의 형식이 올바르지 않아요.` };
+    const gname = (typeof g.title === "string" && g.title.trim()) ? g.title.trim() : `${i + 1}번째 그룹`;
+    if (!Array.isArray(g.items)) return { ok: false, error: `‘${gname}’ 그룹에 items(항목) 목록이 없어요.` };
+    for (let j = 0; j < g.items.length; j++) {
+      const it = g.items[j];
+      if (!it || typeof it !== "object" || Array.isArray(it)) return { ok: false, error: `‘${gname}’ 그룹의 ${j + 1}번째 항목 형식이 올바르지 않아요.` };
+    }
+  }
+  const src = clone(obj);
+  const baseMonth = (typeof src.baseMonth === "string" && /^\d{4}-\d{2}$/.test(src.baseMonth)) ? src.baseMonth : SEED_DATA.baseMonth;
+  const closeMonth = (typeof src.closeMonth === "string" && /^\d{4}-\d{2}$/.test(src.closeMonth)) ? src.closeMonth : SEED_DATA.closeMonth;
+  const startYear = Number(baseMonth.slice(0, 4)) || Number(SEED_DATA.baseMonth.slice(0, 4));
+  const usedG = new Set(), usedI = new Set();
+  const groups = src.groups.map((g, gi) => {
+    let gid = (typeof g.id === "string" && g.id.trim()) ? g.id.trim() : ("group_" + (gi + 1));
+    while (usedG.has(gid)) gid += "_" + (gi + 1);
+    usedG.add(gid);
+    const items = g.items.map((it, ii) => {
+      let iid = (typeof it.id === "string" && it.id) ? it.id : ("item_" + (gi + 1) + "_" + (ii + 1));
+      while (usedI.has(gid + "|" + iid)) iid += "_" + (ii + 1);
+      usedI.add(gid + "|" + iid);
+      return Object.assign({}, it, { id: iid, name: typeof it.name === "string" ? it.name : "", val: restoreNum(it.val) });
+    });
+    let color = (typeof g.color === "string" && /^#[0-9a-fA-F]{3,8}$/.test(g.color)) ? g.color : "#38bdf8";
+    if (color.toLowerCase() === "#ec4899") color = "#22d3ee";
+    return Object.assign({}, g, {
+      id: gid,
+      icon: (typeof g.icon === "string" && g.icon) ? g.icon : "📁",
+      title: (typeof g.title === "string" && g.title) ? g.title : ("그룹 " + (gi + 1)),
+      kind: (typeof g.kind === "string" && g.kind) ? g.kind : "asset",
+      color,
+      items
+    });
+  });
+  const annualNumKeys = ["jc", "sc", "div", "coin", "safe", "pen", "tan", "ds", "dl", "krBuy", "annDiv", "plan"];
+  const annual = Array.isArray(src.annual) ? src.annual
+    .filter(r => r && typeof r === "object" && !Array.isArray(r) && typeof r.ym === "string")
+    .map(r => {
+      const row = Object.assign({}, r);
+      annualNumKeys.forEach(k => { if (k in row) row[k] = restoreNum(row[k]); else if (k !== "plan") row[k] = 0; });
+      return row;
+    }) : [];
+  const expAccounts = Array.isArray(src.expAccounts) ? src.expAccounts
+    .filter(a => a && typeof a === "object" && !Array.isArray(a) && Array.isArray(a.items))
+    .map((a, ai) => Object.assign({}, a, {
+      id: (typeof a.id === "string" && a.id) ? a.id : ("acc_" + (ai + 1) + "_" + Date.now()),
+      name: typeof a.name === "string" ? a.name : ("통장 " + (ai + 1)),
+      main: !!a.main,
+      items: a.items.filter(it => it && typeof it === "object" && !Array.isArray(it)).map((it, ii) => Object.assign({}, it, {
+        id: (typeof it.id === "string" && it.id) ? it.id : ("ex_" + (ai + 1) + "_" + (ii + 1) + "_" + Date.now()),
+        val: restoreNum(it.val)
+      }))
+    })) : [];
+  const sim = (src.sim && typeof src.sim === "object" && !Array.isArray(src.sim))
+    ? Object.assign({}, src.sim, {
+        annual: restoreNum(src.sim.annual),
+        rate: restoreNum(src.sim.rate),
+        startYear: Number(src.sim.startYear) || startYear,
+        years: Number(src.sim.years) || 5
+      })
+    : { annual: 0, rate: 6, startYear: startYear + 1, years: 5 };
+  const salary = Array.isArray(src.salary) ? src.salary.filter(r => r && typeof r === "object" && !Array.isArray(r)).map(r => Object.assign({}, r, {
+    age: typeof r.age === "string" ? r.age : "",
+    role: typeof r.role === "string" ? r.role : "",
+    base: restoreNum(r.base),
+    reg: restoreNum(r.reg),
+    irreg: restoreNum(r.irreg)
+  })) : [];
+  const out = Object.assign({}, src, {
+    baseMonth,
+    closeMonth,
+    krBuy: restoreNum(src.krBuy),
+    annDiv: restoreNum(src.annDiv),
+    groups,
+    plans: Array.isArray(src.plans) ? src.plans.filter(p => p && typeof p === "object" && !Array.isArray(p)) : [],
+    memo: typeof src.memo === "string" ? src.memo : "",
+    annual,
+    expAccounts,
+    sim,
+    salary,
+    salaryNote: typeof src.salaryNote === "string" ? src.salaryNote : ""
+  });
+  return { ok: true, state: out };
+}
+function setRestoreMsg(text, kind){
+  if (!restoreMsg) return;
+  restoreMsg.textContent = text || "";
+  restoreMsg.className = "rst-msg" + (kind ? " " + kind : "");
+}
+function resetRestoreFlow(){
+  pendingRestore = null;
+  if (restoreConfirm) restoreConfirm.hidden = true;
+  if (restoreFileInp) restoreFileInp.value = "";
+  setRestoreMsg("", "");
+  if (restoreExecBtn) { restoreExecBtn.disabled = false; restoreExecBtn.textContent = "덮어쓰고 복원"; }
+}
+function renderRestoreConfirm(st, file){
+  const s = restoreStats(st);
+  const cur = restoreStats(state);
+  document.getElementById("restoreFileName").textContent = file && file.name ? file.name : "복원 파일.json";
+  const meta = [`기준월 ${String(st.baseMonth).replace("-", ".")}`, `자산 ${s.assetGroups}그룹 ${s.assetItems}항목`, `부채 ${s.debtGroups}그룹 ${s.debtItems}항목`];
+  if (s.annual > 0) meta.push(`연간 ${s.annual}개월`);
+  document.getElementById("restoreFileMeta").textContent = meta.join(" · ");
+  document.getElementById("restoreSummary").innerHTML =
+    `<div class="rst-stats">` +
+      `<div class="rst-stat"><span>총자산</span><b class="num">${restoreBig(s.assets)}</b></div>` +
+      `<div class="rst-stat"><span>부채</span><b class="num">${restoreBig(s.debts)}</b></div>` +
+      `<div class="rst-stat"><span>순자산</span><b class="num">${restoreBig(s.net)}</b></div>` +
+    `</div>` +
+    `<div class="rst-sum-row"><span>지금 → 복원 후</span><b class="num">총자산 ${restoreBig(cur.assets)} → ${restoreBig(s.assets)}</b></div>`;
+  restoreConfirm.hidden = false;
+}
+async function handleRestoreFile(file){
+  pendingRestore = null;
+  restoreConfirm.hidden = true;
+  setRestoreMsg("", "");
+  if (!file) return;
+  if (!canUseRestore()) { setRestoreMsg("잠금을 풀고 인증된 상태에서만 복원할 수 있어요.", "bad"); return; }
+  if (typeof file.size === "number" && file.size > RESTORE_MAX_BYTES) { setRestoreMsg("파일이 너무 커요(20MB 초과). 웰스보드 JSON 백업 파일이 맞는지 확인해 주세요.", "bad"); return; }
+  let text = "";
+  try { text = await file.text(); } catch (e) { setRestoreMsg("파일을 읽지 못했어요. 파일이 손상되지 않았는지 확인해 주세요.", "bad"); return; }
+  text = String(text || "").replace(/^\uFEFF/, "").trim();
+  if (!text) { setRestoreMsg("파일이 비어 있어요. 복원할 내용이 없어요.", "bad"); return; }
+  let parsed;
+  try { parsed = JSON.parse(text); } catch (e) { setRestoreMsg("JSON 형식이 아니에요. 웰스보드 JSON 백업 파일(.json)인지 확인해 주세요.", "bad"); return; }
+  const built = buildRestoredState(parsed);
+  if (!built.ok) { setRestoreMsg(built.error, "bad"); return; }
+  pendingRestore = { state: built.state, fileName: file.name || "복원 파일.json" };
+  renderRestoreConfirm(built.state, file);
+}
+function execRestore(){
+  if (!canUseRestore()) { setRestoreMsg("잠금을 풀고 인증된 상태에서만 복원할 수 있어요.", "bad"); return; }
+  if (!pendingRestore || !pendingRestore.state) return;
+  if (restoreExecBtn) { restoreExecBtn.disabled = true; restoreExecBtn.textContent = "복원 중…"; }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(pendingRestore.state));
+  } catch (e) {
+    if (restoreExecBtn) { restoreExecBtn.disabled = false; restoreExecBtn.textContent = "덮어쓰고 복원"; }
+    setRestoreMsg("저장 공간이 부족해 복원하지 못했어요. 브라우저 저장 공간을 확인해 주세요.", "bad");
+    return;
+  }
+  // 저장한 값을 곧바로 다시 읽어 화면을 새 데이터로 그리고, 이어서 앱을 새로 고친다.
+  state = loadState();
+  activeTab = "dashboard";
+  closeResetModal();
+  render();
+  toast("백업 파일을 복원했어요 · 새 데이터로 다시 그렸어요");
+  setTimeout(() => { try { location.reload(); } catch (e) {} }, 500);
+}
+function restoreStamp(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+}
+function exportJsonBackup(){
+  if (!canUseRestore()) { setRestoreMsg("잠금을 풀고 인증된 상태에서만 백업할 수 있어요.", "bad"); return; }
+  try {
+    save();
+    const json = JSON.stringify(state);
+    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const fname = `wealthboard-backup-${restoreStamp()}.json`;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+    setRestoreMsg(`JSON 백업 파일을 저장했어요 · ${fname}`, "ok");
+  } catch (e) {
+    setRestoreMsg("백업 파일을 만들지 못했어요. 브라우저 저장 공간을 확인해 주세요.", "bad");
+  }
+}
+restorePickBtn.addEventListener("click", e=>{
+  if (!canUseRestore()) { e.preventDefault(); setRestoreMsg("잠금을 풀고 인증된 상태에서만 복원할 수 있어요.", "bad"); return; }
+  resetRestoreFlow();
+});
+restoreFileInp.addEventListener("change", ()=>{
+  const f = restoreFileInp.files && restoreFileInp.files[0];
+  restoreFileInp.value = "";
+  handleRestoreFile(f);
+});
+restoreCancelBtn.addEventListener("click", resetRestoreFlow);
+restoreExecBtn.addEventListener("click", execRestore);
+jsonBackupBtn.addEventListener("click", exportJsonBackup);
 document.getElementById("snapClose").addEventListener("click", ()=>document.getElementById("snapModal").classList.remove("open"));
 document.getElementById("snapModal").addEventListener("click", e=>{ if (e.target.id==="snapModal") e.target.classList.remove("open"); });
 

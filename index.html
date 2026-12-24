@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <title>웰스보드 · 황금비율 자산배분 & 고정지출·배당·순자산 대시보드</title>
 <style>
 :root{
@@ -35,7 +37,7 @@ html[data-theme="light"]{
   --muted:#64748b;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:hidden}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:hidden}
 body{padding:14px 12px calc(32px + env(safe-area-inset-bottom))}
 .wrap{max-width:1320px;margin:0 auto}
 .app-shell{display:block}
@@ -100,19 +102,21 @@ body{padding:14px 12px calc(32px + env(safe-area-inset-bottom))}
   .pc-2col .card-head{margin-bottom:2px}
   .pc-2col .card-title{font-size:13px}
   .pc-2col .dash-link{font-size:10.5px}
-  .pc-2col .pie-layout{flex-direction:row;align-items:center;gap:12px;flex:1}
-  .pc-2col .pie-box{width:128px;height:128px}
-  .pc-2col .pie-box svg{width:128px!important;height:128px!important}
-  .pc-2col .pie-center span{font-size:9.5px}
-  .pc-2col .pie-center b{font-size:14.5px}
-  .pc-2col .legend{gap:3px;min-width:0}
-  .pc-2col .legend li{font-size:10.5px;gap:4px}
+  .pc-2col .pie-layout{flex-direction:row;align-items:center;gap:18px;flex:1}
+  .pc-2col .pie-box{width:196px;height:196px}
+  .pc-2col .pie-box svg{width:196px!important;height:196px!important}
+  .pc-2col .pie-center span{font-size:11px}
+  .pc-2col .pie-center b{font-size:20px}
+  .pc-2col .legend{gap:2px;min-width:0}
+  .pc-2col .legend li{font-size:13px;gap:5px;line-height:1.25}
+  .pc-2col .legend{gap:2px;line-height:1.2}
   .pc-2col .leg-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .pc-2col .leg-amt{font-size:10px}
-  .pc-2col .leg-pct{font-size:10.5px;min-width:34px}
-  .pc-2col .chart-wrap svg{min-height:112px!important;max-height:128px}
+  .pc-2col .leg-amt{font-size:12.5px}
+  .pc-2col .leg-pct{font-size:13px;min-width:42px}
+  .pc-2col .chart-wrap svg{min-height:0!important;max-height:none!important}
   .pc-2col .dash-sub{margin:-1px 0 4px;font-size:10px}
-  .pc-2col .dash-pill-leg{margin:0 0 2px;font-size:10px;gap:10px}
+  .pc-2col .dash-pill-leg{margin:0;font-size:10px;gap:8px}
+  .pc-2col .dash-head-right{gap:8px}
   .pc-2col .dash-pill-leg i{width:16px;height:5px}
   .pc-2col .dash-ann-foot{margin-top:4px;padding-top:5px}
   .pc-2col .dash-ann-foot span{font-size:9.5px;margin-bottom:1px}
@@ -122,7 +126,7 @@ body{padding:14px 12px calc(32px + env(safe-area-inset-bottom))}
   .pc-2col .dash-bar-l{font-size:9px}
   .pc-2col .dash-exp-leg{margin-top:6px;padding-top:6px;font-size:10px;gap:6px 10px}
   .dash-goal-row{flex-direction:row;align-items:center;gap:12px;flex:1}
-  .dash-goal-row .dash-gauge-box{width:118px;height:118px;margin:0;flex:0 0 auto}
+  .dash-goal-row .dash-gauge-box{width:140px;height:140px;margin:0;flex:0 0 auto}
   .dash-goal-row .dash-gauge-box svg{width:118px;height:118px}
   .dash-goal-row .dash-gauge-c b{font-size:22px}
   .dash-goal-row .dash-gauge-c span{font-size:9px}
@@ -140,6 +144,8 @@ body{padding:14px 12px calc(32px + env(safe-area-inset-bottom))}
 .dash-sub{font-size:11.5px;color:var(--muted);margin:-6px 0 10px}
 .dash-pill-leg{display:flex;gap:14px;align-items:center;margin:0 0 8px;font-size:12px;font-weight:700;color:var(--text)}
 .dash-pill-leg span{display:inline-flex;align-items:center;gap:6px}
+.dash-head-right{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.trend-more{align-self:center;padding:0;text-align:left;font-weight:700;white-space:nowrap}
 .dash-pill-leg i{display:inline-block;width:22px;height:6px;border-radius:999px}
 .dash-ann-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);margin-top:10px;padding-top:12px;text-align:center}
 .dash-ann-foot span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
@@ -401,15 +407,23 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
   #tabBody>.pc-2col:last-child{flex:1 1 auto!important;margin-bottom:10px!important}
   #tabBody>.pc-2col:last-child>.card{flex:1 1 auto!important}
   #tabBody>.pc-2col:last-child .dash-bars{flex:1 1 auto!important;height:auto!important;min-height:140px!important;padding-top:16px!important}
-  #tabBody>.pc-2col:last-child .dash-gauge-box{width:146px!important;height:146px!important}
-  #tabBody>.pc-2col:last-child .dash-gauge-box svg{width:146px!important;height:146px!important}
-  #tabBody>.pc-2col:last-child .dash-gauge-c b{font-size:26px!important}
+  #tabBody .dash-gauge-box{width:190px!important;height:190px!important}
+  #tabBody .dash-gauge-box svg{width:190px!important;height:190px!important}
+  #tabBody .dash-gauge-c b{font-size:34px!important}
+  #tabBody .dash-gauge-c span{font-size:10.5px!important}
   .dash-goal-row{flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:12px!important}
   .dash-goal-row .dash-gauge-box{margin:0 auto!important}
   .dash-goal-eq{width:100%!important;padding:0!important}
   .license-footer{margin-top:auto!important;margin-bottom:0!important;padding:9px 12px!important;border-top:1px solid var(--line)!important}
 }
 .kpi-grid.is-hidden{display:none!important}
+.dash-cover{width:100%;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:4px 2px 0}
+.dash-cover-top{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.dash-cover-top b{font-size:66px;font-weight:900;color:var(--green);letter-spacing:-.03em;line-height:1}
+.dash-cover-top span{font-size:13.5px;color:var(--muted);font-weight:700}
+.dash-cover-track{height:30px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden;width:100%;max-width:300px;margin:0 auto}
+.dash-cover-note{margin:0;text-align:center;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.dash-cover-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .3s}
 .dash-goal-eq{display:flex;align-items:stretch;gap:4px;margin-top:8px;width:100%;min-width:0}
 .dash-goal-eq .dash-mini{flex:1 1 0;min-width:0;padding:7px 5px;border-radius:9px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .dash-goal-eq .dash-mini span{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
@@ -650,6 +664,28 @@ html[data-theme="light"] .rst-warn{color:#b45309}
   .hero-backup-wrap{margin-left:auto!important;gap:4px!important;flex-wrap:nowrap!important;width:auto!important;justify-content:flex-end!important}
   .btn-backup-sm{padding:2px 6px!important;font-size:9.5px!important;min-height:21px!important;height:21px!important;border-radius:7px!important;min-width:0!important;gap:2px!important;letter-spacing:-.02em;flex:0 0 auto}
 }
+
+.pc-2col .legend{flex:0 1 auto;width:max-content;max-width:100%;align-self:center;justify-content:center}
+.pc-2col .legend li{justify-content:flex-start;column-gap:14px}
+.pc-2col .legend li .leg-r{margin-left:auto;justify-content:flex-end}
+.pc-2col .pie-layout{justify-content:center;align-items:center}
+.pc-2col .pie-box{align-self:center}
+
+@media(min-width:960px){.dash-grid{grid-auto-rows:1fr}}
+@media(max-width:959px){#tabBody>.dash-grid{flex:1 1 auto!important}}
+
+.pc-2col .dash-goal-row{align-items:center;gap:14px}
+.pc-2col .dash-goal-row .dash-gauge-box{margin-top:auto!important;margin-bottom:auto!important}
+.pc-2col .dash-cover{margin-top:auto;margin-bottom:auto}
+@media(max-width:959px){.dash-cover-top b{font-size:46px}.dash-cover-track{height:20px}.dash-cover{gap:12px}}
+.dash-share-list{display:flex;flex-direction:column;gap:11px;width:100%}
+.dash-share{display:grid;grid-template-columns:96px 1fr 54px;align-items:center;gap:10px;font-size:12px}
+.dash-share-l{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-share-t{display:block;height:16px;border-radius:999px;background:rgba(148,197,225,.12);overflow:hidden}
+.dash-share-t i{display:block;height:100%;border-radius:999px;transition:width .3s}
+.dash-share-v{text-align:right;font-weight:800;font-size:12.5px;white-space:nowrap}
+.pc-2col .dash-goal-eq{margin-top:auto;margin-bottom:22px}
+
 </style>
 </head>
 <body>
@@ -2741,7 +2777,9 @@ function dashAnnualChartSVG(rows){
     const c = Math.round(v / 1e7);
     return c ? `${c}천만` : `${Math.round(v / 1e4)}만`;
   };
-  const W = 560, H = 240, PL = 58, PR = 42, PT = 36, PB = 34;
+  const narrow = (window.innerWidth || 1200) < 960;
+  const W = narrow ? 420 : 560, H = narrow ? 290 : 280, PL = narrow ? 48 : 58, PR = narrow ? 30 : 40, PT = narrow ? 26 : 22, PB = narrow ? 26 : 26;
+  const FS = narrow ? 13 : 11.5, BFS = narrow ? 13 : 11.5, DOT = narrow ? 4.2 : 3.6;
   const nws = rows.map(r=>r.jc+r.sc+r.div+r.coin+r.safe+r.pen+r.tan-r.ds-r.dl);
   const liqs = rows.map(r=>r.jc+r.sc+r.div+r.coin+r.safe+r.pen-r.ds-r.dl);
   const all = [...nws, ...liqs];
@@ -2755,37 +2793,33 @@ function dashAnnualChartSVG(rows){
   liqs.forEach((v,i)=>{ if (v > liqs[maxLiqi]) maxLiqi = i; });
   const ticks = [0, .25, .5, .75, 1].map(f=>{
     const v = minV + (maxV-minV)*f, y = sy(v);
-    return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W-PR}" y2="${y.toFixed(1)}" stroke="rgba(148,197,225,.14)"/><text x="${PL-8}" y="${(y+4).toFixed(1)}" text-anchor="end" fill="#8aa2bd" font-size="11">${fmtY(v)}</text>`;
+    return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W-PR}" y2="${y.toFixed(1)}" stroke="rgba(148,197,225,.14)"/><text x="${PL-8}" y="${(y+4).toFixed(1)}" text-anchor="end" fill="#8aa2bd" font-size="${FS}">${fmtY(v)}</text>`;
   }).join("");
   const last = rows.length-1, mid = Math.floor(last/2);
   const nwTxt = `최고 ${fmtEok(nws[maxNWi])}`;
   const liqTxt = `최고 ${fmtEok(liqs[maxLiqi])}`;
-  const nwW = Math.max(76, nwTxt.length * 7.8 + 14);
-  const liqW = Math.max(76, liqTxt.length * 7.8 + 14);
+  const nwW = Math.max(76, nwTxt.length * (narrow ? 9.4 : 8.2) + 16);
+  const liqW = Math.max(76, liqTxt.length * (narrow ? 9.4 : 8.2) + 16);
   const nwX = Math.min(W - PR - nwW/2 + 6, Math.max(PL + nwW/2, sx(maxNWi)));
   const liqX = Math.min(W - PR - liqW/2 + 6, Math.max(PL + liqW/2, sx(maxLiqi)));
   const nwY = Math.max(18, sy(nws[maxNWi]) - 18);
   const liqY = Math.min(H - PB - 4, sy(liqs[maxLiqi]) + 26);
-  const dots = (arr, col) => arr.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="3.4" fill="${col}"/>`).join("");
+  const dots = (arr, col) => arr.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="${DOT}" fill="${col}"/>`).join("");
   return `
-    <div class="dash-pill-leg">
-      <span><i style="background:#38bdf8"></i>자본</span>
-      <span><i style="background:#34e0a1"></i>순 현금자본</span>
-    </div>
     <div class="chart-wrap">
-      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="width:100%;height:auto;min-height:198px;display:block;aspect-ratio:${W}/${H}" role="img" aria-label="연간 추이">
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="width:100%;height:auto;display:block;aspect-ratio:${W}/${H}" role="img" aria-label="연간 추이">
         ${ticks}
         <path d="${path(nws)}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="${path(liqs)}" fill="none" stroke="#34e0a1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
         ${dots(nws, "#38bdf8")}
         ${dots(liqs, "#34e0a1")}
         <rect x="${(nwX - nwW/2).toFixed(1)}" y="${(nwY - 12).toFixed(1)}" width="${nwW.toFixed(1)}" height="18" rx="9" fill="#0b1829" fill-opacity=".92" stroke="rgba(56,189,248,.45)" stroke-width="1"/>
-        <text x="${nwX.toFixed(1)}" y="${(nwY + 1).toFixed(1)}" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">${nwTxt}</text>
+        <text x="${nwX.toFixed(1)}" y="${(nwY + 1).toFixed(1)}" text-anchor="middle" fill="#7dd3fc" font-size="${BFS}" font-weight="800">${nwTxt}</text>
         <rect x="${(liqX - liqW/2).toFixed(1)}" y="${(liqY - 12).toFixed(1)}" width="${liqW.toFixed(1)}" height="18" rx="9" fill="#0b1829" fill-opacity=".92" stroke="rgba(52,224,161,.45)" stroke-width="1"/>
-        <text x="${liqX.toFixed(1)}" y="${(liqY + 1).toFixed(1)}" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">${liqTxt}</text>
-        <text x="${sx(0)}" y="${H-9}" fill="#8aa2bd" font-size="11">${rows[0].ym.replace("-",".")}</text>
-        <text x="${sx(mid)}" y="${H-9}" text-anchor="middle" fill="#8aa2bd" font-size="11">${rows[mid].ym.replace("-",".")}</text>
-        <text x="${sx(last)}" y="${H-9}" text-anchor="end" fill="#8aa2bd" font-size="11">${rows[last].ym.replace("-",".")}</text>
+        <text x="${liqX.toFixed(1)}" y="${(liqY + 1).toFixed(1)}" text-anchor="middle" fill="#6ee7b7" font-size="${BFS}" font-weight="800">${liqTxt}</text>
+        <text x="${sx(0)}" y="${H-9}" fill="#8aa2bd" font-size="${FS}">${rows[0].ym.replace("-",".")}</text>
+        <text x="${sx(mid)}" y="${H-9}" text-anchor="middle" fill="#8aa2bd" font-size="${FS}">${rows[mid].ym.replace("-",".")}</text>
+        <text x="${sx(last)}" y="${H-9}" text-anchor="end" fill="#8aa2bd" font-size="${FS}">${rows[last].ym.replace("-",".")}</text>
       </svg>
     </div>
     <div class="dash-ann-foot">
@@ -2809,6 +2843,7 @@ function renderDashboard(){
   const coverPct = coverTarget > 0 ? Math.min(999, moDiv / coverTarget * 100) : 0;
   const barW = Math.min(100, coverPct);
   const gDash = (Math.min(100, coverPct) / 100 * 440).toFixed(1);
+  const shareTotal = state.annDiv / 12 + coverTarget + Math.round(moDiv);
 
   const sgTxt = document.getElementById("sbGoalTxt");
   const sgFill = document.getElementById("sbGoalFill");
@@ -2834,7 +2869,7 @@ function renderDashboard(){
   const fmtMan = v => `${Math.round(v / 1e4).toLocaleString("ko-KR")}만`;
 
   document.getElementById("tabBody").innerHTML = `
-    <div class="pc-2col">
+    <div class="pc-2col dash-grid">
       <section class="card">
         <div class="card-head">
           <h2 class="card-title">🥧 황금비율 자산배분</h2>
@@ -2846,35 +2881,16 @@ function renderDashboard(){
       <section class="card">
         <div class="card-head">
           <h2 class="card-title">연간 추이</h2>
-          <button type="button" class="dash-link" data-jump="annual">자세히 보기 &gt;</button>
+          <div class="dash-head-right">
+            <div class="dash-pill-leg">
+              <span><i style="background:#38bdf8"></i>자본</span>
+              <span><i style="background:#34e0a1"></i>순 현금자본</span>
+            </div>
+            <button type="button" class="dash-link trend-more" data-jump="annual">자세히 보기 &gt;</button>
+          </div>
         </div>
         <div class="dash-sub">${annRange ? `${annRange} · ` : ""}자본·순현금자본</div>
         ${dashAnnualChartSVG(sorted)}
-      </section>
-    </div>
-    <div class="pc-2col">
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">🎯 목표 달성률 (배당 커버)</h2>
-          <button type="button" class="dash-link" data-jump="dividend">시뮬레이터 →</button>
-        </div>
-        <div class="dash-goal-row">
-          <div class="dash-gauge-box">
-            <svg viewBox="0 0 176 176" width="176" height="176">
-              <circle cx="88" cy="88" r="70" fill="none" stroke="rgba(148,197,225,.14)" stroke-width="16"/>
-              <circle cx="88" cy="88" r="70" fill="none" stroke="#34e0a1" stroke-width="16" stroke-linecap="round" stroke-dasharray="${gDash} 440" transform="rotate(-90 88 88)"/>
-            </svg>
-            <div class="dash-gauge-c"><b class="num">${coverPct.toFixed(1)}%</b><span>월 고정+생활비 대비</span></div>
-          </div>
-          <div class="dash-goal-eq">
-            <div class="dash-mini"><span>연 예상 배당</span><b class="num">${won(state.annDiv)}</b></div>
-            <div class="dash-mini"><span>월 고정+생활비</span><b class="num">${won(coverTarget)}</b></div>
-            <div class="dash-eq-op" aria-hidden="true">−</div>
-            <div class="dash-mini"><span>월 예상 배당</span><b class="num">${won(Math.round(moDiv))}</b></div>
-            <div class="dash-eq-op" aria-hidden="true">=</div>
-            <div class="dash-mini ${coverTarget - moDiv > 0 ? "shortfall" : "met"}"><span>부족 금액(월)</span><b class="num">${won(Math.max(0, Math.round(coverTarget - moDiv)))}</b></div>
-          </div>
-        </div>
       </section>
       <section class="card">
         <div class="card-head">
@@ -2896,11 +2912,44 @@ function renderDashboard(){
           </div>
         ` : `<p class="card-note">표시할 지출 기록이 없습니다.</p>`}
       </section>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">🎯 목표 달성률 (배당 커버)</h2>
+          <button type="button" class="dash-link" data-jump="dividend">시뮬레이터 →</button>
+        </div>
+        <div class="dash-goal-row">
+          <div class="dash-cover">
+            <div class="dash-cover-top"><b class="num">${coverPct.toFixed(1)}%</b><span>월 고정+생활비 대비</span></div>
+            <div class="dash-cover-track"><div class="dash-cover-fill" style="width:${Math.max(2, Math.min(100, coverPct)).toFixed(1)}%"></div></div>
+            <p class="dash-cover-note">${coverTarget - moDiv > 0 ? "배당만으로는 고정지출과 생활비를 아직 다 메우지 못합니다." : "🎉 배당만으로 고정지출과 생활비를 100% 커버하고 있어요!"}</p>
+          </div>
+          <div class="dash-goal-eq">
+            <div class="dash-mini"><span>연 예상 배당</span><b class="num">${won(state.annDiv)}</b></div>
+            <div class="dash-mini"><span>월 고정+생활비</span><b class="num">${won(coverTarget)}</b></div>
+            <div class="dash-eq-op" aria-hidden="true">−</div>
+            <div class="dash-mini"><span>월 예상 배당</span><b class="num">${won(Math.round(moDiv))}</b></div>
+            <div class="dash-eq-op" aria-hidden="true">=</div>
+            <div class="dash-mini ${coverTarget - moDiv > 0 ? "shortfall" : "met"}"><span>부족 금액(월)</span><b class="num">${won(Math.max(0, Math.round(coverTarget - moDiv)))}</b></div>
+          </div>
+        </div>
+      </section>
     </div>
   `;
   document.getElementById("tabBody").querySelectorAll("[data-jump]").forEach(btn=>{
     btn.addEventListener("click", ()=>{ activeTab = btn.dataset.jump; render(); });
   });
+  equalizeDashCards();
+}
+
+function equalizeDashCards(){
+  const g = document.querySelector(".dash-grid");
+  if (!g) return;
+  const cards = [...g.children].filter(c=>c.classList.contains("card"));
+  if (!cards.length) return;
+  cards.forEach(c=>{ c.style.minHeight = ""; });
+  if ((window.innerWidth||1200) < 960) return;
+  const max = Math.max(...cards.map(c=>c.getBoundingClientRect().height));
+  if (max > 0) cards.forEach(c=>{ c.style.minHeight = Math.ceil(max) + "px"; });
 }
 
 /*TRIAL_LOCK_HOOK*/
@@ -2919,6 +2968,8 @@ function render(){
   else renderSalary();
 }
 
+let __wbRszT;
+window.addEventListener("resize", ()=>{ clearTimeout(__wbRszT); __wbRszT = setTimeout(()=>{ if (activeTab === "dashboard" && typeof renderDashboard === "function") renderDashboard(); }, 180); });
 document.getElementById("tabNav").addEventListener("click", e=>{
   const b = e.target.closest(".tab-btn");
   if (!b) return;

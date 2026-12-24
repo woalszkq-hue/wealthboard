@@ -2904,7 +2904,7 @@ function dashAnnualChartSVG(rows){
     return c ? `${c}천만` : `${Math.round(v / 1e4)}만`;
   };
   const narrow = (window.innerWidth || 1200) < 960;
-  const W = narrow ? 420 : 560, H = narrow ? 290 : 280, PL = narrow ? 48 : 58, PR = narrow ? 30 : 40, PT = narrow ? 26 : 22, PB = narrow ? 26 : 26;
+  const W = narrow ? 420 : 560, H = narrow ? 224 : 280, PL = narrow ? 48 : 58, PR = narrow ? 30 : 40, PT = narrow ? 26 : 22, PB = narrow ? 26 : 26;
   const FS = narrow ? 13 : 11.5, BFS = narrow ? 13 : 11.5, DOT = narrow ? 4.2 : 3.6;
   const nws = rows.map(r=>r.jc+r.sc+r.div+r.coin+r.safe+r.pen+r.tan-r.ds-r.dl);
   const liqs = rows.map(r=>r.jc+r.sc+r.div+r.coin+r.safe+r.pen-r.ds-r.dl);

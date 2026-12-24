@@ -1751,9 +1751,9 @@ function renderCurrent(){
   const pieSlices = assetGroups.map(g=>({ name: g.title, val: grpSum(g.id), color: g.color }));
 
   const base = Math.max(1, t.liquid);
-  const cma = itemValByName("비상금");
+  const cma = itemValByName("비상금") + itemValByName("군인공제회 예금");
   const goldAmt = itemValByName("금 현물") + itemValByName("골드바");
-  const usdAmt = itemValByName("달러") + itemValByName("미국채");
+  const usdAmt = itemValByName("달러") + itemValByName("미국채") + itemValByName("채권");
   const jpyAmt = itemValByName("엔화");
   const reitAmt = itemValByName("리츠");
   const etcCash = Math.max(0, t.jc + t.sc - cma);

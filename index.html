@@ -1745,10 +1745,22 @@ function donutSVG(slices, centerLabel, centerVal){
   </div>`;
 }
 
+function allocationSlices(pinkToCyan){
+  const cashIds = ["self_cash","spouse_cash"];
+  const out = [];
+  let cashSum = 0, cashGroup = null;
+  for (const g of state.groups){
+    if (g.kind==="debt_s" || g.kind==="debt_l") continue;
+    if (cashIds.includes(g.id)) { cashSum += grpSum(g.id); if (!cashGroup) cashGroup = g; continue; }
+    out.push({ name: g.title, val: grpSum(g.id), color: (pinkToCyan && g.color === "#ec4899") ? "#22d3ee" : g.color });
+  }
+  if (cashGroup) out.unshift({ name: "현금성 자산", val: cashSum, color: cashGroup.color });
+  return out;
+}
+
 function renderCurrent(){
   const t = calcTotals();
-  const assetGroups = state.groups.filter(g=>g.kind!=="debt_s" && g.kind!=="debt_l");
-  const pieSlices = assetGroups.map(g=>({ name: g.title, val: grpSum(g.id), color: g.color }));
+  const pieSlices = allocationSlices(false);
 
   const base = Math.max(1, t.liquid);
   const goldAmt = itemValByName("금 현물") + itemValByName("골드바");
@@ -1756,7 +1768,7 @@ function renderCurrent(){
   const jpyAmt = itemValByName("엔화");
   const reitAmt = itemValByName("리츠");
   const rebRows = [
-    { cat:"원화", sub:"본인·배우자 현금성", cur:t.jc + t.sc, tgt:0.45, color:"#38bdf8" },
+    { cat:"원화", sub:"비상금 CMA/예금 · 그외 기타 현금성", cur:t.jc + t.sc, tgt:0.45, color:"#38bdf8" },
     { cat:"배당", sub:"부부 배당 총액", cur:t.div, tgt:0.25, color:"#f59e0b" },
     { cat:"달러 합", sub:"달러 RP · 미국채 ETF", cur:usdAmt, tgt:0.07, color:"#10b981" },
     { cat:"엔화 RP", sub:"엔화 RP", cur:jpyAmt, tgt:0.03, color:"#14b8a6" },
@@ -2825,8 +2837,7 @@ function dashAnnualChartSVG(rows){
 
 function renderDashboard(){
   const t = calcTotals();
-  const assetGroups = state.groups.filter(g=>g.kind!=="debt_s" && g.kind!=="debt_l");
-  const assetSlices = assetGroups.map(g=>({ name: g.title, val: grpSum(g.id), color: g.color === "#ec4899" ? "#22d3ee" : g.color }));
+  const assetSlices = allocationSlices(true);
 
   const sorted = [...state.annual].sort((a,b)=>a.ym<b.ym?-1:1);
   const annRange = sorted.length ? `${sorted[0].ym.replace("-",".")} – ${sorted[sorted.length-1].ym.replace("-",".")}` : "";

@@ -548,6 +548,59 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 @keyframes wbShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .wb-shake{animation:wbShake .32s ease}
 #wbLicenseLockBtn{width:34px;height:34px;min-height:34px;padding:0;border-radius:10px;border:1px solid rgba(52,224,161,.3);background:rgba(14,30,51,.75);color:#cbd5e1;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+/* ── 잠금 비밀번호(PIN, 6자리) ── */
+#wbPinSetBtn{width:34px;height:34px;min-height:34px;padding:0;border-radius:10px;border:1px solid rgba(52,224,161,.3);background:rgba(14,30,51,.75);color:#cbd5e1;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+#wbPinSetBtn.on{border-color:rgba(52,224,161,.85);background:rgba(52,224,161,.2);box-shadow:0 0 0 2px rgba(52,224,161,.12)}
+.wb-lock-card.wb-pin-card{max-width:356px;padding:28px 24px 20px}
+.wb-pin-dots{display:flex;justify-content:center;gap:10px;margin:2px 0 10px;height:16px}
+.wb-pin-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(52,224,161,.5);background:rgba(7,19,34,.85);transition:background .12s,transform .12s,box-shadow .12s}
+.wb-pin-dots i.on{background:#34e0a1;border-color:#34e0a1;box-shadow:0 0 10px rgba(52,224,161,.55);transform:scale(1.12)}
+.wb-pin-dots.err i{border-color:#f87171}
+.wb-pin-msg{min-height:18px;margin:0 0 10px;font-size:12.5px;font-weight:700;color:#f87171;line-height:1.4}
+.wb-pin-msg.ok{color:#34e0a1}
+.wb-pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:264px;margin:0 auto;transition:opacity .15s}
+.wb-pin-pad.busy{opacity:.55;pointer-events:none}
+.wb-pin-key{height:50px;border-radius:14px;border:1px solid rgba(148,197,225,.22);background:linear-gradient(180deg,rgba(18,37,61,.95),rgba(11,24,41,.95));color:#f0f7ff;font-size:20px;font-weight:800;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .06s,background .12s,border-color .12s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wb-pin-key:hover{border-color:rgba(52,224,161,.5);background:rgba(20,48,72,.95)}
+.wb-pin-key:active{transform:scale(.96);background:rgba(52,224,161,.2);border-color:rgba(52,224,161,.6)}
+.wb-pin-key.fn{font-size:14px;font-weight:800;color:#94a3b8;letter-spacing:.02em}
+.wb-pin-key:focus-visible{outline:2px solid #34e0a1;outline-offset:2px}
+.wb-pin-lockbox{padding:4px 0 2px}
+.wb-pin-lockbox[hidden]{display:none}
+.wb-pin-lock-ico{font-size:24px;margin-bottom:4px;line-height:1}
+.wb-pin-count{font-size:38px;font-weight:900;letter-spacing:.04em;color:#fbbf24;line-height:1.15;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(251,191,36,.28)}
+.wb-pin-lock-txt{margin:6px auto 0;max-width:250px;font-size:12px;line-height:1.5;color:#cbd5e1}
+.wb-pin-hint{min-height:17px;margin:11px 0 9px;font-size:11px;font-weight:600;color:#7f93ab;line-height:1.4}
+.wb-pin-err{min-height:17px;margin-top:8px;font-size:12px;font-weight:600;color:#f87171;line-height:1.4}
+.wb-pin-status{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(52,224,161,.1);border:1px solid rgba(52,224,161,.25);font-size:12px;font-weight:800;color:#34e0a1;text-align:left}
+.wb-pin-status i{width:7px;height:7px;border-radius:50%;background:#34e0a1;box-shadow:0 0 8px rgba(52,224,161,.8);flex:0 0 auto}
+.wb-pin-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:12px;border-radius:12px;background:rgba(7,19,34,.75);border:1px solid rgba(148,163,184,.18)}
+.wb-pin-tabs button{height:34px;border:0;border-radius:9px;background:transparent;color:#94a3b8;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer}
+.wb-pin-tabs button.on{background:rgba(52,224,161,.16);color:#34e0a1;box-shadow:inset 0 0 0 1px rgba(52,224,161,.28)}
+.wb-pin-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,8,15,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;color:#f1f5f9}
+.wb-pin-modal.open{display:flex}
+.wb-pin-sheet{position:relative;width:100%;max-width:376px;max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(180deg,#102540 0%,#0a1829 60%,#081422 100%);border:1px solid rgba(52,224,161,.3);border-radius:20px;padding:22px 20px 16px;box-shadow:0 28px 70px rgba(0,0,0,.6);text-align:center}
+.wb-pin-x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:9px;border:1px solid rgba(148,163,184,.25);background:rgba(7,19,34,.6);color:#94a3b8;font-size:12px;cursor:pointer;line-height:1}
+.wb-pin-head{display:flex;align-items:center;gap:11px;margin:0 26px 14px 0;text-align:left}
+.wb-pin-head .ic{width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(52,224,161,.13);border:1px solid rgba(52,224,161,.34);box-shadow:inset 0 0 18px rgba(52,224,161,.08)}
+.wb-pin-head h3{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.02em;color:#f1f5f9}
+.wb-pin-head p{margin:2px 0 0;font-size:11.5px;color:#93a6bd;line-height:1.4}
+.wb-pin-field{margin-bottom:10px;text-align:left}
+.wb-pin-field label{display:block;margin-bottom:5px;font-size:11.5px;font-weight:700;color:#9db0c6}
+.wb-pin-inp{display:block;width:100%;height:44px;padding:0 6px 0 16px;border-radius:12px;border:1px solid rgba(148,163,184,.28);background:#071322;color:#f8fafc;font-size:19px;font-weight:800;letter-spacing:.42em;text-align:center;outline:none;font-family:inherit;box-sizing:border-box}
+.wb-pin-inp::placeholder{color:#3d526a;font-size:14px;letter-spacing:.28em}
+.wb-pin-inp:focus{border-color:#34e0a1;box-shadow:0 0 0 3px rgba(52,224,161,.16)}
+.wb-pin-note{margin:13px 0 0;padding-top:11px;border-top:1px solid rgba(148,163,184,.16);font-size:10.5px;line-height:1.55;color:#7a8ea5;text-align:left}
+.wb-pin-btn-danger{background:rgba(248,113,113,.14)!important;border:1px solid rgba(248,113,113,.5)!important;color:#fca5a5!important}
+.wb-pin-ok-ic{width:52px;height:52px;margin:4px auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#04221a;background:linear-gradient(135deg,#2dd4bf,#10b981);box-shadow:0 0 0 6px rgba(52,224,161,.12),0 8px 22px rgba(16,185,129,.35)}
+.wb-pin-sheet h3{margin:0 0 6px;font-size:16.5px;font-weight:900;letter-spacing:-.02em}
+.wb-pin-notice-txt{margin:0 0 16px;font-size:12.5px;line-height:1.55;color:#9db0c6}
+.wb-pin-notice-card .wb-lock-btn-sub{margin-top:8px}
+.wb-pin-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);z-index:100050;padding:10px 18px;border-radius:999px;background:#0d2138;border:1px solid rgba(52,224,161,.55);color:#eafff6;font-size:12.5px;font-weight:800;box-shadow:0 12px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;max-width:calc(100vw - 32px)}
+.wb-pin-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){.wb-pin-key{height:48px}.wb-pin-dots{gap:9px}}
+@media (max-width:959px){#themeBtn{flex:0 0 auto}.hero-row-top{gap:6px!important}}
+@media (min-width:960px){#wbPinSetBtn{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;font-size:13px!important;flex:0 0 auto!important}}
 </style>
 </head>
 <body>
@@ -626,7 +679,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
       <main id="tabBody"></main>
 
       <footer class="license-footer">
-        <div><strong>이용 · 라이선스 안내:</strong> 본 웹앱은 구매자 <strong>본인만</strong> 사용하는 개인 이용권(1회용 코드 · 최대 2기기) 상품입니다. 데이터는 현재 기기 브라우저에 저장되므로 정기적인 <strong>엑셀 백업</strong>을 권장합니다.</div>
+        <div><strong>이용 · 라이선스 안내:</strong> 본 웹앱은 구매자 <strong>본인만</strong> 사용하는 개인 이용권(구매자 전용 보안 코드) 상품입니다. 데이터는 현재 기기 브라우저에 저장되므로 정기적인 <strong>엑셀 백업</strong>을 권장합니다.</div>
         <div class="license-copy">© 2026 <span class="lc-red">웰스크래프트(WEALTHCRAFT)</span>·모든 권리 보유. 본 앱과 엑셀·가이드·디자인의 저작권은 <span class="lc-red">웰스크래프트</span>에 있습니다. 구매자 본인 사용 외의 <span class="lc-red">무단 복제·공유·배포·재판매·2차 저작물</span> 작성은 엄격히 금지됩니다. 위반 시 저작권법 등 관련 법령에 따라 <span class="lc-red">민·형사상 책임</span>을 묻습니다.</div>
       </footer>
     </div>
@@ -2864,7 +2917,84 @@ render();
     <div class="wb-lock-err" id="wbLockErr"></div>
     <p class="wb-lock-copy">© 2026 웰스크래프트(WEALTHCRAFT) · 무단 복제 · 배포 금지</p>
   </form>
+  <div class="wb-lock-card wb-pin-card" id="wbPinCard" style="display:none">
+    <div class="wb-lock-logo"><img id="wbPinLogo" alt="웰스보드"></div>
+    <h2>잠금 비밀번호</h2>
+    <p class="wb-lock-sub" id="wbPinSub">6자리 숫자를 입력해 주세요</p>
+    <div class="wb-pin-dots" id="wbPinDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wb-pin-msg" id="wbPinMsg" aria-live="polite"></div>
+    <div class="wb-pin-pad" id="wbPinPad">
+      <button type="button" class="wb-pin-key" data-k="1">1</button>
+      <button type="button" class="wb-pin-key" data-k="2">2</button>
+      <button type="button" class="wb-pin-key" data-k="3">3</button>
+      <button type="button" class="wb-pin-key" data-k="4">4</button>
+      <button type="button" class="wb-pin-key" data-k="5">5</button>
+      <button type="button" class="wb-pin-key" data-k="6">6</button>
+      <button type="button" class="wb-pin-key" data-k="7">7</button>
+      <button type="button" class="wb-pin-key" data-k="8">8</button>
+      <button type="button" class="wb-pin-key" data-k="9">9</button>
+      <button type="button" class="wb-pin-key fn" data-k="clear">C</button>
+      <button type="button" class="wb-pin-key" data-k="0">0</button>
+      <button type="button" class="wb-pin-key fn" data-k="del">⌫</button>
+    </div>
+    <div class="wb-pin-lockbox" id="wbPinLockBox" hidden>
+      <div class="wb-pin-lock-ico">⏳</div>
+      <div class="wb-pin-count" id="wbPinCount">00:30</div>
+      <div class="wb-pin-lock-txt">너무 많이 틀렸습니다.<br>잠시 후 다시 시도할 수 있어요.</div>
+    </div>
+    <div class="wb-pin-hint" id="wbPinHint">5회 연속 틀리면 잠시 잠깁니다</div>
+    <button type="button" class="wb-lock-btn-sub" id="wbPinUseCode">구매자 코드로 잠금 해제</button>
+    <p class="wb-lock-copy">© 2026 웰스크래프트(WEALTHCRAFT) · 무단 복제 · 배포 금지</p>
+  </div>
 </div>
+<div class="wb-pin-modal" id="wbPinModal" role="dialog" aria-modal="true" aria-label="잠금 비밀번호 설정">
+  <div class="wb-pin-sheet">
+    <button type="button" class="wb-pin-x" id="wbPinModalClose" aria-label="닫기">✕</button>
+    <div class="wb-pin-head">
+      <div class="ic">🔐</div>
+      <div><h3 id="wbPinModalTitle">잠금 비밀번호 설정</h3><p id="wbPinModalSub">앱을 열 때 6자리 숫자로 잠급니다</p></div>
+    </div>
+    <form id="wbPinSetForm" autocomplete="off">
+      <div class="wb-pin-field"><label for="wbPinNew1">새 잠금 비밀번호 (숫자 6자리)</label>
+        <input class="wb-pin-inp" id="wbPinNew1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="● ● ● ● ● ●" autocomplete="new-password" autocorrect="off" spellcheck="false"></div>
+      <div class="wb-pin-field"><label for="wbPinNew2">한 번 더 입력</label>
+        <input class="wb-pin-inp" id="wbPinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="● ● ● ● ● ●" autocomplete="new-password" autocorrect="off" spellcheck="false"></div>
+      <button type="submit" class="wb-lock-btn" id="wbPinSetBtnSubmit">잠금 비밀번호 켜기</button>
+      <div class="wb-pin-err" id="wbPinSetErr"></div>
+    </form>
+    <div id="wbPinManage" style="display:none">
+      <div class="wb-pin-status"><i></i>잠금 비밀번호 사용 중</div>
+      <div class="wb-pin-tabs" role="tablist">
+        <button type="button" class="on" id="wbPinTabChange" data-mode="change">비밀번호 바꾸기</button>
+        <button type="button" id="wbPinTabOff" data-mode="off">잠금 끄기</button>
+      </div>
+      <form id="wbPinManageForm" autocomplete="off">
+        <div class="wb-pin-field"><label for="wbPinCur">현재 비밀번호</label>
+          <input class="wb-pin-inp" id="wbPinCur" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="● ● ● ● ● ●" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+        <div id="wbPinChangeFields">
+          <div class="wb-pin-field"><label for="wbPinChg1">새 비밀번호 (숫자 6자리)</label>
+            <input class="wb-pin-inp" id="wbPinChg1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="● ● ● ● ● ●" autocomplete="new-password" autocorrect="off" spellcheck="false"></div>
+          <div class="wb-pin-field"><label for="wbPinChg2">새 비밀번호 확인</label>
+            <input class="wb-pin-inp" id="wbPinChg2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="● ● ● ● ● ●" autocomplete="new-password" autocorrect="off" spellcheck="false"></div>
+        </div>
+        <button type="submit" class="wb-lock-btn" id="wbPinManageBtn">비밀번호 바꾸기</button>
+        <div class="wb-pin-err" id="wbPinManageErr"></div>
+      </form>
+    </div>
+    <p class="wb-pin-note">화면 접근을 잠그는 기능이며, 기기 브라우저에 저장된 데이터를 암호화하는 금고는 아닙니다. 비밀번호는 이 기기에 해시로만 저장되고, 잊으면 ‘구매자 코드로 잠금 해제’ 뒤 다시 설정할 수 있습니다.</p>
+  </div>
+</div>
+<div class="wb-pin-modal" id="wbPinNotice" role="dialog" aria-modal="true" aria-label="구매자 코드로 잠금 해제">
+  <div class="wb-pin-sheet wb-pin-notice-card">
+    <div class="wb-pin-ok-ic">✓</div>
+    <h3>구매자 코드로 잠금을 해제했습니다</h3>
+    <p class="wb-pin-notice-txt">잠금 비밀번호를 다시 설정하거나,<br>사용하지 않도록 지울 수 있어요.</p>
+    <button type="button" class="wb-lock-btn" id="wbPinNoticeReset">잠금 비밀번호 다시 설정</button>
+    <button type="button" class="wb-lock-btn-sub wb-pin-btn-danger" id="wbPinNoticeRemove">잠금 비밀번호 지우기</button>
+    <button type="button" class="wb-lock-btn-sub" id="wbPinNoticeClose">나중에</button>
+  </div>
+</div>
+<div class="wb-pin-toast" id="wbPinToast" role="status"></div>
 <script>
 /* 웰스보드 구매자 코드 인증 — verify-snippet.js(v1) 인라인 */
 
@@ -3090,9 +3220,20 @@ render();
       : null;
   }
 
+  function resetPinLockState() {
+    stopPinTimer();
+    pinState.open = false;
+    pinState.buf = "";
+    pinState.busy = false;
+    var pad = byId("wbPinPad");
+    if (pad) pad.classList.remove("busy");
+    renderPinDots();
+  }
+
   function hideLock(immediate) {
     var lockEl = byId("wbLock");
     if (!lockEl) return;
+    resetPinLockState();
     lockEl.classList.add("wb-hide");
     if (immediate) {
       lockEl.style.display = "none";
@@ -3105,9 +3246,22 @@ render();
     }, 260);
   }
 
+  // 구매자 코드 입력 화면 (기존 동작). PIN 화면과 같은 #wbLock 안에서 전환한다.
   function showLock(message, codeValue) {
+    showCodePane(message, codeValue);
+  }
+
+  function showCodePane(message, codeValue) {
     var lockEl = byId("wbLock");
     if (!lockEl) return;
+    stopPinTimer();
+    pinState.open = false;
+    pinState.buf = "";
+    pinState.busy = false;
+    var pinCard = byId("wbPinCard");
+    var form = byId("wbLockForm");
+    if (pinCard) pinCard.style.display = "none";
+    if (form) form.style.display = "";
     lockEl.style.display = "flex";
     lockEl.classList.remove("wb-hide");
     var err = byId("wbLockErr");
@@ -3120,6 +3274,648 @@ render();
       inp.value = codeValue || "";
       setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
     }
+  }
+
+  /* ───────────── 잠금 비밀번호 (6자리 PIN) ───────────── */
+  //  · 저장: 기기별 salt + 해시만 localStorage (PIN 원문은 어디에도 남기지 않는다)
+  //  · 5회 연속 오답 → 30초 → 1분 → 5분 → 30분 대기 (시각을 localStorage 에 저장해 새로고침으로 못 피함)
+  //  · 잊으면 '구매자 코드로 잠금 해제' → 구매자 코드 검증 성공 시 PIN 재설정/삭제
+  var PIN_KEY = "wb_pin_v1";              // { v, algo, iter, salt, hash, len, createdAt }
+  var PIN_GUARD_KEY = "wb_pin_guard_v1";  // { fails, stage, lockUntil }
+  var PIN_LEN = 6;
+  var PIN_MAX_FAILS = 5;
+  var PIN_LOCK_STEPS = [30000, 60000, 300000, 1800000]; // 30초 → 1분 → 5분 → 30분
+  var PIN_ALGO_SUBTLE = "PBKDF2-SHA256";
+  var PIN_ALGO_FALLBACK = "SHA256-ITER";
+  var PIN_SUBTLE_ITER = 120000;
+  var PIN_FALLBACK_ITER = 2500;
+
+  var pinState = { open: false, buf: "", busy: false, timer: null, resetAuthorized: false, modalMode: "change", viaCodeFromPin: false };
+
+  function hexFromBytes(bytes) {
+    var out = "";
+    for (var i = 0; i < bytes.length; i++) out += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+    return out;
+  }
+  function bytesFromHex(hex) {
+    var out = new Uint8Array(Math.floor(hex.length / 2));
+    for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+    return out;
+  }
+  function randomSaltHex() {
+    var b = new Uint8Array(16);
+    try {
+      if (global.crypto && global.crypto.getRandomValues) global.crypto.getRandomValues(b);
+      else for (var j = 0; j < 16; j++) b[j] = Math.floor(Math.random() * 256);
+    } catch (e) {
+      for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+    }
+    return hexFromBytes(b);
+  }
+  function subtleAvailable() {
+    try { return !!(global.crypto && global.crypto.subtle && typeof global.crypto.subtle.deriveBits === "function"); }
+    catch (e) { return false; }
+  }
+
+  // crypto.subtle 을 못 쓰는 환경(http 비보안 컨텍스트 등)용 순수 JS SHA-256 대체 해시
+  var PIN_SHA_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  function pinRotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  function pinSha256Hex(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0, (bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      for (var t = 0; t < 16; t++) {
+        w[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) | (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = (pinRotr(w[t - 15], 7) ^ pinRotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) >>> 0;
+        var s1 = (pinRotr(w[t - 2], 17) ^ pinRotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) >>> 0;
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = (pinRotr(e, 6) ^ pinRotr(e, 11) ^ pinRotr(e, 25)) >>> 0;
+        var ch = ((e & f) ^ (~e & g)) >>> 0;
+        var t1 = (h + S1 + ch + PIN_SHA_K[t] + w[t]) >>> 0;
+        var S0 = (pinRotr(a, 2) ^ pinRotr(a, 13) ^ pinRotr(a, 22)) >>> 0;
+        var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    var hex = "";
+    for (var k = 0; k < 8; k++) hex += ("00000000" + H[k].toString(16)).slice(-8);
+    return hex;
+  }
+
+  function derivePin(pin, record) {
+    if (record.algo === PIN_ALGO_SUBTLE) {
+      if (!subtleAvailable()) return Promise.reject(new Error("subtle_unavailable"));
+      var enc = new TextEncoder();
+      return global.crypto.subtle.importKey("raw", enc.encode(String(pin)), "PBKDF2", false, ["deriveBits"])
+        .then(function (key) {
+          return global.crypto.subtle.deriveBits(
+            { name: "PBKDF2", salt: bytesFromHex(record.salt), iterations: record.iter, hash: "SHA-256" },
+            key, 256
+          );
+        })
+        .then(function (bits) { return hexFromBytes(new Uint8Array(bits)); });
+    }
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        var h = pinSha256Hex(record.salt + "|" + pin + "|" + record.iter);
+        for (var i = 1; i < record.iter; i++) h = pinSha256Hex(h + "|" + record.salt);
+        resolve(h);
+      }, 0);
+    });
+  }
+
+  function safeEqualHex(a, b) {
+    if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return diff === 0;
+  }
+
+  function readPin() {
+    var raw = lsGet(PIN_KEY);
+    if (!raw) return null;
+    try {
+      var p = JSON.parse(raw);
+      if (p && p.v === 1 && typeof p.salt === "string" && typeof p.hash === "string" && p.salt.length >= 16 && p.hash.length >= 32) return p;
+    } catch (e) {}
+    return null;
+  }
+  function hasPin() { return !!readPin(); }
+  function writePinRecord(p) { lsSet(PIN_KEY, JSON.stringify(p)); }
+  function removePin() { lsDel(PIN_KEY); lsDel(PIN_GUARD_KEY); }
+
+  function readGuard() {
+    var g = { fails: 0, stage: 0, lockUntil: 0 };
+    var raw = lsGet(PIN_GUARD_KEY);
+    if (!raw) return g;
+    try {
+      var p = JSON.parse(raw);
+      if (p) {
+        g.fails = Math.max(0, parseInt(p.fails, 10) || 0);
+        g.stage = Math.max(0, parseInt(p.stage, 10) || 0);
+        g.lockUntil = Math.max(0, parseInt(p.lockUntil, 10) || 0);
+      }
+    } catch (e) {}
+    return g;
+  }
+  function writeGuard(g) {
+    lsSet(PIN_GUARD_KEY, JSON.stringify({ fails: g.fails || 0, stage: g.stage || 0, lockUntil: g.lockUntil || 0 }));
+  }
+  function clearGuard() { lsDel(PIN_GUARD_KEY); }
+  function guardRemaining() {
+    var g = readGuard();
+    return g.lockUntil > Date.now() ? g.lockUntil - Date.now() : 0;
+  }
+  function pinLockLabel(ms) { return ms >= 60000 ? Math.round(ms / 60000) + "분" : Math.round(ms / 1000) + "초"; }
+
+  function validatePin(pin) {
+    if (!/^[0-9]{6}$/.test(pin)) return "잠금 비밀번호는 숫자 6자리로 입력해 주세요.";
+    if (/^(\d)\1{5}$/.test(pin) || "0123456789".indexOf(pin) >= 0 || "9876543210".indexOf(pin) >= 0) {
+      return "111111·123456처럼 쉬운 번호는 사용할 수 없어요.";
+    }
+    return "";
+  }
+
+  function setPin(pin) {
+    var useSubtle = subtleAvailable();
+    var rec = {
+      v: 1,
+      algo: useSubtle ? PIN_ALGO_SUBTLE : PIN_ALGO_FALLBACK,
+      iter: useSubtle ? PIN_SUBTLE_ITER : PIN_FALLBACK_ITER,
+      salt: randomSaltHex(),
+      hash: "",
+      len: PIN_LEN,
+      createdAt: new Date().toISOString()
+    };
+    return derivePin(pin, rec).then(function (h) {
+      rec.hash = h;
+      writePinRecord(rec);
+      clearGuard();
+      return rec;
+    });
+  }
+
+  function verifyPin(pin) {
+    var rec = readPin();
+    if (!rec) return Promise.resolve({ ok: false, error: "no_pin" });
+    return derivePin(pin, rec).then(function (h) {
+      return { ok: safeEqualHex(h, rec.hash) };
+    }, function () {
+      return { ok: false, error: "cannot_verify" };
+    });
+  }
+
+  function recordPinFail() {
+    var g = readGuard();
+    if (g.lockUntil && g.lockUntil <= Date.now()) g.lockUntil = 0;
+    g.fails = (g.fails || 0) + 1;
+    var locked = false, lockMs = 0;
+    if (g.fails >= PIN_MAX_FAILS) {
+      var idx = Math.min(g.stage || 0, PIN_LOCK_STEPS.length - 1);
+      lockMs = PIN_LOCK_STEPS[idx];
+      g.lockUntil = Date.now() + lockMs;
+      g.stage = Math.min((g.stage || 0) + 1, PIN_LOCK_STEPS.length - 1);
+      g.fails = 0;
+      locked = true;
+    }
+    writeGuard(g);
+    return { guard: g, locked: locked, lockMs: lockMs };
+  }
+
+  function pinToast(msg) {
+    if (!msg) return;
+    var t = byId("wbPinToast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(pinToast._tm);
+    pinToast._tm = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+
+  function renderPinDots() {
+    var wrap = byId("wbPinDots");
+    if (!wrap) return;
+    var dots = wrap.querySelectorAll("i");
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i < pinState.buf.length);
+  }
+  function shakePinCard() {
+    var card = byId("wbPinCard");
+    var dots = byId("wbPinDots");
+    if (dots) {
+      dots.classList.add("err");
+      setTimeout(function () { dots.classList.remove("err"); }, 520);
+    }
+    if (!card) return;
+    card.classList.remove("wb-shake");
+    void card.offsetWidth;
+    card.classList.add("wb-shake");
+    setTimeout(function () { card.classList.remove("wb-shake"); }, 380);
+  }
+
+  function updatePinCountdown() {
+    var el = byId("wbPinCount");
+    if (!el) return;
+    var s = Math.ceil(Math.max(0, guardRemaining()) / 1000);
+    var m = Math.floor(s / 60), sec = s % 60;
+    el.textContent = (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+  function stopPinTimer() {
+    if (pinState.timer) { clearInterval(pinState.timer); pinState.timer = null; }
+  }
+  function startPinTimer() {
+    stopPinTimer();
+    pinState.timer = setInterval(function () {
+      if (guardRemaining() <= 0) {
+        stopPinTimer();
+        var g = readGuard();
+        g.lockUntil = 0;
+        g.fails = 0;
+        writeGuard(g);
+        applyGuardToUi();
+        return;
+      }
+      updatePinCountdown();
+    }, 250);
+  }
+
+  function updatePinHint() {
+    var hint = byId("wbPinHint");
+    if (!hint) return;
+    if (guardRemaining() > 0) return;
+    var g = readGuard();
+    if (g.fails > 0) hint.textContent = "틀린 횟수 " + g.fails + "/" + PIN_MAX_FAILS + " · " + (PIN_MAX_FAILS - g.fails) + "회 더 틀리면 잠깁니다";
+    else hint.textContent = "5회 연속 틀리면 잠시 잠깁니다";
+  }
+
+  function applyGuardToUi() {
+    var rem = guardRemaining();
+    var g = readGuard();
+    var pad = byId("wbPinPad");
+    var box = byId("wbPinLockBox");
+    var hint = byId("wbPinHint");
+    var sub = byId("wbPinSub");
+    if (rem > 0) {
+      if (pad) pad.style.display = "none";
+      if (box) box.hidden = false;
+      if (sub) sub.textContent = "잠시 후 다시 시도할 수 있어요";
+      if (hint) {
+        var nextIdx = Math.min(g.stage || 0, PIN_LOCK_STEPS.length - 1);
+        hint.textContent = "다음에 5회 더 틀리면 " + pinLockLabel(PIN_LOCK_STEPS[nextIdx]) + " 동안 잠깁니다";
+      }
+      pinState.buf = "";
+      renderPinDots();
+      updatePinCountdown();
+      startPinTimer();
+    } else {
+      if (pad) pad.style.display = "";
+      if (box) box.hidden = true;
+      if (sub) sub.textContent = "6자리 숫자를 입력해 주세요";
+      stopPinTimer();
+      updatePinHint();
+    }
+  }
+
+  function showPinLock(message) {
+    var lockEl = byId("wbLock");
+    if (!lockEl) return;
+    if (!hasPin()) { showCodePane(message || "", ""); return; }
+    stopPinTimer();
+    pinState.busy = false;
+    pinState.buf = "";
+    pinState.open = true;
+    var form = byId("wbLockForm");
+    var pinCard = byId("wbPinCard");
+    if (form) form.style.display = "none";
+    if (pinCard) pinCard.style.display = "";
+    lockEl.style.display = "flex";
+    lockEl.classList.remove("wb-hide");
+    var pad = byId("wbPinPad");
+    if (pad) pad.classList.remove("busy");
+    var msgEl = byId("wbPinMsg");
+    if (msgEl) { msgEl.textContent = message || ""; msgEl.classList.remove("ok"); }
+    renderPinDots();
+    applyGuardToUi();
+  }
+
+  function pinDigit(d) {
+    if (!pinState.open || pinState.busy) return;
+    if (guardRemaining() > 0) { applyGuardToUi(); return; }
+    if (pinState.buf.length >= PIN_LEN) return;
+    pinState.buf += d;
+    var msgEl = byId("wbPinMsg");
+    if (msgEl) { msgEl.textContent = ""; msgEl.classList.remove("ok"); }
+    renderPinDots();
+    if (pinState.buf.length === PIN_LEN) setTimeout(submitPin, 120);
+  }
+  function pinDel() {
+    if (!pinState.open || pinState.busy) return;
+    pinState.buf = pinState.buf.slice(0, -1);
+    renderPinDots();
+  }
+  function pinClear() {
+    if (!pinState.open || pinState.busy) return;
+    pinState.buf = "";
+    renderPinDots();
+  }
+
+  function submitPin() {
+    if (!pinState.open || pinState.busy) return;
+    if (guardRemaining() > 0) { applyGuardToUi(); return; }
+    if (pinState.buf.length !== PIN_LEN) return;
+    pinState.busy = true;
+    var pad = byId("wbPinPad");
+    if (pad) pad.classList.add("busy");
+    var msgEl = byId("wbPinMsg");
+    if (msgEl) { msgEl.textContent = "확인 중…"; msgEl.classList.remove("ok"); }
+    verifyPin(pinState.buf).then(function (res) {
+      pinState.busy = false;
+      if (pad) pad.classList.remove("busy");
+      if (!pinState.open) return;
+      if (res && res.ok) {
+        clearGuard();
+        pinState.buf = "";
+        renderPinDots();
+        hideLock();
+        return;
+      }
+      if (res && res.error === "cannot_verify") {
+        pinState.buf = "";
+        renderPinDots();
+        if (msgEl) msgEl.textContent = "이 브라우저에서는 확인할 수 없어요. 구매자 코드로 잠금을 해제해 주세요.";
+        return;
+      }
+      pinState.buf = "";
+      renderPinDots();
+      var out = recordPinFail();
+      shakePinCard();
+      if (out.locked) {
+        if (msgEl) msgEl.textContent = "";
+        applyGuardToUi();
+      } else {
+        if (msgEl) msgEl.textContent = "비밀번호가 맞지 않습니다 · " + out.guard.fails + "/" + PIN_MAX_FAILS + "회";
+        updatePinHint();
+      }
+    });
+  }
+
+  function lockNowFromUi() {
+    var a = readAuth();
+    if (a && hasPin()) showPinLock("화면이 잠겼습니다. 잠금 비밀번호를 입력해 주세요.");
+    else showCodePane(a ? "코드를 다시 입력해 주세요." : "", a ? a.code : "");
+  }
+
+  function afterCodeUnlock() {
+    pinState.viaCodeFromPin = false;
+    clearGuard();
+    updatePinIndicators();
+    if (hasPin()) showPinNotice();
+  }
+
+  function showPinNotice() {
+    var n = byId("wbPinNotice");
+    if (n) n.classList.add("open");
+  }
+  function closePinNotice() {
+    var n = byId("wbPinNotice");
+    if (n) n.classList.remove("open");
+  }
+
+  function updatePinIndicators() {
+    var pb = byId("wbPinSetBtn");
+    if (pb) pb.classList.toggle("on", hasPin());
+    var lb = byId("wbLicenseLockBtn");
+    if (lb) lb.title = hasPin() ? "화면 잠그기 (잠금 비밀번호)" : "화면 잠그기 (같은 기기 · 코드 다시 입력)";
+  }
+
+  function clearPinInputs() {
+    var ids = ["wbPinNew1", "wbPinNew2", "wbPinCur", "wbPinChg1", "wbPinChg2"];
+    for (var i = 0; i < ids.length; i++) { var el = byId(ids[i]); if (el) el.value = ""; }
+    var e1 = byId("wbPinSetErr"), e2 = byId("wbPinManageErr");
+    if (e1) e1.textContent = "";
+    if (e2) e2.textContent = "";
+  }
+
+  function closePinModal() {
+    var m = byId("wbPinModal");
+    if (m) m.classList.remove("open");
+    clearPinInputs();
+  }
+
+  function openPinModal(forceSet) {
+    var modal = byId("wbPinModal");
+    if (!modal) return;
+    if (forceSet) pinState.resetAuthorized = true;
+    var isSet = hasPin();
+    var useSetForm = !isSet || pinState.resetAuthorized;
+    var setForm = byId("wbPinSetForm");
+    var manage = byId("wbPinManage");
+    var title = byId("wbPinModalTitle");
+    var sub = byId("wbPinModalSub");
+    clearPinInputs();
+    if (!useSetForm) {
+      if (setForm) setForm.style.display = "none";
+      if (manage) manage.style.display = "";
+      if (title) title.textContent = "잠금 비밀번호 관리";
+      if (sub) sub.textContent = "잠금 비밀번호를 바꾸거나 끌 수 있어요";
+      setManageMode("change");
+    } else {
+      if (manage) manage.style.display = "none";
+      if (setForm) setForm.style.display = "";
+      if (title) title.textContent = isSet ? "잠금 비밀번호 다시 설정" : "잠금 비밀번호 설정";
+      if (sub) sub.textContent = isSet ? "구매자 코드로 확인됐어요. 새 6자리 숫자를 정해 주세요" : "앱을 열 때 6자리 숫자로 잠급니다";
+    }
+    modal.classList.add("open");
+    setTimeout(function () {
+      var first = useSetForm ? byId("wbPinNew1") : byId("wbPinCur");
+      if (first) { try { first.focus(); } catch (e) {} }
+    }, 80);
+  }
+
+  function setManageMode(mode) {
+    pinState.modalMode = mode;
+    var tabC = byId("wbPinTabChange"), tabO = byId("wbPinTabOff");
+    if (tabC) tabC.classList.toggle("on", mode === "change");
+    if (tabO) tabO.classList.toggle("on", mode === "off");
+    var cf = byId("wbPinChangeFields");
+    if (cf) cf.style.display = mode === "change" ? "" : "none";
+    var btn = byId("wbPinManageBtn");
+    if (btn) {
+      btn.textContent = mode === "change" ? "비밀번호 바꾸기" : "잠금 비밀번호 끄기";
+      btn.className = mode === "change" ? "wb-lock-btn" : "wb-lock-btn wb-pin-btn-danger";
+    }
+    var c1 = byId("wbPinChg1"), c2 = byId("wbPinChg2"), err = byId("wbPinManageErr");
+    if (c1) c1.value = "";
+    if (c2) c2.value = "";
+    if (err) err.textContent = "";
+  }
+
+  function onPinSetSubmit(e) {
+    e.preventDefault();
+    var err = byId("wbPinSetErr");
+    var a = String((byId("wbPinNew1") && byId("wbPinNew1").value) || "").trim();
+    var b = String((byId("wbPinNew2") && byId("wbPinNew2").value) || "").trim();
+    var bad = validatePin(a);
+    if (bad) { if (err) err.textContent = bad; return; }
+    if (a !== b) { if (err) err.textContent = "두 번 입력한 비밀번호가 서로 달라요."; return; }
+    var btn = byId("wbPinSetBtnSubmit");
+    var label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "설정 중…"; }
+    if (err) err.textContent = "";
+    var wasReset = pinState.resetAuthorized;
+    setPin(a).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = label || "잠금 비밀번호 켜기"; }
+      pinState.resetAuthorized = false;
+      clearPinInputs();
+      closePinModal();
+      updatePinIndicators();
+      pinToast(wasReset ? "잠금 비밀번호를 다시 설정했습니다" : "잠금 비밀번호를 설정했습니다");
+    }, function () {
+      if (btn) { btn.disabled = false; btn.textContent = label || "잠금 비밀번호 켜기"; }
+      if (err) err.textContent = "설정에 실패했어요. 다시 시도해 주세요.";
+    });
+  }
+
+  function onPinManageSubmit(e) {
+    e.preventDefault();
+    var err = byId("wbPinManageErr");
+    var cur = String((byId("wbPinCur") && byId("wbPinCur").value) || "").trim();
+    if (!/^[0-9]{6}$/.test(cur)) { if (err) err.textContent = "현재 비밀번호 6자리를 입력해 주세요."; return; }
+    var mode = pinState.modalMode;
+    var n1 = "";
+    if (mode === "change") {
+      var n2 = String((byId("wbPinChg2") && byId("wbPinChg2").value) || "").trim();
+      n1 = String((byId("wbPinChg1") && byId("wbPinChg1").value) || "").trim();
+      var bad = validatePin(n1);
+      if (bad) { if (err) err.textContent = bad; return; }
+      if (n1 !== n2) { if (err) err.textContent = "새 비밀번호가 서로 달라요."; return; }
+      if (n1 === cur) { if (err) err.textContent = "현재 비밀번호와 다른 번호를 입력해 주세요."; return; }
+    }
+    var btn = byId("wbPinManageBtn");
+    var label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "확인 중…"; }
+    if (err) err.textContent = "";
+    verifyPin(cur).then(function (res) {
+      if (!res || !res.ok) {
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        if (err) err.textContent = (res && res.error === "cannot_verify")
+          ? "이 브라우저에서는 확인할 수 없어요. 구매자 코드로 잠금을 해제해 주세요."
+          : "현재 비밀번호가 맞지 않습니다.";
+        return;
+      }
+      if (mode === "change") {
+        setPin(n1).then(function () {
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+          closePinModal();
+          updatePinIndicators();
+          pinToast("잠금 비밀번호를 바꿨습니다");
+        }, function () {
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+          if (err) err.textContent = "변경에 실패했어요. 다시 시도해 주세요.";
+        });
+      } else {
+        removePin();
+        pinState.resetAuthorized = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        closePinModal();
+        updatePinIndicators();
+        pinToast("잠금 비밀번호를 껐습니다");
+      }
+    }, function () {
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      if (err) err.textContent = "확인에 실패했어요. 다시 시도해 주세요.";
+    });
+  }
+
+  function setupPinUi(lockEl) {
+    if (typeof global.document === "undefined" || !global.document) return;
+    if (global.document.__wbPinUiReady) return;
+    global.document.__wbPinUiReady = true;
+
+    var pinLogo = byId("wbPinLogo");
+    var lockLogoImg = lockEl ? lockEl.querySelector("#wbLockForm .wb-lock-logo img") : null;
+    if (pinLogo && lockLogoImg) pinLogo.src = lockLogoImg.getAttribute("src") || "";
+
+    // 🔑 잠금 비밀번호 설정 버튼 (헤더 · 🔒 옆)
+    if (!byId("wbPinSetBtn")) {
+      var refBtn = byId("wbLicenseLockBtn") || byId("themeBtn");
+      var pb = global.document.createElement("button");
+      pb.type = "button";
+      pb.id = "wbPinSetBtn";
+      pb.textContent = "🔑";
+      pb.title = "잠금 비밀번호 설정 (켜기 · 변경 · 끄기)";
+      if (refBtn && refBtn.parentNode) refBtn.parentNode.insertBefore(pb, refBtn);
+      else if (global.document.body) global.document.body.appendChild(pb);
+      pb.addEventListener("click", function () { openPinModal(false); });
+    }
+
+    var pad = byId("wbPinPad");
+    if (pad) pad.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button[data-k]") : null;
+      if (!b) return;
+      var k = b.getAttribute("data-k");
+      if (k === "del") pinDel();
+      else if (k === "clear") pinClear();
+      else pinDigit(k);
+    });
+
+    var useCode = byId("wbPinUseCode");
+    if (useCode) useCode.addEventListener("click", function () {
+      pinState.viaCodeFromPin = true;
+      showCodePane("", "");
+    });
+
+    var setForm = byId("wbPinSetForm");
+    if (setForm) setForm.addEventListener("submit", onPinSetSubmit);
+    var manageForm = byId("wbPinManageForm");
+    if (manageForm) manageForm.addEventListener("submit", onPinManageSubmit);
+    var tabC = byId("wbPinTabChange"), tabO = byId("wbPinTabOff");
+    if (tabC) tabC.addEventListener("click", function () { setManageMode("change"); });
+    if (tabO) tabO.addEventListener("click", function () { setManageMode("off"); });
+    var closeBtn = byId("wbPinModalClose");
+    if (closeBtn) closeBtn.addEventListener("click", closePinModal);
+    var modal = byId("wbPinModal");
+    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) closePinModal(); });
+    var noticeReset = byId("wbPinNoticeReset");
+    if (noticeReset) noticeReset.addEventListener("click", function () { closePinNotice(); openPinModal(true); });
+    var noticeRemove = byId("wbPinNoticeRemove");
+    if (noticeRemove) noticeRemove.addEventListener("click", function () {
+      removePin();
+      pinState.resetAuthorized = false;
+      closePinNotice();
+      updatePinIndicators();
+      pinToast("잠금 비밀번호를 지웠습니다");
+    });
+    var noticeClose = byId("wbPinNoticeClose");
+    if (noticeClose) noticeClose.addEventListener("click", closePinNotice);
+
+    // 숫자만 입력되도록
+    var inputs = global.document.querySelectorAll(".wb-pin-inp");
+    for (var i = 0; i < inputs.length; i++) {
+      (function (inp) {
+        inp.addEventListener("input", function () {
+          var v = String(inp.value || "").replace(/[^0-9]/g, "").slice(0, PIN_LEN);
+          if (inp.value !== v) inp.value = v;
+        });
+      })(inputs[i]);
+    }
+
+    // 키보드 숫자 입력 (PC)
+    global.document.addEventListener("keydown", function (e) {
+      if (!pinState.open) return;
+      if (e.key && e.key.length === 1 && e.key >= "0" && e.key <= "9") { e.preventDefault(); pinDigit(e.key); }
+      else if (e.key === "Backspace") { e.preventDefault(); pinDel(); }
+      else if (e.key === "Escape") { e.preventDefault(); pinClear(); }
+    });
+
+    updatePinIndicators();
   }
 
   function setupUi() {
@@ -3152,7 +3948,7 @@ render();
     var modal = byId("wbPwModal");
     if (modal) modal.style.display = "none";
 
-    // 🔒 화면 잠그기 버튼 (같은 기기 · 코드만 다시 입력)
+    // 🔒 화면 잠그기 버튼 (PIN이 있으면 PIN 입력 화면, 없으면 기존처럼 구매자 코드)
     if (typeof global.document !== "undefined" && !byId("wbLicenseLockBtn")) {
       var themeBtn = byId("themeBtn");
       var lb = global.document.createElement("button");
@@ -3163,10 +3959,12 @@ render();
       if (themeBtn && themeBtn.parentNode) themeBtn.parentNode.insertBefore(lb, themeBtn);
       else if (global.document.body) global.document.body.appendChild(lb);
       lb.addEventListener("click", function () {
-        var a = readAuth();
-        showLock(a ? "화면이 잠겼습니다. 코드를 다시 입력해 주세요." : "", a ? a.code : "");
+        lockNowFromUi();
       });
     }
+
+    // 🔑 잠금 비밀번호(PIN) UI 연결
+    setupPinUi(lockEl);
 
     var form = byId("wbLockForm");
     if (form) {
@@ -3188,6 +3986,7 @@ render();
             if (err) err.textContent = "";
             hideLock();
             if (inp) inp.value = "";
+            afterCodeUnlock();
           } else {
             if (err) err.textContent = (res && res.message) || "인증에 실패했습니다.";
             if (inp) { try { inp.focus(); inp.select(); } catch (e2) {} }
@@ -3199,6 +3998,7 @@ render();
             if (err) err.textContent = "";
             hideLock();
             if (inp) inp.value = "";
+            afterCodeUnlock();
             return;
           }
           if (btn) { btn.disabled = false; btn.textContent = "코드 인증"; }
@@ -3215,6 +4015,16 @@ render();
     var auth = readAuth();
     if (!auth) {
       showLock("", "");
+      return;
+    }
+    // PIN이 설정돼 있으면 대시보드 대신 PIN 입력 화면을 먼저 보여 준다
+    if (hasPin()) {
+      showPinLock("");
+      recheck().then(function (res) {
+        if (res && res.locked) {
+          showLock(res.message || "사용이 정지된 코드입니다.", auth.code);
+        }
+      });
       return;
     }
     // 저장된 인증이 있으면 먼저 바로 열고(오프라인 OK), 온라인일 때 조용히 재확인
@@ -3262,11 +4072,18 @@ render();
     normalizeCode: normalizeCode,
     showLock: showLock,
     hideLock: hideLock,
-    lockNow: function () {
-      var a = readAuth();
-      showLock(a ? "코드를 다시 입력해 주세요." : "", a ? a.code : "");
-    },
-    resetAuth: function () { clearAuth(); }
+    lockNow: function () { lockNowFromUi(); },
+    resetAuth: function () { clearAuth(); },
+    // 잠금 비밀번호(PIN) API
+    hasPin: hasPin,
+    setPin: setPin,
+    verifyPin: verifyPin,
+    removePin: function () { removePin(); updatePinIndicators(); },
+    showPinLock: showPinLock,
+    lockNowPin: function () { lockNowFromUi(); },
+    getPinGuard: readGuard,
+    resetPinGuard: clearGuard,
+    pinLockSteps: PIN_LOCK_STEPS.slice()
   };
 
   if (typeof global.document !== "undefined" && global.document) {

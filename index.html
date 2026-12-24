@@ -532,6 +532,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
 .wb-lock-inp:focus{border-color:#34e0a1;box-shadow:0 0 0 3px rgba(52,224,161,.16)}
 .wb-lock-btn{width:100%;height:42px;border:none;border-radius:12px;background:linear-gradient(135deg,#2dd4bf,#10b981);color:#04221a;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,.28)}
 .wb-lock-btn-sub{width:100%;height:36px;border:1px solid rgba(148,163,184,.3);border-radius:10px;background:transparent;color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.wb-lock-copy{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(148,163,184,.16);font-size:10.5px;letter-spacing:.01em;color:#64748b}
 .wb-lock-chk{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;color:#94a3b8;cursor:pointer}
 .wb-lock-err{min-height:18px;margin-top:8px;font-size:12px;color:#f87171;font-weight:600}
 .wb-lock-ok{color:#34e0a1!important}
@@ -616,8 +617,8 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
       <main id="tabBody"></main>
 
       <footer class="license-footer">
-        <div><strong>이용 · 소장 안내:</strong> 본 파일은 구매자 개인 용도의 <strong>단독 파일 영구 소장</strong> 상품입니다. 데이터는 현재 기기 브라우저에 저장되므로 정기적인 <strong>엑셀 백업</strong>을 권장합니다. 특정 앱의 서비스 종료나 브라우저 정책 변경으로 인한 환경 변화는 별도입니다.</div>
-        <div><strong>저작권 · 재배포 금지:</strong> 본 템플릿의 무단 복제, 수정 배포, 공유, 재판매를 금지합니다.</div>
+        <div><strong>이용 · 라이선스 안내:</strong> 본 웹앱은 구매자 <strong>본인만</strong> 사용하는 개인 이용권(1회용 코드 · 최대 2기기) 상품입니다. 데이터는 현재 기기 브라우저에 저장되므로 정기적인 <strong>엑셀 백업</strong>을 권장합니다.</div>
+        <div><strong>© 2026 웰스크래프트(WEALTHCRAFT) · 모든 권리 보유.</strong> 본 앱과 엑셀·가이드·디자인의 저작권은 웰스크래프트에 있습니다. 구매자 본인 사용 외의 무단 복제 · 공유 · 배포 · 재판매 · 2차 저작물 작성은 엄격히 금지됩니다. 위반 시 저작권법 등 관련 법령에 따라 민·형사상 책임을 묻습니다.</div>
       </footer>
     </div>
   </div>
@@ -2852,6 +2853,7 @@ render();
     <button class="wb-lock-btn" type="submit">코드 인증</button>
     <label class="wb-lock-chk"><input type="checkbox" id="wbLockKeep" checked> 이 기기에서 잠금 해제 유지</label>
     <div class="wb-lock-err" id="wbLockErr"></div>
+    <p class="wb-lock-copy">© 2026 웰스크래프트(WEALTHCRAFT) · 무단 복제 · 배포 금지</p>
   </form>
 </div>
 <script>

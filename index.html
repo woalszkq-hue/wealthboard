@@ -367,9 +367,15 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
 .trial-slot{}
 .license-footer{margin-top:20px;padding:12px 14px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.55;color:var(--muted)}
 .license-footer strong{color:var(--text);font-weight:700}
-.license-footer .license-copy{color:#f87171;font-weight:700}
-.license-footer .license-copy strong{color:inherit}
-html[data-theme="light"] .license-footer .license-copy{color:#dc2626}
+.license-footer .license-copy{color:var(--muted);font-weight:400;margin-top:2px}
+.license-footer .lc-red{color:#f87171;font-weight:700}
+html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
+@media(min-width:960px){
+  .license-footer .license-copy{font-size:9px;white-space:nowrap;letter-spacing:-.03em}
+}
+@media(min-width:1240px){
+  .license-footer .license-copy{font-size:10px;letter-spacing:-.025em}
+}
 @media(min-width:960px){
   .hero{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-bottom:8px!important;padding:0!important;flex-wrap:nowrap!important}
   .hero-row-top{display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;flex-wrap:nowrap!important;margin:0!important}
@@ -621,7 +627,7 @@ html[data-theme="light"] .license-footer .license-copy{color:#dc2626}
 
       <footer class="license-footer">
         <div><strong>이용 · 라이선스 안내:</strong> 본 웹앱은 구매자 <strong>본인만</strong> 사용하는 개인 이용권(1회용 코드 · 최대 2기기) 상품입니다. 데이터는 현재 기기 브라우저에 저장되므로 정기적인 <strong>엑셀 백업</strong>을 권장합니다.</div>
-        <div class="license-copy"><strong>© 2026 웰스크래프트(WEALTHCRAFT) · 모든 권리 보유.</strong> 본 앱과 엑셀·가이드·디자인의 저작권은 웰스크래프트에 있습니다. 구매자 본인 사용 외의 무단 복제 · 공유 · 배포 · 재판매 · 2차 저작물 작성은 엄격히 금지됩니다. 위반 시 저작권법 등 관련 법령에 따라 민·형사상 책임을 묻습니다.</div>
+        <div class="license-copy">© 2026 <span class="lc-red">웰스크래프트(WEALTHCRAFT)</span>·모든 권리 보유. 본 앱과 엑셀·가이드·디자인의 저작권은 <span class="lc-red">웰스크래프트</span>에 있습니다. 구매자 본인 사용 외의 <span class="lc-red">무단 복제·공유·배포·재판매·2차 저작물</span> 작성은 엄격히 금지됩니다. 위반 시 저작권법 등 관련 법령에 따라 <span class="lc-red">민·형사상 책임</span>을 묻습니다.</div>
       </footer>
     </div>
   </div>

@@ -1751,15 +1751,12 @@ function renderCurrent(){
   const pieSlices = assetGroups.map(g=>({ name: g.title, val: grpSum(g.id), color: g.color }));
 
   const base = Math.max(1, t.liquid);
-  const cma = itemValByName("비상금") + itemValByName("군인공제회 예금");
   const goldAmt = itemValByName("금 현물") + itemValByName("골드바");
   const usdAmt = itemValByName("달러") + itemValByName("미국채") + itemValByName("채권");
   const jpyAmt = itemValByName("엔화");
   const reitAmt = itemValByName("리츠");
-  const etcCash = Math.max(0, t.jc + t.sc - cma);
   const rebRows = [
-    { cat:"원화", sub:"비상금 CMA/예금", cur:cma, tgt:0.25, color:"#38bdf8" },
-    { cat:"원화", sub:"그외 기타 현금성", cur:etcCash, tgt:0.20, color:"#0ea5e9" },
+    { cat:"원화", sub:"본인·배우자 현금성", cur:t.jc + t.sc, tgt:0.45, color:"#38bdf8" },
     { cat:"배당", sub:"부부 배당 총액", cur:t.div, tgt:0.25, color:"#f59e0b" },
     { cat:"달러 합", sub:"달러 RP · 미국채 ETF", cur:usdAmt, tgt:0.07, color:"#10b981" },
     { cat:"엔화 RP", sub:"엔화 RP", cur:jpyAmt, tgt:0.03, color:"#14b8a6" },

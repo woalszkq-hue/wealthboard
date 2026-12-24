@@ -519,6 +519,9 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 .div-compact-tbl td:first-child,.div-compact-tbl th:first-child{padding-left:4px!important}
 .div-compact-tbl td:last-child,.div-compact-tbl th:last-child{padding-right:4px!important}
 .div-hist-tbl th,.div-hist-tbl td{padding:6px 4px!important;font-size:10.5px!important;letter-spacing:-.02em!important}
+.hist-more-wrap{display:flex;justify-content:center;margin:9px 0 2px;padding:0 10px}
+.hist-more-btn{width:auto;min-width:170px;max-width:100%;padding:6px 16px!important;justify-content:center;text-align:center;font-size:11.5px!important;color:var(--sky)!important;border-color:rgba(56,189,248,.35)!important;background:rgba(56,189,248,.08)!important}
+@media(min-width:640px){.hist-more-btn{min-width:300px;font-size:12.5px!important;padding:8px 22px!important}}
 /* Ultra-compact salary table (fits total salary column + delete button cleanly) */
 .sal-tbl{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
 .sal-tbl th,.sal-tbl td{padding:3px 2px!important;font-size:10.5px!important;vertical-align:middle!important}
@@ -751,7 +754,7 @@ html[data-theme="light"] .rst-warn{color:#b45309}
         <div class="kpi">
           <div class="kpi-k c-green">순 현금자본</div>
           <div class="kpi-mid"><div class="kpi-v num" id="kpiLiquid">0원</div><div id="kpiLiqChg"></div></div>
-          <div class="kpi-sub">유형자산 제외</div>
+          <div class="kpi-sub" id="kpiLiqSub">유형자산 제외</div>
         </div>
         <div class="kpi">
           <div class="kpi-k c-red">부채 합계</div>
@@ -1713,6 +1716,10 @@ function updateHeader(){
   document.getElementById("kpiNetWorth").textContent = fmtBig(t.netWorth);
   document.getElementById("kpiTotalAsset").textContent = "총자산 " + won(t.totalAsset);
   document.getElementById("kpiLiquid").textContent = fmtBig(t.liquid);
+  {
+    const ls = document.getElementById("kpiLiqSub");
+    if (ls) { ls.textContent = "유형자산 제외 " + won(t.liquid); ls.title = "유형자산 제외 · " + won(t.liquid); }
+  }
   document.getElementById("kpiDebt").textContent = fmtBig(t.debt);
   document.getElementById("kpiDebtSub").textContent = `유동 ${shortWon(t.ds)} · 비유동 ${shortWon(t.dl)}`;
   document.getElementById("kpiExpTotal").textContent = fmtBig(ex.total);
@@ -2174,7 +2181,21 @@ function renderAnnual(){
         <table>
           <thead><tr><th>기간</th><th>자본</th><th>월증가</th><th>순현금 자본</th><th>순현금 월증가</th><th>투자비중</th><th>연배당(배당률)</th><th>본인현금</th><th>배우자현금</th><th>배당주</th><th>코인</th><th>안전자산</th><th>연금</th><th>유형자산</th><th>단기부채</th><th>장기부채</th><th>관리</th></tr></thead>
           <tbody>
-            ${desc.map(r=>`<tr>
+            ${desc.slice(0, 12).map(r=>`<tr>
+              <td><b>${r.ym.replace("-",".")}</b></td>
+              <td class="num">${shortWon(r.nw)}</td>
+              <td class="num ${r.momNW>0?"pos":r.momNW<0?"neg":""}">${r.momNW==null?"-":(r.momNW>=0?"+":"")+r.momNW.toFixed(2)+"%"}</td>
+              <td class="num">${shortWon(r.liq)}</td>
+              <td class="num ${r.momLiq>0?"pos":r.momLiq<0?"neg":""}">${r.momLiq==null?"-":(r.momLiq>=0?"+":"")+r.momLiq.toFixed(2)+"%"}</td>
+              <td class="num">${r.inv.toFixed(1)}%</td>
+              <td class="num">${shortWon(r.annDiv)} ${r.divRate==null?"(-)":"("+r.divRate.toFixed(2)+"%)"}</td>
+              <td class="num">${shortWon(r.jc)}</td><td class="num">${shortWon(r.sc)}</td>
+              <td class="num">${shortWon(r.div)}</td><td class="num">${shortWon(r.coin)}</td>
+              <td class="num">${shortWon(r.safe)}</td><td class="num">${shortWon(r.pen)}</td>
+              <td class="num">${shortWon(r.tan)}</td><td class="num">${shortWon(r.ds)}</td><td class="num">${shortWon(r.dl)}</td>
+              <td><button type="button" class="btn btn-sm" data-snap="${r.ym}">세부</button> <button type="button" class="btn btn-del" data-del-ym="${r.ym}">삭제</button></td>
+            </tr>`).join("")}
+            ${desc.slice(12).map(r=>`<tr class="ann-old-row" hidden>
               <td><b>${r.ym.replace("-",".")}</b></td>
               <td class="num">${shortWon(r.nw)}</td>
               <td class="num ${r.momNW>0?"pos":r.momNW<0?"neg":""}">${r.momNW==null?"-":(r.momNW>=0?"+":"")+r.momNW.toFixed(2)+"%"}</td>
@@ -2191,10 +2212,13 @@ function renderAnnual(){
           </tbody>
         </table>
       </div>
+      ${desc.length > 12 ? `<div class="hist-more-wrap" id="annMoreWrap"><button type="button" class="btn btn-sm hist-more-btn" id="annMoreBtn" data-old="${desc.length-12}">이전 ${desc.length-12}개월 펼치기 ▾</button></div>` : ""}
       <p class="card-note">월증가는 전월 대비, 투자비중 = (배당주+코인) ÷ 순현금자본, 배당률 = 연배당 ÷ 배당주 매입금.</p>
     </section>
   `;
   const body = document.getElementById("tabBody");
+  { const ab = document.getElementById("annMoreBtn");
+    if (ab) ab.addEventListener("click", ()=>{ const rows = document.querySelectorAll(".ann-old-row"); const wrap = document.getElementById("annMoreWrap"); const tbl = wrap.previousElementSibling && wrap.previousElementSibling.classList.contains("tbl-wrap") ? wrap.previousElementSibling : wrap.nextElementSibling; const open = ab.dataset.open === "1"; rows.forEach(tr=>{ tr.hidden = open; }); ab.dataset.open = open ? "0" : "1"; ab.textContent = open ? `이전 ${ab.dataset.old}개월 펼치기 ▾` : "오래된 기록 접기 ▴"; if (open) tbl.after(wrap); else tbl.before(wrap); }); }
   body.querySelectorAll("[data-snap]").forEach(btn=>btn.addEventListener("click", ()=>{
     const r = enriched.find(x=>x.ym===btn.dataset.snap);
     if (!r) return;
@@ -2400,11 +2424,8 @@ function renderDividend(){
     return { ym:r.ym, krBuy, evalAmt, yrDiv, moDivH, cumMoDiv, yld, diff };
   });
   const divHistDesc = [...divHistRows].reverse();
-  const divHistHtml = divHistDesc.length ? `
-    <div class="tbl-wrap"><table class="div-compact-tbl div-hist-tbl">
-      <thead><tr><th>기준월</th><th>매입금</th><th>평가금액</th><th>연배당</th><th>월배당</th><th>누적 월배당</th><th>수익률</th><th>증감</th></tr></thead>
-      <tbody>
-        ${divHistDesc.map(r=>`<tr>
+  const histRecentN = 12;
+  const histRow = (r) => `<tr>
           <td><b>${esc(r.ym)}</b></td>
           <td class="num">${won(Math.round(r.krBuy))}</td>
           <td class="num">${won(Math.round(r.evalAmt))}</td>
@@ -2413,9 +2434,17 @@ function renderDividend(){
           <td class="num" style="color:var(--sky);font-weight:700">${won(Math.round(r.cumMoDiv))}</td>
           <td class="num">${r.yld.toFixed(1)}%</td>
           <td class="num ${r.diff===null?"":(r.diff>=0?"pos":"neg")}">${r.diff===null?"-":((r.diff>=0?"+":"")+won(Math.round(r.diff)))}</td>
-        </tr>`).join("")}
+        </tr>`;
+  const histOldN = Math.max(0, divHistDesc.length - histRecentN);
+  const divHistHtml = divHistDesc.length ? `
+    <div class="tbl-wrap"><table class="div-compact-tbl div-hist-tbl">
+      <thead><tr><th>기준월</th><th>매입금</th><th>평가금액</th><th>연배당</th><th>월배당</th><th>누적 월배당</th><th>수익률</th><th>증감</th></tr></thead>
+      <tbody>
+        ${divHistDesc.slice(0, histRecentN).map(histRow).join("")}
+        ${divHistDesc.slice(histRecentN).map(r=>histRow(r).replace("<tr>", '<tr class="hist-old-row" hidden>')).join("")}
       </tbody>
     </table></div>
+    ${histOldN ? `<div class="hist-more-wrap" id="divHistMoreWrap"><button type="button" class="btn btn-sm hist-more-btn" id="divHistMoreBtn" data-old="${histOldN}">이전 ${histOldN}개월 펼치기 ▾</button></div>` : ""}
   ` : `<p class="card-note" style="margin:6px 0 0">아직 반영된 월별 기록이 없습니다. <b>현재 탭 → 매월 1일 작성 → 전체 자산 입력 후 연간추이 반영</b>을 누르면 배당 내역이 이곳에 자동 누적됩니다.</p>`;
 
   // Auto-derive rule from actual monthly dividend history (newest = base month, projection rolls 1 year ahead per row)
@@ -2531,6 +2560,17 @@ function renderDividend(){
     </section>
   `;
   document.getElementById("divAnnInp").addEventListener("change", e=>{ state.annDiv = num(e.target.value); save(); renderDividend(); });
+  const histMoreBtn = document.getElementById("divHistMoreBtn");
+  if (histMoreBtn) histMoreBtn.addEventListener("click", ()=>{
+    const rows = document.querySelectorAll(".hist-old-row");
+    const wrap = document.getElementById("divHistMoreWrap");
+    const tbl = wrap.previousElementSibling && wrap.previousElementSibling.classList.contains("tbl-wrap") ? wrap.previousElementSibling : wrap.nextElementSibling;
+    const open = histMoreBtn.dataset.open === "1";
+    rows.forEach(tr=>{ tr.hidden = open; });
+    histMoreBtn.dataset.open = open ? "0" : "1";
+    histMoreBtn.textContent = open ? `이전 ${histMoreBtn.dataset.old}개월 펼치기 ▾` : "오래된 기록 접기 ▴";
+    if (open) tbl.after(wrap); else tbl.before(wrap);
+  });
   ["simAnnual","simRate","simStart","simYears"].forEach(id=>{
     document.getElementById(id).addEventListener("change", e=>{
       if (id==="simAnnual") state.sim.annual = num(e.target.value);
@@ -2859,15 +2899,12 @@ function dashAnnualChartSVG(rows){
   const liqX = Math.min(W - PR - liqW/2 + 6, Math.max(PL + liqW/2, sx(maxLiqi)));
   const nwY = Math.max(18, sy(nws[maxNWi]) - 18);
   const liqY = Math.min(H - PB - 4, sy(liqs[maxLiqi]) + 26);
-  const dots = (arr, col) => arr.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="${DOT}" fill="${col}"/>`).join("");
   return `
     <div class="chart-wrap">
       <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="width:100%;height:auto;display:block;aspect-ratio:${W}/${H}" role="img" aria-label="연간 추이">
         ${ticks}
         <path d="${path(nws)}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="${path(liqs)}" fill="none" stroke="#34e0a1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        ${dots(nws, "#38bdf8")}
-        ${dots(liqs, "#34e0a1")}
         <rect x="${(nwX - nwW/2).toFixed(1)}" y="${(nwY - 12).toFixed(1)}" width="${nwW.toFixed(1)}" height="18" rx="9" fill="#0b1829" fill-opacity=".92" stroke="rgba(56,189,248,.45)" stroke-width="1"/>
         <text x="${nwX.toFixed(1)}" y="${(nwY + 1).toFixed(1)}" text-anchor="middle" fill="#7dd3fc" font-size="${BFS}" font-weight="800">${nwTxt}</text>
         <rect x="${(liqX - liqW/2).toFixed(1)}" y="${(liqY - 12).toFixed(1)}" width="${liqW.toFixed(1)}" height="18" rx="9" fill="#0b1829" fill-opacity=".92" stroke="rgba(52,224,161,.45)" stroke-width="1"/>

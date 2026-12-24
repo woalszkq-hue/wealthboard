@@ -378,6 +378,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
   .save-badge{display:none!important}
   .btn-backup-sm{padding:5px 9px!important;font-size:11px!important;min-height:28px!important;height:28px!important;min-width:86px!important;white-space:nowrap!important}
   #themeBtn{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;font-size:13px!important;flex:0 0 auto!important}
+  #wbLicenseLockBtn{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;font-size:13px!important;flex:0 0 auto!important}
   .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-bottom:8px!important}
   .kpi{padding:7px 10px!important;border-radius:12px!important}
   .kpi-k{font-size:10px!important;margin-bottom:1px!important}
@@ -536,10 +537,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
 .wb-lock-ok{color:#34e0a1!important}
 @keyframes wbShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .wb-shake{animation:wbShake .32s ease}
-#wbPwBtn{height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(52,224,161,.3);background:rgba(14,30,51,.75);color:#cbd5e1;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
-#wbPwModal{position:fixed;inset:0;z-index:99998;background:rgba(4,10,18,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;font-family:Pretendard,-apple-system,sans-serif}
-#wbPwModal.open{display:flex}
-.wb-pw-note{font-size:10.5px;color:#94a3b8;margin:0 0 12px;line-height:1.4}
+#wbLicenseLockBtn{width:34px;height:34px;min-height:34px;padding:0;border-radius:10px;border:1px solid rgba(52,224,161,.3);background:rgba(14,30,51,.75);color:#cbd5e1;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -2849,112 +2847,425 @@ render();
   <form class="wb-lock-card" id="wbLockForm" autocomplete="off">
     <div class="wb-lock-logo"><img src="data:image/jpeg;base64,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" alt="웰스보드"></div>
     <h2>웰스보드 (WealthBoard)</h2>
-    <p class="wb-lock-sub">접속 비밀번호를 입력해 주세요</p>
-    <input class="wb-lock-inp" id="wbLockInp" type="password" inputmode="text" placeholder="비밀번호 입력" autofocus>
-    <button class="wb-lock-btn" type="submit">잠금 해제</button>
+    <p class="wb-lock-sub">구매자 코드를 입력해 주세요</p>
+    <input class="wb-lock-inp" id="wbLockInp" type="text" inputmode="text" placeholder="예: WB-8K3M-92QX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" autofocus>
+    <button class="wb-lock-btn" type="submit">코드 인증</button>
     <label class="wb-lock-chk"><input type="checkbox" id="wbLockKeep" checked> 이 기기에서 잠금 해제 유지</label>
     <div class="wb-lock-err" id="wbLockErr"></div>
   </form>
 </div>
-<div id="wbPwModal" role="dialog" aria-modal="true" aria-label="비밀번호 설정">
-  <form class="wb-lock-card" id="wbPwForm" autocomplete="off" style="padding:22px 20px 18px">
-    <h2 style="font-size:16px;margin-bottom:6px">🔒 비밀번호 설정</h2>
-    <p class="wb-pw-note">변경한 비밀번호는 <b>이 기기 브라우저</b>에 암호화(SHA-256) 저장됩니다. 다른 기기에서는 초기 비밀번호가 적용됩니다.</p>
-    <input class="wb-lock-inp" id="wbPwCur" type="password" placeholder="현재 비밀번호">
-    <input class="wb-lock-inp" id="wbPwNew" type="password" placeholder="새 비밀번호 (4자 이상)">
-    <input class="wb-lock-inp" id="wbPwChk" type="password" placeholder="새 비밀번호 확인">
-    <button class="wb-lock-btn" type="submit">비밀번호 변경 저장</button>
-    <button class="wb-lock-btn-sub" type="button" id="wbLockNowBtn">지금 화면 잠그기</button>
-    <button class="wb-lock-btn-sub" type="button" id="wbPwCloseBtn">닫기</button>
-    <div class="wb-lock-err" id="wbPwMsg"></div>
-  </form>
-</div>
 <script>
-(function(){
-  const UNLOCK_KEY = "wb_pwa_unlocked_v1";
-  const CUSTOM_HASH_KEY = "wb_pwa_pass_hash_v1";
-  const DEFAULT_HASH = "5313e5bf17148de844ff74be3663d47c6e361ca469b30a36337701233c89a15e";
-  const getActiveHash = () => {
-    try { return localStorage.getItem(CUSTOM_HASH_KEY) || DEFAULT_HASH; } catch(e) { return DEFAULT_HASH; }
-  };
-  const lockEl = document.getElementById("wbLock");
-  const form = document.getElementById("wbLockForm");
-  const inp = document.getElementById("wbLockInp");
-  const keep = document.getElementById("wbLockKeep");
-  const err = document.getElementById("wbLockErr");
-  const showLock = () => { lockEl.style.display = "flex"; lockEl.classList.remove("wb-hide"); inp.value = ""; err.textContent = ""; setTimeout(()=>inp.focus(), 60); };
-  const hideLock = () => { lockEl.classList.add("wb-hide"); setTimeout(()=>{ lockEl.style.display = "none"; }, 260); };
-  async function sha256Hex(txt) {
-    if (window.crypto && crypto.subtle) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
-      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
-    }
-    return "";
+/* 웰스보드 구매자 코드 인증 — verify-snippet.js(v1) 인라인 */
+
+(function (global) {
+  "use strict";
+
+  /* ───────────── 설정 ───────────── */
+  // ↓↓↓ Cloudflare Worker 배포 후 이 주소만 본인 것으로 바꾸세요 ↓↓↓
+  var LICENSE_API = "https://wealthboard-license.woalszkq.workers.dev";
+
+  var AUTH_KEY = "wb_license_auth_v1";   // { code, deviceId, token, verifiedAt, lastCheckAt, ... }
+  var DEVICE_KEY = "wb_device_id_v1";    // 이 브라우저(기기) 고유 UUID
+  var RECHECK_MIN_MS = 60 * 1000;        // 화면 복귀 시 재확인 최소 간격 (60초)
+  var FETCH_TIMEOUT_MS = 8000;           // 인증 요청 타임아웃
+
+  /* ───────────── localStorage 래퍼 ───────────── */
+  function lsGet(k) {
+    try { return global.localStorage.getItem(k); } catch (e) { return null; }
   }
-  try {
-    const active = getActiveHash();
-    if (localStorage.getItem(UNLOCK_KEY) === active || sessionStorage.getItem(UNLOCK_KEY) === active) {
-      lockEl.style.display = "none";
+  function lsSet(k, v) {
+    try { global.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+  function lsDel(k) {
+    try { global.localStorage.removeItem(k); } catch (e) {}
+  }
+
+  /* ───────────── 코드 · 기기 ID ───────────── */
+  function normalizeCode(raw) {
+    if (typeof raw !== "string") return "";
+    var s = raw.trim().toUpperCase().replace(/\s+/g, "");
+    if (/^WB[0-9A-Z]{8}$/.test(s)) {
+      s = "WB-" + s.slice(2, 6) + "-" + s.slice(6, 10);
+    } else if (/^[0-9A-Z]{8}$/.test(s)) {
+      s = "WB-" + s.slice(0, 4) + "-" + s.slice(4, 8);
     }
-  } catch(e) {}
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const val = (inp.value || "").trim();
-    const h = await sha256Hex(val);
-    const active = getActiveHash();
-    if (h === active) {
-      err.textContent = "";
-      try {
-        if (keep.checked) localStorage.setItem(UNLOCK_KEY, active);
-        else sessionStorage.setItem(UNLOCK_KEY, active);
-      } catch(e) {}
-      hideLock();
+    return s;
+  }
+
+  function makeUuid() {
+    try {
+      if (global.crypto && typeof global.crypto.randomUUID === "function") {
+        return global.crypto.randomUUID();
+      }
+    } catch (e) {}
+    var b = new Uint8Array(16);
+    if (global.crypto && global.crypto.getRandomValues) {
+      global.crypto.getRandomValues(b);
     } else {
-      err.textContent = "비밀번호가 올바르지 않습니다.";
-      form.classList.remove("wb-shake");
-      void form.offsetWidth;
-      form.classList.add("wb-shake");
-      inp.value = "";
-      inp.focus();
+      for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
     }
-  });
-  const modal = document.getElementById("wbPwModal");
-  const pwForm = document.getElementById("wbPwForm");
-  const pwCur = document.getElementById("wbPwCur");
-  const pwNew = document.getElementById("wbPwNew");
-  const pwChk = document.getElementById("wbPwChk");
-  const pwMsg = document.getElementById("wbPwMsg");
-  const btn = document.createElement("button");
-  btn.type = "button"; btn.id = "wbPwBtn"; btn.title = "비밀번호 변경 / 잠금"; btn.textContent = "🔒";
-  const themeBtn = document.getElementById("themeBtn");
-  if (themeBtn && themeBtn.parentNode) themeBtn.parentNode.insertBefore(btn, themeBtn);
-  else document.body.appendChild(btn);
-  btn.addEventListener("click", () => {
-    pwCur.value = ""; pwNew.value = ""; pwChk.value = "";
-    pwMsg.textContent = ""; pwMsg.classList.remove("wb-lock-ok");
-    modal.classList.add("open");
-  });
-  document.getElementById("wbPwCloseBtn").addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
-  document.getElementById("wbLockNowBtn").addEventListener("click", () => {
-    try { localStorage.removeItem(UNLOCK_KEY); sessionStorage.removeItem(UNLOCK_KEY); } catch(e) {}
-    modal.classList.remove("open"); showLock();
-  });
-  pwForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    pwMsg.classList.remove("wb-lock-ok");
-    const curH = await sha256Hex((pwCur.value || "").trim());
-    if (curH !== getActiveHash()) { pwMsg.textContent = "현재 비밀번호가 맞지 않습니다."; return; }
-    const nv = (pwNew.value || "").trim();
-    if (nv.length < 4) { pwMsg.textContent = "새 비밀번호는 4자 이상으로 입력해 주세요."; return; }
-    if (nv !== (pwChk.value || "").trim()) { pwMsg.textContent = "새 비밀번호 확인이 일치하지 않습니다."; return; }
-    const newH = await sha256Hex(nv);
-    try { localStorage.setItem(CUSTOM_HASH_KEY, newH); localStorage.setItem(UNLOCK_KEY, newH); } catch(e) {}
-    pwMsg.textContent = "비밀번호가 변경되었습니다!"; pwMsg.classList.add("wb-lock-ok");
-    pwCur.value = ""; pwNew.value = ""; pwChk.value = "";
-    setTimeout(() => modal.classList.remove("open"), 900);
-  });
-})();
+    b[6] = (b[6] & 15) | 64;
+    b[8] = (b[8] & 63) | 128;
+    var h = [];
+    for (var j = 0; j < 16; j++) h.push((b[j] + 256).toString(16).slice(1));
+    return (
+      h.slice(0, 4).join("") + "-" + h.slice(4, 6).join("") + "-" +
+      h.slice(6, 8).join("") + "-" + h.slice(8, 10).join("") + "-" +
+      h.slice(10, 16).join("")
+    );
+  }
+
+  var memDeviceId = "";
+  function getDeviceId() {
+    var id = lsGet(DEVICE_KEY);
+    if (id && id.length >= 8) return id;
+    if (!memDeviceId) {
+      memDeviceId = makeUuid();
+      lsSet(DEVICE_KEY, memDeviceId);
+    }
+    return memDeviceId;
+  }
+
+  // 관리자 화면의 "기기" 칸에 보여 줄 사람이 읽기 쉬운 이름 (예: "Android · Chrome")
+  function getDeviceName() {
+    var ua = (global.navigator && global.navigator.userAgent) || "";
+    var os = /Android/i.test(ua) ? "Android"
+      : /iPhone|iPad|iPod/i.test(ua) ? "iPhone/iPad"
+      : /Windows/i.test(ua) ? "Windows"
+      : /Mac OS X|Macintosh/i.test(ua) ? "Mac"
+      : /Linux/i.test(ua) ? "Linux"
+      : "기기";
+    var br = /Edg\//i.test(ua) ? "Edge"
+      : /OPR\//i.test(ua) ? "Opera"
+      : /CriOS\//i.test(ua) ? "Chrome"
+      : /Chrome\//i.test(ua) ? "Chrome"
+      : /Firefox\//i.test(ua) ? "Firefox"
+      : /Safari\//i.test(ua) ? "Safari"
+      : "브라우저";
+    return os + " · " + br;
+  }
+
+  /* ───────────── 저장된 인증 ───────────── */
+  function readAuth() {
+    var raw = lsGet(AUTH_KEY);
+    if (!raw) return null;
+    try {
+      var a = JSON.parse(raw);
+      if (a && typeof a.code === "string" && a.code && typeof a.deviceId === "string" && a.deviceId) {
+        return a;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function writeAuth(a) { lsSet(AUTH_KEY, JSON.stringify(a)); }
+  function clearAuth() { lsDel(AUTH_KEY); }
+
+  /* ───────────── 서버 통신 ───────────── */
+  function apiBase() {
+    return String(LICENSE_API || "").replace(/\/+$/, "");
+  }
+
+  function postVerify(payload) {
+    var url = apiBase() + "/verify";
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, FETCH_TIMEOUT_MS) : null;
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      cache: "no-store"
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+
+    return global.fetch(url, opts).then(function (res) {
+      return res.text().then(function (t) {
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch (e) {}
+        if (timer) clearTimeout(timer);
+        return { ok: res.ok, status: res.status, data: data || {} };
+      });
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /**
+   * 구매자 코드를 서버에 확인하고 성공 시 localStorage 에 인증을 저장한다.
+   * 반환: Promise<{ ok:true, auth, data } | { ok:false, status?, error, message }>
+   */
+  function verifyCode(rawCode) {
+    var code = normalizeCode(rawCode);
+    if (!code || code.length < 8) {
+      return Promise.resolve({
+        ok: false,
+        error: "bad_request",
+        message: "구매자 코드를 입력해 주세요. (예: WB-8K3M-92QX)"
+      });
+    }
+    var deviceId = getDeviceId();
+    return postVerify({
+      code: code,
+      deviceId: deviceId,
+      deviceName: getDeviceName()
+    }).then(function (r) {
+      if (r.ok && r.data && r.data.ok) {
+        var prev = readAuth();
+        var now = new Date().toISOString();
+        var auth = {
+          code: r.data.code || code,
+          deviceId: deviceId,
+          token: r.data.token || (prev && prev.token) || "",
+          verifiedAt: (prev && prev.code === code && prev.deviceId === deviceId && prev.verifiedAt) || now,
+          lastCheckAt: now,
+          devicesUsed: r.data.devicesUsed,
+          maxDevices: r.data.maxDevices
+        };
+        writeAuth(auth);
+        return { ok: true, auth: auth, data: r.data };
+      }
+      return {
+        ok: false,
+        status: r.status,
+        error: (r.data && r.data.error) || "verify_failed",
+        message: (r.data && r.data.message) || "인증에 실패했습니다. 코드를 확인해 주세요."
+      };
+    });
+  }
+
+  /**
+   * 저장된 인증을 온라인으로 조용히 재확인한다.
+   *  · 서버가 403(정지·기기초과) 또는 404(삭제)로 명확히 거부 → 저장 인증 삭제 + locked:true
+   *  · 네트워크 오류 · 5xx → 오프라인처럼 취급, 그대로 사용 (locked:false)
+   */
+  function recheck() {
+    var auth = readAuth();
+    if (!auth) return Promise.resolve({ ok: false, error: "no_auth" });
+    return postVerify({
+      code: auth.code,
+      deviceId: auth.deviceId,
+      deviceName: getDeviceName(),
+      token: auth.token || ""
+    }).then(function (r) {
+      if (r.ok && r.data && r.data.ok) {
+        var fresh = readAuth() || auth;
+        fresh.lastCheckAt = new Date().toISOString();
+        if (r.data.token) fresh.token = r.data.token;
+        fresh.devicesUsed = r.data.devicesUsed;
+        fresh.maxDevices = r.data.maxDevices;
+        writeAuth(fresh);
+        return { ok: true, status: r.status };
+      }
+      if (r.status === 403 || r.status === 404) {
+        clearAuth();
+        return {
+          ok: false,
+          locked: true,
+          status: r.status,
+          error: (r.data && r.data.error) || "revoked",
+          message: (r.data && r.data.message) || "사용이 정지된 코드입니다."
+        };
+      }
+      return { ok: false, locked: false, status: r.status, message: "서버 점검 중" };
+    }, function () {
+      return { ok: false, offline: true, locked: false };
+    });
+  }
+
+  /* ───────────── 잠금 화면 UI ───────────── */
+  function byId(id) {
+    return typeof global.document !== "undefined" && global.document
+      ? global.document.getElementById(id)
+      : null;
+  }
+
+  function hideLock(immediate) {
+    var lockEl = byId("wbLock");
+    if (!lockEl) return;
+    lockEl.classList.add("wb-hide");
+    if (immediate) {
+      lockEl.style.display = "none";
+      return;
+    }
+    setTimeout(function () {
+      try {
+        if (lockEl.classList.contains("wb-hide")) lockEl.style.display = "none";
+      } catch (e) {}
+    }, 260);
+  }
+
+  function showLock(message, codeValue) {
+    var lockEl = byId("wbLock");
+    if (!lockEl) return;
+    lockEl.style.display = "flex";
+    lockEl.classList.remove("wb-hide");
+    var err = byId("wbLockErr");
+    if (err) {
+      err.textContent = message || "";
+      err.classList.remove("wb-lock-ok");
+    }
+    var inp = byId("wbLockInp");
+    if (inp) {
+      inp.value = codeValue || "";
+      setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+    }
+  }
+
+  function setupUi() {
+    var lockEl = byId("wbLock");
+    if (!lockEl) return false;
+
+    // 잠금 화면 안내 문구 → 구매자 코드 문구로 교체
+    var sub = lockEl.querySelector(".wb-lock-sub");
+    if (sub) sub.textContent = "구매자 코드를 입력해 주세요";
+
+    var inp = byId("wbLockInp");
+    if (inp) {
+      inp.type = "text";
+      inp.placeholder = "예: WB-8K3M-92QX";
+      inp.setAttribute("autocapitalize", "characters");
+      inp.setAttribute("autocomplete", "off");
+      inp.setAttribute("autocorrect", "off");
+      inp.setAttribute("spellcheck", "false");
+      inp.maxLength = 24;
+    }
+
+    var btn = lockEl.querySelector(".wb-lock-btn");
+    if (btn) btn.textContent = "코드 인증";
+
+    // "이 기기에서 잠금 해제 유지" 체크박스는 기기 등록 방식에선 쓰지 않으므로 숨김
+    var keepWrap = lockEl.querySelector(".wb-lock-chk");
+    if (keepWrap) keepWrap.style.display = "none";
+
+    // (구버전) 설정 모달이 남아 있으면 숨김
+    var modal = byId("wbPwModal");
+    if (modal) modal.style.display = "none";
+
+    // 🔒 화면 잠그기 버튼 (같은 기기 · 코드만 다시 입력)
+    if (typeof global.document !== "undefined" && !byId("wbLicenseLockBtn")) {
+      var themeBtn = byId("themeBtn");
+      var lb = global.document.createElement("button");
+      lb.type = "button";
+      lb.id = "wbLicenseLockBtn";
+      lb.title = "화면 잠그기 (같은 기기 · 코드 다시 입력)";
+      lb.textContent = "🔒";
+      if (themeBtn && themeBtn.parentNode) themeBtn.parentNode.insertBefore(lb, themeBtn);
+      else if (global.document.body) global.document.body.appendChild(lb);
+      lb.addEventListener("click", function () {
+        var a = readAuth();
+        showLock(a ? "화면이 잠겼습니다. 코드를 다시 입력해 주세요." : "", a ? a.code : "");
+      });
+    }
+
+    var form = byId("wbLockForm");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var err = byId("wbLockErr");
+        var raw = (inp && inp.value) || "";
+        var code = normalizeCode(raw);
+        if (!code || code.length < 8) {
+          if (err) err.textContent = "구매자 코드를 입력해 주세요. (예: WB-8K3M-92QX)";
+          return;
+        }
+        if (btn) { btn.disabled = true; btn.textContent = "인증 중…"; }
+        if (err) { err.textContent = ""; err.classList.remove("wb-lock-ok"); }
+
+        verifyCode(raw).then(function (res) {
+          if (btn) { btn.disabled = false; btn.textContent = "코드 인증"; }
+          if (res && res.ok) {
+            if (err) err.textContent = "";
+            hideLock();
+            if (inp) inp.value = "";
+          } else {
+            if (err) err.textContent = (res && res.message) || "인증에 실패했습니다.";
+            if (inp) { try { inp.focus(); inp.select(); } catch (e2) {} }
+          }
+        }, function () {
+          // 네트워크 오류: 이미 이 기기에서 인증한 코드와 같으면 오프라인으로 통과
+          var stored = readAuth();
+          if (stored && stored.code === code) {
+            if (err) err.textContent = "";
+            hideLock();
+            if (inp) inp.value = "";
+            return;
+          }
+          if (btn) { btn.disabled = false; btn.textContent = "코드 인증"; }
+          if (err) err.textContent = "인터넷에 연결할 수 없습니다. 첫 인증은 온라인으로 한 번 해 주세요.";
+        });
+      });
+    }
+    return true;
+  }
+
+  /* ───────────── 시작 ───────────── */
+  function boot() {
+    setupUi();
+    var auth = readAuth();
+    if (!auth) {
+      showLock("", "");
+      return;
+    }
+    // 저장된 인증이 있으면 먼저 바로 열고(오프라인 OK), 온라인일 때 조용히 재확인
+    hideLock(true);
+    recheck().then(function (res) {
+      if (res && res.locked) {
+        showLock(res.message || "사용이 정지된 코드입니다.", auth.code);
+      }
+    });
+  }
+
+  function recheckAndLockIfNeeded() {
+    var auth = readAuth();
+    if (!auth) return;
+    recheck().then(function (res) {
+      if (res && res.locked) {
+        showLock(res.message || "사용이 정지된 코드입니다.", auth.code);
+      }
+    });
+  }
+
+  // 앱으로 돌아오거나 온라인이 될 때 재확인 → 정지된 코드면 자동 재잠금
+  if (typeof global.document !== "undefined" && global.document.addEventListener) {
+    global.document.addEventListener("visibilitychange", function () {
+      if (global.document.visibilityState !== "visible") return;
+      var auth = readAuth();
+      if (!auth) return;
+      var last = Date.parse(auth.lastCheckAt || "") || 0;
+      if (Date.now() - last < RECHECK_MIN_MS) return;
+      recheckAndLockIfNeeded();
+    });
+  }
+  if (typeof global.addEventListener === "function") {
+    global.addEventListener("online", function () { recheckAndLockIfNeeded(); });
+  }
+
+  /* ───────────── 공개 API ───────────── */
+  global.WBLicense = {
+    apiUrl: LICENSE_API,
+    verify: verifyCode,
+    recheck: recheck,
+    getAuth: readAuth,
+    getDeviceId: getDeviceId,
+    getDeviceName: getDeviceName,
+    normalizeCode: normalizeCode,
+    showLock: showLock,
+    hideLock: hideLock,
+    lockNow: function () {
+      var a = readAuth();
+      showLock(a ? "코드를 다시 입력해 주세요." : "", a ? a.code : "");
+    },
+    resetAuth: function () { clearAuth(); }
+  };
+
+  if (typeof global.document !== "undefined" && global.document) {
+    if (global.document.readyState === "loading") {
+      global.document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
+  }
+})(typeof window !== "undefined" ? window : globalThis);
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});

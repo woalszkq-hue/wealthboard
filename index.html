@@ -799,7 +799,7 @@ html[data-theme="light"] .rst-warn{color:#b45309}
     </div>
     <section class="rst-box rst-restore" id="restoreSec" aria-labelledby="restoreTitle">
       <div class="rst-head"><i class="rst-ico">📂</i><span id="restoreTitle">JSON 백업 · 복원</span><small>내보내기 · 불러오기</small></div>
-      <p class="rst-desc"><b>JSON 백업</b>으로 지금 데이터를 파일로 내려받고, 그 파일(또는 웰스보드 JSON 복원 파일)을 골라 이 기기에 그대로 되살려요.<br><span style="font-size:10.5px">※ 엑셀 백업(.xls)은 사람이 보는 표라 복원 파일로 쓸 수 없어요.</span></p>
+      <p class="rst-desc"><b>JSON 백업</b>으로 지금 데이터를 파일로 내려받고, 그 파일(또는 웰스보드 JSON 복원 파일)을 골라 이 기기에 그대로 되살려요.<br><span style="font-size:10.5px">※ 엑셀 백업(.xlsx)은 사람이 보는 표라 복원 파일로 쓸 수 없어요.</span></p>
       <input type="file" id="restoreFileInp" accept=".json,application/json" class="rst-fileinp" tabindex="-1" aria-hidden="true">
       <div class="rst-pair">
         <button type="button" class="btn btn-sm rst-save" id="jsonBackupBtn" title="지금 데이터를 JSON 파일로 내려받기">⬇ JSON 백업</button>
@@ -2684,67 +2684,273 @@ function renderSalary(){
   document.getElementById("salNote").addEventListener("change", e=>{ state.salaryNote = e.target.value; save(); toast("산출 근거 저장됨"); });
 }
 
-function xmlEsc(s){ return String(s??"").replace(/[<>&'"]/g, m=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[m])); }
-function excelStylesXml(){
-  const bd = (top="#CBD5E1", bot="#CBD5E1", ts="Continuous", bs="Continuous", tw="1", bw="1") =>
-    `<Borders>`+
-    `<Border ss:Position="Top" ss:LineStyle="${ts}" ss:Weight="${tw}" ss:Color="${top}"/>`+
-    `<Border ss:Position="Bottom" ss:LineStyle="${bs}" ss:Weight="${bw}" ss:Color="${bot}"/>`+
-    `<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>`+
-    `<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>`+
-    `</Borders>`;
-  return `<Styles>`+
-    `<Style ss:ID="Default" ss:Name="Normal"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><Alignment ss:Vertical="Center"/></Style>`+
-    `<Style ss:ID="sTitle"><Font ss:FontName="맑은 고딕" ss:Size="13" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0B1E36" ss:Pattern="Solid"/><Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:Indent="1"/></Style>`+
-    `<Style ss:ID="sSub"><Font ss:FontName="맑은 고딕" ss:Size="9.5" ss:Color="#334155"/><Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/><Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:Indent="1"/>${bd("#94A3B8","#94A3B8")}</Style>`+
-    `<Style ss:ID="sSec"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1" ss:Color="#065F46"/><Interior ss:Color="#D1FAE5" ss:Pattern="Solid"/><Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:Indent="1"/>${bd("#10B981","#6EE7B7","Continuous","Continuous","1","1")}</Style>`+
-    `<Style ss:ID="sHead"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#1E3A5F" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>${bd("#0F2744","#0F2744")}</Style>`+
-    `<Style ss:ID="sCell"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>${bd()}</Style>`+
-    `<Style ss:ID="sAlt"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/><Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>${bd()}</Style>`+
-    `<Style ss:ID="sCtr"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/>${bd()}</Style>`+
-    `<Style ss:ID="sAltCtr"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/>${bd()}</Style>`+
-    `<Style ss:ID="sNum"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/>${bd()}</Style>`+
-    `<Style ss:ID="sAltNum"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/>${bd()}</Style>`+
-    `<Style ss:ID="sPct"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><NumberFormat ss:Format="0.0&quot;%&quot;"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/>${bd()}</Style>`+
-    `<Style ss:ID="sAltPct"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Color="#0F172A"/><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/><NumberFormat ss:Format="0.0&quot;%&quot;"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/>${bd()}</Style>`+
-    `<Style ss:ID="sSumLbl"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1" ss:Color="#064E3B"/><Interior ss:Color="#ECFDF5" ss:Pattern="Solid"/><Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:Indent="1"/>${bd("#10B981","#059669","Continuous","Double","2","3")}</Style>`+
-    `<Style ss:ID="sSumNum"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1" ss:Color="#064E3B"/><Interior ss:Color="#ECFDF5" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/>${bd("#10B981","#059669","Continuous","Double","2","3")}</Style>`+
-    `<Style ss:ID="sSumPct"><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1" ss:Color="#064E3B"/><Interior ss:Color="#ECFDF5" ss:Pattern="Solid"/><NumberFormat ss:Format="0.0&quot;%&quot;"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/>${bd("#10B981","#059669","Continuous","Double","2","3")}</Style>`+
-    `</Styles>`;
+/* ───────────── 엑셀(.xlsx) 백업 · OOXML(ZIP) 직접 생성 ───────────── */
+const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+function xlsxEsc(v){
+  return String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[m]));
 }
-function styledSheetXml(name, title, subtitle, widths, rows){
+const xlsxCrcTable = (()=>{
+  const t = new Uint32Array(256);
+  for (let n=0; n<256; n++){ let c=n; for (let k=0; k<8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+  return t;
+})();
+function xlsxCrc32(bytes){
+  let c = 0xFFFFFFFF;
+  for (let i=0; i<bytes.length; i++) c = xlsxCrcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function xlsxZip(files){
+  // [{name, data:Uint8Array}] → ZIP 바이트 (무압축 STORE + CRC32, 파일명 UTF-8)
+  const enc = new TextEncoder();
+  const d = new Date();
+  const dosTime = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+  const dosDate = (((Math.max(1980, d.getFullYear()) - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+  const parts = [], central = [];
+  let offset = 0;
+  const w16 = (a, v) => a.push(v & 0xFF, (v >>> 8) & 0xFF);
+  const w32 = (a, v) => a.push(v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF);
+  files.forEach(f=>{
+    const nb = enc.encode(f.name), data = f.data, crc = xlsxCrc32(data);
+    const lh = [];
+    w32(lh, 0x04034b50); w16(lh, 20); w16(lh, 0x0800); w16(lh, 0); w16(lh, dosTime); w16(lh, dosDate);
+    w32(lh, crc); w32(lh, data.length); w32(lh, data.length); w16(lh, nb.length); w16(lh, 0);
+    parts.push(new Uint8Array(lh), nb, data);
+    const ch = [];
+    w32(ch, 0x02014b50); w16(ch, 20); w16(ch, 20); w16(ch, 0x0800); w16(ch, 0); w16(ch, dosTime); w16(ch, dosDate);
+    w32(ch, crc); w32(ch, data.length); w32(ch, data.length); w16(ch, nb.length);
+    w16(ch, 0); w16(ch, 0); w16(ch, 0); w16(ch, 0); w32(ch, 0); w32(ch, offset);
+    central.push(new Uint8Array(ch), nb);
+    offset += 30 + nb.length + data.length;
+  });
+  let cdSize = 0; central.forEach(p=>{ cdSize += p.length; });
+  const eocd = [];
+  w32(eocd, 0x06054b50); w16(eocd, 0); w16(eocd, 0); w16(eocd, files.length); w16(eocd, files.length);
+  w32(eocd, cdSize); w32(eocd, offset); w16(eocd, 0);
+  const all = parts.concat(central, [new Uint8Array(eocd)]);
+  let total = 0; all.forEach(p=>{ total += p.length; });
+  const out = new Uint8Array(total);
+  let pos = 0; all.forEach(p=>{ out.set(p, pos); pos += p.length; });
+  return out;
+}
+function xlsxColName(n){
+  let s = "";
+  while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function xlsxStylesXml(){
+  const side = (tag, style, color) => `<${tag} style="${style}"><color rgb="${color}"/></${tag}>`;
+  const diag = `<diagonal/>`;
+  const bd = (c1, c2, c3, c4, s1="thin", s2="thin", s3="thin", s4="thin") =>
+    `<border>${side("left", s1, c1)}${side("right", s2, c2)}${side("top", s3, c3)}${side("bottom", s4, c4)}${diag}</border>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+  `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`+
+  `<numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0"/><numFmt numFmtId="165" formatCode="0.0&quot;%&quot;"/></numFmts>`+
+  `<fonts count="6">`+
+  `<font><sz val="10"/><color rgb="FF0F172A"/><name val="맑은 고딕"/></font>`+
+  `<font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font>`+
+  `<font><sz val="9.5"/><color rgb="FF334155"/><name val="맑은 고딕"/></font>`+
+  `<font><b/><sz val="10"/><color rgb="FF065F46"/><name val="맑은 고딕"/></font>`+
+  `<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font>`+
+  `<font><b/><sz val="10"/><color rgb="FF064E3B"/><name val="맑은 고딕"/></font>`+
+  `</fonts>`+
+  `<fills count="8">`+
+  `<fill><patternFill patternType="none"/></fill>`+
+  `<fill><patternFill patternType="gray125"/></fill>`+
+  `<fill><patternFill patternType="solid"><fgColor rgb="FF0B1E36"/><bgColor indexed="64"/></patternFill></fill>`+
+  `<fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/><bgColor indexed="64"/></patternFill></fill>`+
+  `<fill><patternFill patternType="solid"><fgColor rgb="FFD1FAE5"/><bgColor indexed="64"/></patternFill></fill>`+
+  `<fill><patternFill patternType="solid"><fgColor rgb="FF1E3A5F"/><bgColor indexed="64"/></patternFill></fill>`+
+  `<fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/><bgColor indexed="64"/></patternFill></fill>`+
+  `<fill><patternFill patternType="solid"><fgColor rgb="FFECFDF5"/><bgColor indexed="64"/></patternFill></fill>`+
+  `</fills>`+
+  `<borders count="6">`+
+  `<border><left/><right/><top/><bottom/>${diag}</border>`+
+  bd("FFCBD5E1","FFCBD5E1","FFCBD5E1","FFCBD5E1")+
+  bd("FF94A3B8","FF94A3B8","FF94A3B8","FF94A3B8")+
+  bd("FF10B981","FF10B981","FF10B981","FF6EE7B7")+
+  bd("FF0F2744","FF0F2744","FF0F2744","FF0F2744")+
+  bd("FFCBD5E1","FFCBD5E1","FF10B981","FF059669","thin","thin","medium","double")+
+  `</borders>`+
+  `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`+
+  `<cellXfs count="16">`+
+  `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>`+
+  `<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>`+
+  `<xf numFmtId="0" fontId="2" fillId="3" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>`+
+  `<xf numFmtId="0" fontId="3" fillId="4" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>`+
+  `<xf numFmtId="0" fontId="4" fillId="5" borderId="4" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`+
+  `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>`+
+  `<xf numFmtId="0" fontId="0" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>`+
+  `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>`+
+  `<xf numFmtId="0" fontId="0" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>`+
+  `<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>`+
+  `<xf numFmtId="164" fontId="0" fillId="6" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>`+
+  `<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>`+
+  `<xf numFmtId="165" fontId="0" fillId="6" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>`+
+  `<xf numFmtId="0" fontId="5" fillId="7" borderId="5" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>`+
+  `<xf numFmtId="164" fontId="5" fillId="7" borderId="5" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>`+
+  `<xf numFmtId="165" fontId="5" fillId="7" borderId="5" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>`+
+  `</cellXfs>`+
+  `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>`+
+  `</styleSheet>`;
+}
+function xlsxSheetXml(title, subtitle, widths, rows){
   const colCount = widths.length;
-  const colsXml = widths.map(w=>`<Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join("");
-  const makeCell = (val, styleId, mergeAcross=0) => {
-    const isNum = typeof val === "number" && Number.isFinite(val);
-    const mergeAttr = mergeAcross > 0 ? ` ss:MergeAcross="${mergeAcross}"` : "";
-    return `<Cell ss:StyleID="${styleId}"${mergeAttr}><Data ss:Type="${isNum?"Number":"String"}">${xmlEsc(val)}</Data></Cell>`;
-  };
-  let body = `<Row ss:Height="28">${makeCell(title, "sTitle", colCount-1)}</Row>`;
-  body += `<Row ss:Height="20">${makeCell(subtitle, "sSub", colCount-1)}</Row>`;
-  body += `<Row ss:Height="8"></Row>`;
+  const lastCol = xlsxColName(colCount);
+  const colsXml = widths.map((w, i)=>`<col min="${i+1}" max="${i+1}" width="${Math.max(6, Math.round(((w - 5) / 7) * 10) / 10)}" customWidth="1"/>`).join("");
+  const isNum = v => typeof v === "number" && Number.isFinite(v);
+  const strCell = (ref, val, st) => `<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xlsxEsc(val)}</t></is></c>`;
+  const numCell = (ref, val, st) => `<c r="${ref}" s="${st}"><v>${val}</v></c>`;
+  const cellXml = (ref, val, st) => isNum(val) ? numCell(ref, val, st) : strCell(ref, val, st);
+  const merges = [];
+  let r = 0, body = "";
+  const addRow = (ht, inner) => { r++; body += `<row r="${r}" ht="${ht}" customHeight="1">${inner || ""}</row>`; return r; };
+  addRow(28, strCell("A1", title, 1));
+  if (colCount > 1) merges.push(`A1:${lastCol}1`);
+  const rSub = r + 1;
+  addRow(20, strCell(`A${rSub}`, subtitle, 2));
+  if (colCount > 1) merges.push(`A${rSub}:${lastCol}${rSub}`);
+  addRow(8, "");
   rows.forEach(row=>{
-    if (row.type === "blank") { body += `<Row ss:Height="10"></Row>`; return; }
-    if (row.type === "sec") { body += `<Row ss:Height="22">${makeCell(row.text, "sSec", colCount-1)}</Row>`; return; }
-    if (row.type === "head") {
-      body += `<Row ss:Height="24">`+row.cells.map(c=>makeCell(c, "sHead")).join("")+`</Row>`;
+    if (row.type === "blank") { addRow(10, ""); return; }
+    if (row.type === "sec") {
+      const rr = r + 1;
+      addRow(22, strCell(`A${rr}`, row.text, 3));
+      if (colCount > 1) merges.push(`A${rr}:${lastCol}${rr}`);
       return;
     }
+    if (row.type === "head") {
+      const rr = r + 1;
+      body += `<row r="${rr}" ht="24" customHeight="1">` + row.cells.map((c, idx)=>cellXml(`${xlsxColName(idx+1)}${rr}`, c, 4)).join("") + `</row>`;
+      r = rr;
+      return;
+    }
+    const rr = r + 1;
     const h = row.type === "sum" ? 23 : 20;
     const cells = row.cells.map((c, idx)=>{
-      const kind = (row.kinds && row.kinds[idx]) || (typeof c === "number" ? "num" : "txt");
-      let st = "sCell";
-      if (row.type === "sum") st = kind==="num" ? "sSumNum" : (kind==="pct" ? "sSumPct" : "sSumLbl");
-      else if (row.alt) st = kind==="num" ? "sAltNum" : (kind==="pct" ? "sAltPct" : (kind==="ctr" ? "sAltCtr" : "sAlt"));
-      else st = kind==="num" ? "sNum" : (kind==="pct" ? "sPct" : (kind==="ctr" ? "sCtr" : "sCell"));
-      return makeCell(c, st);
+      const kind = (row.kinds && row.kinds[idx]) || (isNum(c) ? "num" : "txt");
+      let st;
+      if (row.type === "sum") st = kind==="num" ? 14 : (kind==="pct" ? 15 : 13);
+      else if (row.alt) st = kind==="num" ? 10 : (kind==="pct" ? 12 : (kind==="ctr" ? 8 : 6));
+      else st = kind==="num" ? 9 : (kind==="pct" ? 11 : (kind==="ctr" ? 7 : 5));
+      return cellXml(`${xlsxColName(idx+1)}${rr}`, c, st);
     }).join("");
-    body += `<Row ss:Height="${h}">${cells}</Row>`;
+    body += `<row r="${rr}" ht="${h}" customHeight="1">${cells}</row>`;
+    r = rr;
   });
-  return `<Worksheet ss:Name="${xmlEsc(name)}"><Table>${colsXml}${body}</Table>`+
-    `<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><DoNotDisplayGridlines/></WorksheetOptions></Worksheet>`;
+  const mergeXml = merges.length ? `<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>` : "";
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+    `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`+
+    `<dimension ref="A1:${lastCol}${r}"/>`+
+    `<sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews>`+
+    `<sheetFormatPr defaultRowHeight="15"/>`+
+    `<cols>${colsXml}</cols>`+
+    `<sheetData>${body}</sheetData>`+
+    mergeXml+
+    `</worksheet>`;
 }
-function exportExcelBackup(){
+function buildXlsxBytes(sheets, subTxt){
+  const enc = new TextEncoder();
+  const te = s => enc.encode(s);
+  const sheetCount = sheets.length;
+  const nsR = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const files = [];
+  files.push({ name: "[Content_Types].xml", data: te(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+    `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`+
+    `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>`+
+    `<Default Extension="xml" ContentType="application/xml"/>`+
+    `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>`+
+    sheets.map((s, i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")+
+    `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`+
+    `<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>`+
+    `<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>`+
+    `</Types>`) });
+  files.push({ name: "_rels/.rels", data: te(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+
+    `<Relationship Id="rId1" Type="${nsR}/officeDocument" Target="xl/workbook.xml"/>`+
+    `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>`+
+    `<Relationship Id="rId3" Type="${nsR}/extended-properties" Target="docProps/app.xml"/>`+
+    `</Relationships>`) });
+  const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  files.push({ name: "docProps/core.xml", data: te(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+    `<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">`+
+    `<dc:title>웰스보드 백업</dc:title><dc:creator>웰스보드 (WealthBoard)</dc:creator><cp:lastModifiedBy>웰스보드 (WealthBoard)</cp:lastModifiedBy>`+
+    `<dcterms:created xsi:type="dcterms:W3CDTF">${nowIso}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${nowIso}</dcterms:modified>`+
+    `</cp:coreProperties>`) });
+  files.push({ name: "docProps/app.xml", data: te(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+    `<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>웰스보드 (WealthBoard)</Application></Properties>`) });
+  files.push({ name: "xl/workbook.xml", data: te(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+    `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${nsR}">`+
+    `<bookViews><workbookView/></bookViews>`+
+    `<sheets>`+sheets.map((s, i)=>`<sheet name="${xlsxEsc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")+`</sheets>`+
+    `<calcPr calcId="191029"/>`+
+    `</workbook>`) });
+  files.push({ name: "xl/_rels/workbook.xml.rels", data: te(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`+
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+
+    sheets.map((s, i)=>`<Relationship Id="rId${i+1}" Type="${nsR}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")+
+    `<Relationship Id="rId${sheetCount+1}" Type="${nsR}/styles" Target="styles.xml"/>`+
+    `</Relationships>`) });
+  files.push({ name: "xl/styles.xml", data: te(xlsxStylesXml()) });
+  sheets.forEach((s, i)=>files.push({ name: `xl/worksheets/sheet${i+1}.xml`, data: te(xlsxSheetXml(s.title, subTxt, s.widths, s.rows)) }));
+  return xlsxZip(files);
+}
+/* ───────────── 백업 파일 저장 (PWA=다운로드 · 안드로이드 앱=공유 창) ───────────── */
+function isNativeCapacitor(){
+  try {
+    const cap = window.Capacitor;
+    return !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform() && cap.Plugins && cap.Plugins.Filesystem && cap.Plugins.Share);
+  } catch (e) { return false; }
+}
+function blobToBase64(blob){
+  return new Promise((resolve, reject)=>{
+    const fr = new FileReader();
+    fr.onload = ()=>{
+      const s = String(fr.result || "");
+      const i = s.indexOf(",");
+      resolve(i >= 0 ? s.slice(i + 1) : s);
+    };
+    fr.onerror = ()=>reject(fr.error || new Error("파일을 읽지 못했어요"));
+    fr.readAsDataURL(blob);
+  });
+}
+function isShareCanceled(err){
+  const m = String((err && (err.message || err.error || err)) || "");
+  return /cancel/i.test(m);
+}
+async function saveBackupBlob(blob, fname){
+  // 안드로이드 앱(WebView)에서는 Blob + <a download> 다운로드가 동작하지 않는다.
+  // 앱 캐시에 파일을 쓰고 안드로이드 공유 창을 띄워 '파일 저장'·Drive·카톡 등으로 보낼 수 있게 한다.
+  if (isNativeCapacitor()) {
+    const Plugins = window.Capacitor.Plugins;
+    const data = await blobToBase64(blob);
+    const written = await Plugins.Filesystem.writeFile({ path: fname, data, directory: "CACHE", recursive: true });
+    let uri = written && written.uri;
+    if (!uri) {
+      const got = await Plugins.Filesystem.getUri({ path: fname, directory: "CACHE" });
+      uri = got && got.uri;
+    }
+    if (!uri) throw new Error("파일 경로를 만들지 못했어요");
+    await Plugins.Share.share({ title: fname, files: [uri], dialogTitle: "백업 파일 저장 · 공유" });
+    return { native: true };
+  }
+  // PWA(브라우저): 기존 Blob + <a download> 다운로드
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fname;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+  return { native: false };
+}
+let wbBackupBusy = false;
+async function exportExcelBackup(){
   const bm = state.baseMonth || "2026-12";
   const subTxt = `기준월: ${bm}  |  생성: 웰스보드 (WealthBoard)  |  단위: 원(₩), %`;
   const alt = i => i % 2 === 1;
@@ -2823,7 +3029,7 @@ function exportExcelBackup(){
   s4.push({ type:"sec", text:`월별 실제 배당 누적 추이 (최신순 · ${hist4.length}개월)` });
   s4.push({ type:"head", cells:["기준월","매입금","평가금액","연배당","월배당","누적 월배당","수익률","전월 증감"] });
   if (hist4.length) {
-    hist4.forEach((r, idx)=>s4.push({ alt:alt(idx), cells:[r.ym,Math.round(r.kb),Math.round(r.ev),Math.round(r.yrD),Math.round(r.moD),Math.round(r.cumM4),r.yld,Math.round(r.diff)], kinds:["ctr","num","num","num","num","num","pct","num"] }));
+    hist4.forEach((r, idx)=>s4.push({ alt:alt(idx), cells:[r.ym,Math.round(r.kb),Math.round(r.ev),Math.round(r.yrD),Math.round(r.moD),Math.round(r.cumM4),Math.round(r.yld * 1000) / 10,Math.round(r.diff)], kinds:["ctr","num","num","num","num","num","pct","num"] }));
   } else {
     s4.push({ alt:false, cells:["기록 없음",0,0,0,0,0,0,0], kinds:["ctr","num","num","num","num","num","pct","num"] });
   }
@@ -2856,7 +3062,7 @@ function exportExcelBackup(){
       cS4 += mAdd4 + (cP4 * mR4);
     }
     const yD4 = cE4 * (rate4 / 100);
-    s4.push({ alt:alt(y), cells:[y<5?"향후 5년":"이후 5년",`${yr}-${bm4}`,Math.round(cP4),Math.round(cE4),Math.round(yD4),Math.round(yD4/12),Math.round(cS4),rate4/100], kinds:["ctr","ctr","num","num","num","num","num","pct"] });
+    s4.push({ alt:alt(y), cells:[y<5?"향후 5년":"이후 5년",`${yr}-${bm4}`,Math.round(cP4),Math.round(cE4),Math.round(yD4),Math.round(yD4/12),Math.round(cS4),Math.round(rate4 * 100) / 100], kinds:["ctr","ctr","num","num","num","num","num","pct"] });
   }
 
   // 5. 연봉예상액
@@ -2867,24 +3073,29 @@ function exportExcelBackup(){
   const s6 = [{ type:"head", cells:["자산","차수/항목","완료","시세","비중(%)","금액/메모"] }];
   state.plans.forEach((p, idx)=>s6.push({ alt:alt(idx), cells:[p.asset,p.step,p.done?"Y":"N",p.price,p.weight===""?0:(parseFloat(p.weight)||0),p.amt], kinds:["ctr","txt","ctr","ctr","pct","txt"] }));
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>`+
-    `<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">`+
-    excelStylesXml()+
-    styledSheetXml("대시보드","웰스보드 대시보드 요약",subTxt,[210,140,180],s0)+
-    styledSheetXml("현재","현재 자산 · 부채 상세",subTxt,[180,200,140,76],s1)+
-    styledSheetXml("연간추이","월별 자산 성장 추이",subTxt,[84,104,104,104,96,104,96,104,96,96,112,104],s2)+
-    styledSheetXml("고정지출","통장별 고정지출 · 현금흐름",subTxt,[160,72,68,170,112,170,124],s3)+
-    styledSheetXml("배당예상표","배당 누적 추이 · 향후 10개년 예상표",subTxt,[88,92,116,116,112,112,116,96],s4)+
-    styledSheetXml("연봉예상액","연차별 예상 연봉 (세전)",subTxt,[82,110,120,120,124,132],s5)+
-    styledSheetXml("분할매수운용표","자산별 분할매수 계획",subTxt,[92,150,62,110,82,180],s6)+
-    `</Workbook>`;
-  const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `웰스보드_백업_${bm}.xls`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
-  toast("엑셀(7시트·서식 적용) 백업 파일을 준비했어요!");
+  const xlsxBytes = buildXlsxBytes([
+    { name:"대시보드", title:"웰스보드 대시보드 요약", widths:[210,140,180], rows:s0 },
+    { name:"현재", title:"현재 자산 · 부채 상세", widths:[180,200,140,76], rows:s1 },
+    { name:"연간추이", title:"월별 자산 성장 추이", widths:[84,104,104,104,96,104,96,104,96,96,112,104], rows:s2 },
+    { name:"고정지출", title:"통장별 고정지출 · 현금흐름", widths:[160,72,68,170,112,170,124], rows:s3 },
+    { name:"배당예상표", title:"배당 누적 추이 · 향후 10개년 예상표", widths:[88,92,116,116,112,112,116,96], rows:s4 },
+    { name:"연봉예상액", title:"연차별 예상 연봉 (세전)", widths:[82,110,120,120,124,132], rows:s5 },
+    { name:"분할매수운용표", title:"자산별 분할매수 계획", widths:[92,150,62,110,82,180], rows:s6 }
+  ], subTxt);
+  const fname = `웰스보드_백업_${restoreStamp()}.xlsx`;
+  if (wbBackupBusy) return;
+  wbBackupBusy = true;
+  try {
+    const blob = new Blob([xlsxBytes], { type: XLSX_MIME });
+    const res = await saveBackupBlob(blob, fname);
+    if (res.native) toast("공유 창을 열었어요 · '파일 저장'에서 저장할 위치를 골라 주세요");
+    else toast("엑셀(7시트·서식 적용) 백업 파일을 준비했어요!");
+  } catch (err) {
+    if (isShareCanceled(err)) toast("저장을 취소했어요 · 파일이 기기에 저장되지 않았어요");
+    else toast("엑셀 백업 파일을 저장하지 못했어요 · 잠시 후 다시 시도해 주세요");
+  } finally {
+    wbBackupBusy = false;
+  }
 }
 
 function dashAnnualChartSVG(rows){
@@ -3410,24 +3621,28 @@ function restoreStamp(){
   const p = n => String(n).padStart(2, "0");
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
 }
-function exportJsonBackup(){
+let wbJsonBackupBusy = false;
+async function exportJsonBackup(){
   if (!canUseRestore()) { setRestoreMsg("잠금을 풀고 인증된 상태에서만 백업할 수 있어요.", "bad"); return; }
+  if (wbJsonBackupBusy) return;
+  wbJsonBackupBusy = true;
   try {
     save();
     const json = JSON.stringify(state);
     const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
     const fname = `wealthboard-backup-${restoreStamp()}.json`;
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fname;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
-    setRestoreMsg(`JSON 백업 파일을 저장했어요 · ${fname}`, "ok");
+    try {
+      const res = await saveBackupBlob(blob, fname);
+      if (res.native) setRestoreMsg(`JSON 백업 파일을 공유 창으로 보냈어요 · '파일 저장'에서 저장 위치를 골라 주세요 · ${fname}`, "ok");
+      else setRestoreMsg(`JSON 백업 파일을 저장했어요 · ${fname}`, "ok");
+    } catch (err) {
+      if (isShareCanceled(err)) setRestoreMsg("저장을 취소했어요 · 파일이 기기에 저장되지 않았어요", "bad");
+      else setRestoreMsg("백업 파일을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.", "bad");
+    }
   } catch (e) {
-    setRestoreMsg("백업 파일을 만들지 못했어요. 브라우저 저장 공간을 확인해 주세요.", "bad");
+    setRestoreMsg("백업 파일을 만들지 못했어요. 저장 공간을 확인해 주세요.", "bad");
+  } finally {
+    wbJsonBackupBusy = false;
   }
 }
 restorePickBtn.addEventListener("click", e=>{

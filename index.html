@@ -2472,7 +2472,7 @@ function renderDividend(){
   const histOldN = Math.max(0, divHistDesc.length - histRecentN);
   const divHistHtml = divHistDesc.length ? `
     <div class="tbl-wrap"><table class="div-compact-tbl div-hist-tbl">
-      <thead><tr><th>기준월</th><th>매입금</th><th>평가금액</th><th>연배당</th><th>월배당</th><th>누적 월배당</th><th>수익률</th><th>증감</th></tr></thead>
+      <thead><tr><th>기준월</th><th>매입금</th><th>평가금액</th><th>연배당</th><th>평균 월배당</th><th>누적 예상 배당</th><th>수익률</th><th>증감</th></tr></thead>
       <tbody>
         ${divHistDesc.slice(0, histRecentN).map(histRow).join("")}
         ${divHistDesc.slice(histRecentN).map(r=>histRow(r).replace("<tr>", '<tr class="hist-old-row" hidden>')).join("")}
@@ -2546,7 +2546,7 @@ function renderDividend(){
   const next5Rows = autoRows.slice(0, 5);
   const later5Rows = autoRows.slice(5, 10);
   const autoSimTbl = rows => `<div class="tbl-wrap"><table class="div-compact-tbl">
-    <thead><tr><th>기준(년-월)</th><th>납입원금</th><th>재투자누적</th><th>연배당</th><th>월배당</th><th>단리비교</th></tr></thead>
+    <thead><tr><th>기준(년-월)</th><th>납입원금</th><th>재투자누적</th><th>연배당</th><th>평균 월배당</th><th>단리비교</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><td><b>${esc(r.label)}</b></td><td class="num">${won(r.principal)}</td><td class="num">${won(r.evalAmt)}</td><td class="num pos">${won(r.yrDiv)}</td><td class="num pos">${won(r.moDiv)}</td><td class="num">${won(r.simple)}</td></tr>`).join("")}</tbody>
   </table></div>`;
 
@@ -2555,7 +2555,7 @@ function renderDividend(){
       <div class="card-head"><h2 class="card-title">🎯 배당으로 고정지출 커버하기</h2></div>
       <div class="field"><label>전체 연 배당금 (원)</label><input class="inp inp-num" id="divAnnInp" value="${fmt(state.annDiv)}"></div>
       <div class="cover-kpis">
-        <div class="cover-k"><span>월 예상배당</span><b class="num" style="color:var(--green)">${won(moDiv)}</b></div>
+        <div class="cover-k"><span>월평균 예상배당</span><b class="num" style="color:var(--green)">${won(moDiv)}</b></div>
         <div class="cover-k"><span>고정지출+생활비</span><b class="num">${won(coverTarget)}</b></div>
         <div class="cover-k"><span>달성률</span><b class="num" style="color:var(--sky)">${pct.toFixed(1)}%</b></div>
       </div>
@@ -2568,7 +2568,7 @@ function renderDividend(){
         <h2 class="card-title">📅 월별 실제 배당 누적 추이</h2>
         <span class="card-meta">연간추이 반영 시 자동 누적 (${divHistRows.length}개월)</span>
       </div>
-      <p class="card-note" style="margin:0 0 8px"><b>현재 탭 → 매월 1일 작성 → 전체 자산 입력 후 연간추이 반영</b>을 누를 때마다 해당 월의 배당 매입금·평가금액·연배당·월배당·누적 합계가 자동으로 쌓입니다.</p>
+      <p class="card-note" style="margin:0 0 8px"><b>현재 탭 → 매월 1일 작성 → 전체 자산 입력 후 연간추이 반영</b>을 누를 때마다 해당 월의 배당 매입금·평가금액·연배당·평균 월배당·누적 예상 배당이 자동으로 쌓입니다.</p>
       ${divHistHtml}
     </section>
 
@@ -3032,7 +3032,7 @@ async function exportExcelBackup(){
   }).reverse();
   const s4 = [];
   s4.push({ type:"sec", text:`월별 실제 배당 누적 추이 (최신순 · ${hist4.length}개월)` });
-  s4.push({ type:"head", cells:["기준월","매입금","평가금액","연배당","월배당","누적 월배당","수익률","전월 증감"] });
+  s4.push({ type:"head", cells:["기준월","매입금","평가금액","연배당","평균 월배당","누적 예상 배당","수익률","전월 증감"] });
   if (hist4.length) {
     hist4.forEach((r, idx)=>s4.push({ alt:alt(idx), cells:[r.ym,Math.round(r.kb),Math.round(r.ev),Math.round(r.yrD),Math.round(r.moD),Math.round(r.cumM4),Math.round(r.yld * 1000) / 10,Math.round(r.diff)], kinds:["ctr","num","num","num","num","num","pct","num"] }));
   } else {
@@ -3059,7 +3059,7 @@ async function exportExcelBackup(){
   }
   s4.push({ type:"blank" });
   s4.push({ type:"sec", text:`배당예상표 (향후 10개년 · 배당 매월 전액 재투자 · 연 ${rate4.toFixed(2)}% 원금 기준)` });
-  s4.push({ type:"head", cells:["구간","기준(년-월)","납입원금","재투자누적","연배당","월배당","단리비교","적용배당률"] });
+  s4.push({ type:"head", cells:["구간","기준(년-월)","납입원금","재투자누적","연배당","평균 월배당","단리비교","적용배당률"] });
   let cP4 = bP4, cE4 = bE4, cS4 = bE4, mR4 = (rate4 / 100) / 12;
   for (let y = 0; y < 10; y++) {
     const yr = stYr4 + y;

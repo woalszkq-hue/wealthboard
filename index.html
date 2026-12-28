@@ -560,7 +560,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=68">
+<link rel="manifest" href="./manifest.webmanifest?v=69">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -845,7 +845,7 @@ table,.tbl-input,table td,table th,.wb-pin-inp{
   
   
   .sidebar{
-    background:var(--bg-sidebar)!important;border-right:1px solid var(--border-hairline);position:sticky;align-self:start;overflow-y:auto;transition:background-color .35s var(--ease-luxury),border-color .35s var(--ease-luxury);
+    background:var(--bg-sidebar)!important;border-right:1px solid var(--border-hairline);position:sticky;top:0;height:100dvh;align-self:start;overflow-y:auto;transition:background-color .35s var(--ease-luxury),border-color .35s var(--ease-luxury);
   }
   html[data-theme="light"] .sidebar{
     background:var(--bg-sidebar)!important;
@@ -870,7 +870,7 @@ table,.tbl-input,table td,table th,.wb-pin-inp{
     color:var(--accent-primary);border-color:transparent;box-shadow:none;font-weight:700;
   }
   .sidebar .tab-btn.on::before{
-    left:-15px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--accent-primary);
+    left:-9px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--accent-primary);
     box-shadow:0 0 12px rgba(45,212,191,.55);
   }
   .sidebar .tab-ico{display:inline-flex;align-items:center;justify-content:center;}
@@ -930,7 +930,8 @@ table,.tbl-input,table td,table th,.wb-pin-inp{
 .pill-month-kr{position:absolute;left:1px;top:50%;transform:translateY(-50%);pointer-events:none;white-space:nowrap;font-size:11px;font-weight:700;color:var(--text-primary)}
 .pill-cal-ic{position:absolute;right:1px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-secondary)}
 /* 현재 탭 '매월 1일 작성' 기준월 등 일반 month 입력도 한국어 라벨 오버레이 */
-.month-wrap{position:relative;display:flex;align-items:center;width:100%}
+.month-wrap{position:relative;display:flex;align-items:center;width:100%;background:var(--bg-input);border:1px solid var(--border-hairline);border-radius:10px;transition:border-color .2s,box-shadow .2s}
+.month-wrap:focus-within{border-color:var(--accent-primary);box-shadow:0 0 0 3px var(--accent-soft)}
 .month-wrap input[type=month]{width:100%;opacity:0;cursor:pointer}
 .month-wrap .month-kr{position:absolute;left:9px;right:26px;top:50%;transform:translateY(-50%);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;color:var(--text-primary);letter-spacing:normal}
 .month-wrap .month-cal-ic{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;width:14px;height:14px;color:var(--text-secondary)}
@@ -4588,12 +4589,18 @@ jsonBackupBtn.addEventListener("click", exportJsonBackup);
 document.getElementById("snapClose").addEventListener("click", ()=>document.getElementById("snapModal").classList.remove("open"));
 document.getElementById("snapModal").addEventListener("click", e=>{ if (e.target.id==="snapModal") e.target.classList.remove("open"); });
 
+function syncThemeColor(){
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", document.documentElement.getAttribute("data-theme")==="light" ? "#F3F5F8" : "#090B0F");
+}
 const savedTheme = localStorage.getItem("fp_theme") || "dark";
+syncThemeColor();
 if (savedTheme === "light") { document.documentElement.setAttribute("data-theme","light"); document.getElementById("themeBtn").innerHTML = pbIcon("moon"); }
 document.getElementById("themeBtn").addEventListener("click", ()=>{
   const isLight = document.documentElement.getAttribute("data-theme")==="light";
   if (isLight) { document.documentElement.removeAttribute("data-theme"); localStorage.setItem("fp_theme","dark"); document.getElementById("themeBtn").innerHTML=pbIcon("sun"); }
   else { document.documentElement.setAttribute("data-theme","light"); localStorage.setItem("fp_theme","light"); document.getElementById("themeBtn").innerHTML=pbIcon("moon"); }
+  syncThemeColor();
 });
 
 render();

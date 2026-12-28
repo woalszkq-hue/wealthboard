@@ -2472,7 +2472,7 @@ function renderDividend(){
   const histOldN = Math.max(0, divHistDesc.length - histRecentN);
   const divHistHtml = divHistDesc.length ? `
     <div class="tbl-wrap"><table class="div-compact-tbl div-hist-tbl">
-      <thead><tr><th>기준월</th><th>매입금</th><th>평가금액</th><th>연배당</th><th>평균 월배당</th><th>누적 예상 배당</th><th>수익률</th><th>증감</th></tr></thead>
+      <thead><tr><th>기준월</th><th>총 매수금</th><th>평가금액</th><th>연배당</th><th>평균 월배당</th><th>누적 예상 배당</th><th>수익률</th><th>전월 증감</th></tr></thead>
       <tbody>
         ${divHistDesc.slice(0, histRecentN).map(histRow).join("")}
         ${divHistDesc.slice(histRecentN).map(r=>histRow(r).replace("<tr>", '<tr class="hist-old-row" hidden>')).join("")}
@@ -2568,7 +2568,7 @@ function renderDividend(){
         <h2 class="card-title">📅 월별 실제 배당 누적 추이</h2>
         <span class="card-meta">연간추이 반영 시 자동 누적 (${divHistRows.length}개월)</span>
       </div>
-      <p class="card-note" style="margin:0 0 8px"><b>현재 탭 → 매월 1일 작성 → 전체 자산 입력 후 연간추이 반영</b>을 누를 때마다 해당 월의 배당 매입금·평가금액·연배당·평균 월배당·누적 예상 배당이 자동으로 쌓입니다.</p>
+      <p class="card-note" style="margin:0 0 8px"><b>현재 탭 → 매월 1일 작성 → 전체 자산 입력 후 연간추이 반영</b>을 누를 때마다 해당 월의 배당 총 매수금(재투자 포함)·평가금액·연배당·평균 월배당·누적 예상 배당이 자동으로 쌓입니다.</p>
       ${divHistHtml}
     </section>
 
@@ -3032,7 +3032,7 @@ async function exportExcelBackup(){
   }).reverse();
   const s4 = [];
   s4.push({ type:"sec", text:`월별 실제 배당 누적 추이 (최신순 · ${hist4.length}개월)` });
-  s4.push({ type:"head", cells:["기준월","매입금","평가금액","연배당","평균 월배당","누적 예상 배당","수익률","전월 증감"] });
+  s4.push({ type:"head", cells:["기준월","총 매수금","평가금액","연배당","평균 월배당","누적 예상 배당","수익률","전월 증감"] });
   if (hist4.length) {
     hist4.forEach((r, idx)=>s4.push({ alt:alt(idx), cells:[r.ym,Math.round(r.kb),Math.round(r.ev),Math.round(r.yrD),Math.round(r.moD),Math.round(r.cumM4),Math.round(r.yld * 1000) / 10,Math.round(r.diff)], kinds:["ctr","num","num","num","num","num","pct","num"] }));
   } else {

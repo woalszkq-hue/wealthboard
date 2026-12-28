@@ -1,5 +1,5 @@
 /* 웰스보드 PWA Service Worker — offline shell + network-first HTML */
-const CACHE_NAME = 'wealthboard-pwa-v62';
+const CACHE_NAME = 'wealthboard-pwa-v63';
 const PRECACHE_URLS = [
   './',
   './index.html',

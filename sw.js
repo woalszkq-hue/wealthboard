@@ -1,11 +1,14 @@
 /* 웰스보드 PWA Service Worker — offline shell + network-first HTML */
-const CACHE_NAME = 'wealthboard-pwa-v65';
+const CACHE_NAME = 'wealthboard-pwa-v66';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './icon-192-v66-blue.png',
+  './icon-512-v66-blue.png',
+  './icon-512-v66-blue-mask.png'
 ];
 
 self.addEventListener('install', (event) => {

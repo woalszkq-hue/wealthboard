@@ -561,7 +561,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=78">
+<link rel="manifest" href="./manifest.webmanifest?v=79">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -1763,7 +1763,7 @@ html[data-theme="light"] #salAddBtn:hover{
           <div class="kpi-sub" id="kpiTotalAsset">총자산 0원</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k c-green">순 현금자본</div>
+          <div class="kpi-k c-green">순 금융자산</div>
           <div class="kpi-mid"><div class="kpi-v num" id="kpiLiquid">0원</div><div id="kpiLiqChg"></div></div>
           <div class="kpi-sub" id="kpiLiqSub">유형자산 제외</div>
         </div>
@@ -3619,7 +3619,7 @@ async function wbCertRenderCanvas(themeKey){
   const kpis = [
     { label: "자본 전월 대비", value: data.momPct === null ? "-" : `${data.momPct >= 0 ? "+" : ""}${data.momPct.toFixed(1)}%`,
       color: data.momPct === null ? pal.text : (data.momPct >= 0 ? pal.up : pal.down), sub: "전월 말 자본 대비" },
-    { label: "순 현금자본 비율", value: `${data.liquidRatio.toFixed(1)}%`, color: pal.accent, sub: "자본 대비 · 유형자산 제외" },
+    { label: "순 금융자산 비율", value: `${data.liquidRatio.toFixed(1)}%`, color: pal.accent, sub: "자본 대비 · 유형자산 제외" },
     { label: "배당 커버 달성률", value: `${data.coverPct.toFixed(1)}%`, color: pal.text, sub: "목표 100%" }
   ];
   kpis.forEach((k, i) => {
@@ -3892,7 +3892,7 @@ function renderCurrent(){
         <span class="num${Math.abs(rebSumTgt*100-100)>0.05?" reb-warn":""}">${+(rebSumTgt*100).toFixed(1)}%</span>
         <span class="num ${rebSumNeed>=0?"pos":"neg"}">${rebSumNeed>=0?"+":""}${shortWon(rebSumNeed)}원</span>
       </div>
-      <p class="card-note">기준%를 누르면 창이 열려 고칠 수 있어요(자동 저장). 추가 필요 = 기준% × 순 현금자본 − 현재 금액.${Math.abs(rebSumTgt*100-100)>0.05?` <span class="reb-warn">기준 합계를 100%로 맞춰 주세요.</span>`:""}</p>
+      <p class="card-note">기준%를 누르면 창이 열려 고칠 수 있어요(자동 저장). 추가 필요 = 기준% × 순 금융자산 − 현재 금액.${Math.abs(rebSumTgt*100-100)>0.05?` <span class="reb-warn">기준 합계를 100%로 맞춰 주세요.</span>`:""}</p>
     </section>
     </div>
 
@@ -4188,9 +4188,9 @@ function lineChartSVG(rows){
   }).join("");
   const last = rows.length-1, mid = Math.floor(last/2);
   return `
-    <div class="chart-legend"><span><i style="background:var(--chart-1)"></i>자본 (최고 ${shortWon(maxNW)}원)</span><span><i style="background:var(--chart-2)"></i>순 현금자본 (최고 ${shortWon(maxLiq)}원)</span></div>
+    <div class="chart-legend"><span><i style="background:var(--chart-1)"></i>자본 (최고 ${shortWon(maxNW)}원)</span><span><i style="background:var(--chart-2)"></i>순 금융자산 (최고 ${shortWon(maxLiq)}원)</span></div>
     <div class="chart-wrap">
-      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="width:100%;height:auto;min-height:190px;display:block;aspect-ratio:${W}/${H}" role="img" aria-label="자본과 순 현금자본 추이">
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="width:100%;height:auto;min-height:190px;display:block;aspect-ratio:${W}/${H}" role="img" aria-label="자본과 순 금융자산 추이">
         <defs>
           <linearGradient id="wbAreaMint" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" style="stop-color:var(--chart-2);stop-opacity:.28"/>
@@ -4230,7 +4230,7 @@ function renderAnnual(){
 
   document.getElementById("tabBody").innerHTML = `
     <section class="card">
-      <div class="card-head"><h2 class="card-title">${pbIcon("trending-up")}<span>자본·순 현금자본 추이</span></h2></div>
+      <div class="card-head"><h2 class="card-title">${pbIcon("trending-up")}<span>자본·순 금융자산 추이</span></h2></div>
       ${lineChartSVG(sorted)}
     </section>
     ${renderGoalSimCardHTML()}
@@ -4239,7 +4239,7 @@ function renderAnnual(){
       <div class="pb-scroll-hint" aria-hidden="true"><svg class="pb-hint-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg><span>좌우로 밀어 전체 보기</span></div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>기간</th><th>자본</th><th>월증가</th><th>순현금 자본</th><th>순현금 월증가</th><th>투자비중</th><th>연배당(배당률)</th><th>본인현금</th><th>배우자현금</th><th>배당주</th><th>코인</th><th>안전자산</th><th>연금</th><th>유형자산</th><th>단기부채</th><th>장기부채</th><th>관리</th></tr></thead>
+          <thead><tr><th>기간</th><th>자본</th><th>월증가</th><th>순 금융자산</th><th>순금융 월증가</th><th>투자비중</th><th>연배당(배당률)</th><th>본인현금</th><th>배우자현금</th><th>배당주</th><th>코인</th><th>안전자산</th><th>연금</th><th>유형자산</th><th>단기부채</th><th>장기부채</th><th>관리</th></tr></thead>
           <tbody>
             ${desc.slice(0, 12).map(r=>`<tr>
               <td><b>${r.ym.replace("-",".")}</b></td>
@@ -4273,7 +4273,7 @@ function renderAnnual(){
         </table>
       </div>
       ${desc.length > 12 ? `<div class="hist-more-wrap" id="annMoreWrap"><button type="button" class="btn btn-sm hist-more-btn" id="annMoreBtn" data-old="${desc.length-12}">이전 ${desc.length-12}개월 펼치기 ${pbIcon("chevron-down","pb-ic-sm")}</button></div>` : ""}
-      <p class="card-note">월증가는 전월 대비, 투자비중 = (배당주+코인) ÷ 순현금자본, 배당률 = 연배당 ÷ 배당주 매입금.</p>
+      <p class="card-note">월증가는 전월 대비, 투자비중 = (배당주+코인) ÷ 순 금융자산, 배당률 = 연배당 ÷ 배당주 매입금.</p>
     </section>
   `;
   const body = document.getElementById("tabBody");
@@ -4984,7 +4984,7 @@ async function exportExcelBackup(){
     { cells:["총자산", tDash.totalAsset, "모든 자산 그룹 합계"], kinds:["txt","num","txt"] },
     { alt:true, cells:["부채 합계", tDash.debt, "유동 + 비유동 부채"], kinds:["txt","num","txt"] },
     { type:"sum", cells:["자본 (순자산)", tDash.netWorth, "총자산 - 부채"], kinds:["txt","num","txt"] },
-    { cells:["순 현금자본", tDash.liquid, "유형자산 제외 순자산"], kinds:["txt","num","txt"] },
+    { cells:["순 금융자산", tDash.liquid, "유형자산 제외 순자산"], kinds:["txt","num","txt"] },
     { alt:true, cells:["월 통합 지출·저축", exDash.total, "고정 + 생활 + 저축"], kinds:["txt","num","txt"] },
     { cells:["월 고정지출", exDash.fixed, "보험·통신·가계비 등"], kinds:["txt","num","txt"] },
     { alt:true, cells:["월 생활비·용돈", exDash.life, "생활비 + 부부 용돈"], kinds:["txt","num","txt"] },
@@ -5243,12 +5243,12 @@ function renderDashboard(){
           <div class="dash-head-right">
             <div class="dash-pill-leg">
               <span><i style="background:var(--chart-1)"></i>자본</span>
-              <span><i style="background:var(--chart-2)"></i>순 현금자본</span>
+              <span><i style="background:var(--chart-2)"></i>순 금융자산</span>
             </div>
             <button type="button" class="dash-link trend-more" data-jump="annual">자세히 보기 &gt;</button>
           </div>
         </div>
-        <div class="dash-sub">${annRange ? `${annRange} · ` : ""}자본·순현금자본</div>
+        <div class="dash-sub">${annRange ? `${annRange} · ` : ""}자본·순금융자산</div>
         ${dashAnnualChartSVG(sorted)}
       </section>
       <section class="card">

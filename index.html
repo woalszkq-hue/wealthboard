@@ -560,7 +560,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=71">
+<link rel="manifest" href="./manifest.webmanifest?v=72">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -1518,7 +1518,7 @@ html[data-theme="light"] #salAddBtn:hover{
   body{padding-top:0}
   .sidebar{
     position:-webkit-sticky;position:sticky;top:0;z-index:35;
-    margin-left:-12px;margin-right:-12px;
+    margin-left:-12px;margin-right:-12px;margin-bottom:10px;
     padding:calc(14px + env(safe-area-inset-top)) 12px 9px;
     background:var(--bg-canvas);border-radius:0;
     border-bottom:1px solid var(--border-hairline);
@@ -4624,8 +4624,8 @@ function syncThemeColor(){
   if (m) m.setAttribute("content", document.documentElement.getAttribute("data-theme")==="light" ? "#F3F5F8" : "#090B0F");
 }
 const savedTheme = localStorage.getItem("fp_theme") || "dark";
-syncThemeColor();
 if (savedTheme === "light") { document.documentElement.setAttribute("data-theme","light"); document.getElementById("themeBtn").innerHTML = pbIcon("moon"); }
+syncThemeColor();
 document.getElementById("themeBtn").addEventListener("click", ()=>{
   const isLight = document.documentElement.getAttribute("data-theme")==="light";
   if (isLight) { document.documentElement.removeAttribute("data-theme"); localStorage.setItem("fp_theme","dark"); document.getElementById("themeBtn").innerHTML=pbIcon("sun"); }

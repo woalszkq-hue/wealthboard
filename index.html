@@ -560,7 +560,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=75">
+<link rel="manifest" href="./manifest.webmanifest?v=76">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -3038,6 +3038,11 @@ function renderCurrent(){
 
 function lineChartSVG(rows){
   if (!rows.length) return `<p class="card-note">표시할 기록이 없습니다.</p>`;
+  const fmtEok = v => {
+    const abs = Math.abs(v);
+    if (abs >= 1e8) return (v / 1e8).toFixed(2).replace(/\.?0+$/, "") + "억원";
+    return Math.round(v / 1e4).toLocaleString("ko-KR") + "만원";
+  };
   const W = 560, H = 220, PL = 62, PR = 20, PT = 18, PB = 28;
   const nws = rows.map(r=>r.jc+r.sc+r.div+r.coin+r.safe+r.pen+r.tan-r.ds-r.dl);
   const liqs = rows.map(r=>r.jc+r.sc+r.div+r.coin+r.safe+r.pen-r.ds-r.dl);
@@ -3047,6 +3052,21 @@ function lineChartSVG(rows){
   const sy = v => H - PB - (v-minV)/(maxV-minV)*(H-PT-PB);
   const path = arr => arr.map((v,i)=>`${i?"L":"M"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
   const maxNW = Math.max(...nws), maxLiq = Math.max(...liqs);
+  let maxNWi = 0, maxLiqi = 0;
+  nws.forEach((v,i)=>{ if (v > nws[maxNWi]) maxNWi = i; });
+  liqs.forEach((v,i)=>{ if (v > liqs[maxLiqi]) maxLiqi = i; });
+  // 최고 배지 (자산 요약 탭과 같은 스타일) — 이 차트는 viewBox 560×220을 화면 폭에 맞춰 확대·축소하므로
+  // 좁은 화면(≤959px: 모바일·폴드 접힘)에서는 viewBox 단위를 키워 실제 글자 크기를 자산 요약 그래프와 맞춘다.
+  const narrow = (window.innerWidth || 1200) < 960;
+  const BFS = narrow ? 17.3 : 11.5, BH = narrow ? 24 : 18, BR = BH / 2;
+  const nwTxt = `최고 ${fmtEok(nws[maxNWi])}`;
+  const liqTxt = `최고 ${fmtEok(liqs[maxLiqi])}`;
+  const nwW = Math.max(BH * 4.2, nwTxt.length * (narrow ? 12.5 : 8.2) + (narrow ? 21 : 16));
+  const liqW = Math.max(BH * 4.2, liqTxt.length * (narrow ? 12.5 : 8.2) + (narrow ? 21 : 16));
+  const nwX = Math.min(W - PR - nwW/2 + 6, Math.max(PL + nwW/2, sx(maxNWi)));
+  const liqX = Math.min(W - PR - liqW/2 + 6, Math.max(PL + liqW/2, sx(maxLiqi)));
+  const nwCy = Math.max(6 + BH/2, sy(nws[maxNWi]) - BH - 3);            // rect y = nwCy - BH/2, 최소 6
+  const liqCy = Math.min(H - PB + 2 - BH/2, sy(liqs[maxLiqi]) + BH + 5); // rect y + BH <= H - PB + 2
   const ticks = [0, .25, .5, .75, 1].map(f=>{
     const v = minV + (maxV-minV)*f, y = sy(v);
     return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W-PR}" y2="${y.toFixed(1)}" style="stroke:var(--chart-grid)"/><text x="${PL-8}" y="${(y+4).toFixed(1)}" text-anchor="end" style="fill:var(--chart-axis)" font-size="11">${shortWon(v)}</text>`;
@@ -3066,6 +3086,10 @@ function lineChartSVG(rows){
         <path d="${path(liqs)} L${sx(last).toFixed(1)},${(H-PB).toFixed(1)} L${sx(0).toFixed(1)},${(H-PB).toFixed(1)} Z" fill="url(#wbAreaMint)"/>
         <path d="${path(nws)}" fill="none" style="stroke:var(--chart-1)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="${path(liqs)}" fill="none" style="stroke:var(--chart-2)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="${(nwX - nwW/2).toFixed(1)}" y="${(nwCy - BR).toFixed(1)}" width="${nwW.toFixed(1)}" height="${BH}" rx="${BR}" style="fill:var(--chart-tip)" fill-opacity=".94" stroke="rgba(56,189,248,.45)" stroke-width="1"/>
+        <text x="${nwX.toFixed(1)}" y="${(nwCy + BH*0.22).toFixed(1)}" text-anchor="middle" style="fill:var(--chart-1)" font-size="${BFS}" font-weight="800">${nwTxt}</text>
+        <rect x="${(liqX - liqW/2).toFixed(1)}" y="${(liqCy - BR).toFixed(1)}" width="${liqW.toFixed(1)}" height="${BH}" rx="${BR}" style="fill:var(--chart-tip)" fill-opacity=".94" stroke="rgba(45,212,191,.45)" stroke-width="1"/>
+        <text x="${liqX.toFixed(1)}" y="${(liqCy + BH*0.22).toFixed(1)}" text-anchor="middle" style="fill:var(--chart-2)" font-size="${BFS}" font-weight="800">${liqTxt}</text>
         <text x="${sx(0)}" y="${H-10}" style="fill:var(--chart-axis)" font-size="11">${rows[0].ym.replace("-",".")}</text>
         <text x="${sx(mid)}" y="${H-10}" text-anchor="middle" style="fill:var(--chart-axis)" font-size="10">${rows[mid].ym.replace("-",".")}</text>
         <text x="${sx(last)}" y="${H-10}" text-anchor="end" style="fill:var(--chart-axis)" font-size="10">${rows[last].ym.replace("-",".")}</text>

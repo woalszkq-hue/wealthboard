@@ -560,7 +560,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=70">
+<link rel="manifest" href="./manifest.webmanifest?v=71">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -1510,6 +1510,25 @@ html[data-theme="light"] #salAddBtn:hover{
   }
   .pb-scroll-hint .pb-hint-ico{width:13px;height:13px;flex:0 0 auto;color:var(--accent-primary);opacity:.85}
   .pb-scroll-hint + .tbl-wrap{margin-top:0}
+}
+
+/* ═══════════════ v71 · 모바일 상단 탭 바 고정 (≤959px) ═══════════════ */
+@media (max-width:959px){
+  html{scroll-padding-top:calc(60px + env(safe-area-inset-top))}
+  body{padding-top:0}
+  .sidebar{
+    position:-webkit-sticky;position:sticky;top:0;z-index:35;
+    margin-left:-12px;margin-right:-12px;
+    padding:calc(14px + env(safe-area-inset-top)) 12px 9px;
+    background:var(--bg-canvas);border-radius:0;
+    border-bottom:1px solid var(--border-hairline);
+    box-shadow:0 8px 18px -12px rgba(0,0,0,.55);
+  }
+  html[data-theme="light"] .sidebar{box-shadow:0 6px 16px -12px rgba(15,23,42,.18)}
+  .sidebar .tabs{margin-bottom:0}
+}
+@media (min-width:760px) and (max-width:959px){
+  html{scroll-padding-top:calc(64px + env(safe-area-inset-top))}
 }
 
 </style>
@@ -4173,7 +4192,7 @@ function renderDashboard(){
     </div>
   `;
   document.getElementById("tabBody").querySelectorAll("[data-jump]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{ activeTab = btn.dataset.jump; render(); });
+    btn.addEventListener("click", ()=>{ activeTab = btn.dataset.jump; render(); wbScrollTopInstant(); });
   });
   equalizeDashCards();
 }
@@ -4212,11 +4231,22 @@ function render(){
 
 let __wbRszT;
 window.addEventListener("resize", ()=>{ clearTimeout(__wbRszT); __wbRszT = setTimeout(()=>{ if (activeTab === "dashboard" && typeof renderDashboard === "function") renderDashboard(); }, 180); });
+/* v71 · 탭 전환 시 새 탭 맨 위로 즉시 이동 (html{scroll-behavior:smooth} 영향 없이 바로) */
+function wbScrollTopInstant(){
+  if (!(window.scrollY > 0 || (window.pageYOffset || 0) > 0)) return;
+  const de = document.documentElement;
+  const prev = de.style.scrollBehavior;
+  de.style.scrollBehavior = "auto";
+  try { window.scrollTo({top:0, left:0, behavior:"instant"}); } catch(e){ window.scrollTo(0, 0); }
+  if (window.scrollY > 0) window.scrollTo(0, 0);
+  requestAnimationFrame(()=>{ de.style.scrollBehavior = prev; });
+}
 document.getElementById("tabNav").addEventListener("click", e=>{
   const b = e.target.closest(".tab-btn");
   if (!b) return;
   activeTab = b.dataset.tab;
   render();
+  wbScrollTopInstant();
 });
 document.getElementById("baseMonthInp").addEventListener("change", e=>{
   state.baseMonth = e.target.value; save(); updateHeader(); toast(`기준월 ${state.baseMonth.split("-")[0]}년 ${Number(state.baseMonth.split("-")[1])}월로 변경됐어요`);

@@ -560,7 +560,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=74">
+<link rel="manifest" href="./manifest.webmanifest?v=75">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -2652,7 +2652,7 @@ function updateHeader(){
     if (!prev) { el.innerHTML = ""; return; }
     const diff = cur - old;
     const pct = old !== 0 ? (diff / Math.abs(old) * 100) : 0;
-    const cls = diff === 0 ? "flat" : (diff < 0 ? (invertGood ? "up" : "neg-blue") : (invertGood ? "dn" : "up"));
+    const cls = diff === 0 ? "flat" : (diff > 0 ? "dn" : "neg-blue");
     const sym = diff === 0 ? "▲" : (diff > 0 ? "▲" : "▼");
     const dStr = Math.abs(diff) >= 1e4 ? `${Math.round(Math.abs(diff)/1e4).toLocaleString("ko-KR")}만원` : `${won(Math.abs(diff))}`;
     const pStr = old !== 0 ? ` (${diff>=0?"+":""}${pct.toFixed(1)}%)` : "";

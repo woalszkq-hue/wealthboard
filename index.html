@@ -474,6 +474,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 .cur-top-pair .reb-foot{padding:6px 2px 0!important;font-size:11.5px!important}
 .cur-top-pair .card-note{margin-top:6px!important;font-size:10px!important;line-height:1.3!important}
 .cur-top-pair .card{display:flex;flex-direction:column;justify-content:flex-start}
+.cur-top-pair .card-head{margin-bottom:8px!important}
 /* Compact monthly close card */
 .close-card{padding:10px 14px!important}
 .close-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
@@ -560,7 +561,7 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=77">
+<link rel="manifest" href="./manifest.webmanifest?v=78">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -1527,6 +1528,180 @@ html[data-theme="light"] #salAddBtn:hover{
 }
 
 </style>
+<style id="wbV78Css">
+/* ═══════════ 웰스보드 v78 시안 전용 추가 스타일 (기존 배치·여백·글꼴 크기는 그대로) ═══════════ */
+
+/* 3) 헤더 공유 액자 버튼 — 자물쇠·테마 버튼과 같은 둥근 사각 테두리 */
+#wbCertBtn{border-radius:12px!important;border:1px solid var(--border-hairline)!important;background:var(--bg-elevated)!important;color:var(--text-secondary)!important;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-height:34px;padding:0;flex:0 0 auto;cursor:pointer;transition:transform .18s var(--ease-luxury), background .25s var(--ease-luxury), border-color .25s var(--ease-luxury), color .25s var(--ease-luxury)}
+#wbCertBtn:hover{color:var(--text-primary)!important;border-color:var(--border-hover)!important;background:var(--card-2)!important}
+#wbCertBtn:active{transform:scale(.94)}
+#wbCertBtn .pb-ic{width:18px;height:18px}
+@media (min-width:960px){
+  #wbCertBtn{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border-radius:9px!important;flex:0 0 auto!important}
+  #wbCertBtn .pb-ic{width:16px;height:16px}
+}
+/* ≤400px 좁은 모바일: 헤더 아이콘 4개 30px · 간격 4px (제목 잘림 방지) */
+@media (max-width:400px){
+  .hero-row-top{gap:4px!important}
+  #wbCertBtn,#wbPinSetBtn,#wbLicenseLockBtn,#themeBtn{width:30px!important;height:30px!important;min-height:30px!important;padding:0!important}
+  #wbCertBtn .pb-ic,#wbPinSetBtn .pb-ic,#wbLicenseLockBtn .pb-ic,#themeBtn .pb-ic{width:16px!important;height:16px!important}
+}
+/* 360px대 극소폭에서도 제목이 잘리지 않도록 브랜드 아이콘·간격만 최소 축소 (제목 폰트 크기 유지) */
+@media (max-width:370px){
+  .mob-title-row{gap:4px!important}
+  .mob-brand-ic{width:22px!important;height:22px!important}
+}
+
+/* 1) 추가 투자 배분 계산기 — 카드 헤더 PB 버튼 + 모달 */
+.reb-add-open{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:22px;padding:0 8px;border-radius:7px;border:1px solid var(--border-hover);background:var(--bg-elevated);color:var(--text-primary);font-size:10.5px;font-weight:700;font-family:inherit;line-height:1;white-space:nowrap;cursor:pointer;transition:border-color .2s var(--ease-luxury),background .2s var(--ease-luxury),transform .15s var(--ease-luxury)}
+.reb-add-open .reb-add-ic{display:block;width:12px;height:12px;flex:0 0 auto;color:var(--text-secondary)}
+@media (max-width:959px){.reb-add-open{height:24px;padding:0 9px;font-size:11px}}
+@media (max-width:480px){
+  .cur-top-pair .card-head{flex-wrap:nowrap!important;gap:6px!important;align-items:center!important}
+  .cur-top-pair .card-head .card-title{min-width:0!important;font-size:12.5px!important;gap:5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .cur-top-pair .card-head .card-title > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cur-top-pair .card-head .card-title .pb-ic{width:14px!important;height:14px!important;flex:0 0 auto!important}
+  .reb-add-open{height:23px;padding:0 6px;gap:3px;font-size:10px;border-radius:7px;flex:0 0 auto}
+  .reb-add-open .reb-add-ic{width:11px;height:11px}
+}
+@media (max-width:365px){
+  .cur-top-pair .card-head .card-title{font-size:11.5px!important;letter-spacing:-.02em!important}
+  .reb-add-open{padding:0 5px;font-size:9.5px;gap:2px}
+  .reb-add-open .reb-add-ic{width:10px;height:10px}
+}
+.reb-add-open:hover{background:var(--card-2);border-color:rgba(45,212,191,.45)}
+.reb-add-open:active{transform:scale(.97)}
+.wb-addbuy-modal{max-width:420px}
+.reb-add-lead{margin:-4px 0 12px;font-size:11.5px;color:var(--text-secondary);line-height:1.5}
+.reb-add-box{margin-top:0;padding:12px;border-radius:14px;background:var(--bg-elevated);border:1px solid var(--border-hairline)}
+.reb-add-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.reb-add-title{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--text-primary)}
+.reb-add-title .pb-ic{width:14px;height:14px;color:var(--accent-primary)}
+.reb-add-newbase{font-size:11px;font-weight:700;color:var(--text-muted)}
+.reb-add-inp-wrap{display:flex;align-items:center;gap:6px;width:100%}
+.reb-add-inp-field{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0}
+.reb-add-inp-wrap .inp{height:38px;min-height:38px;padding:6px 10px;font-size:15px;font-weight:800;flex:1 1 auto;min-width:0}
+.reb-add-inp-wrap span{font-size:12px;color:var(--text-muted);font-weight:700;flex:0 0 auto}
+.reb-add-step{flex:0 0 auto;height:38px;min-height:38px;padding:0 9px;border-radius:10px;border:1px solid var(--border-hairline);background:var(--bg-surface-solid);color:var(--text-primary);font-size:12px;font-weight:800;font-family:inherit;line-height:1;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .2s,color .2s,background .2s}
+.reb-add-step:hover{border-color:var(--accent-primary);color:var(--accent-primary)}
+.reb-add-step:active{transform:scale(.96)}
+.reb-add-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.reb-add-qbtn{flex:1 1 0;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--border-hairline);background:var(--bg-surface-solid);color:var(--text-secondary);font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.reb-add-qbtn:hover{border-color:var(--accent-primary);color:var(--accent-primary)}
+.reb-add-qbtn.on{border-color:rgba(45,212,191,.55);background:var(--accent-soft);color:var(--accent-primary)}
+.reb-add-qbtn:active{transform:scale(.96)}
+.reb-add-res{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-hairline);display:flex;flex-direction:column;gap:6px}
+.reb-add-row{display:grid;grid-template-columns:1.5fr auto auto;align-items:center;gap:8px;font-size:12.5px;line-height:1.3}
+.reb-add-name{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text-primary);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reb-add-name i{width:7px;height:7px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.reb-add-amt{color:var(--accent-primary);font-weight:800;white-space:nowrap}
+.reb-add-pct{color:var(--text-secondary);font-weight:700;white-space:nowrap;min-width:62px;text-align:right}
+.reb-add-hold{font-size:11px;color:var(--text-muted);line-height:1.4}
+.reb-add-hint{margin:0;font-size:11.5px;color:var(--text-muted);line-height:1.5}
+.reb-add-foot{margin:10px 0 0;text-align:center;font-size:10.5px;color:var(--text-muted)}
+
+/* 2A) 목표 순자산 달성 시뮬레이터 */
+.goal-sim-head{align-items:center}
+.goal-sim-head .goal-sim-badge{margin-left:auto}
+.goal-sim-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1.25;border:1px solid var(--border-hairline);background:var(--bg-elevated);color:var(--text-primary)}
+.goal-sim-badge .pb-ic{width:14px;height:14px;flex:0 0 auto}
+.goal-sim-badge.eta{border-color:rgba(45,212,191,.42);background:var(--accent-soft);color:var(--accent-primary)}
+.goal-sim-badge.done{border-color:rgba(226,183,107,.6);background:rgba(226,183,107,.14);color:var(--accent-gold)}
+.goal-sim-badge.over{border-color:rgba(226,183,107,.35);background:rgba(226,183,107,.08);color:var(--accent-gold)}
+.goal-sim-ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.goal-sim-field{min-width:0;display:flex;flex-direction:column;gap:4px}
+.goal-sim-lbl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;height:16px;min-height:16px}
+.goal-sim-lbl-row>label{font-size:10.5px;font-weight:700;color:var(--text-secondary);white-space:nowrap;line-height:16px}
+.goal-sim-quick{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto}
+.goal-sim-qbtn{height:16px;padding:0 5px;border-radius:5px;border:1px solid var(--border-hairline);background:var(--bg-surface-solid);color:var(--text-secondary);font-size:9.5px;font-weight:800;font-family:inherit;line-height:1;cursor:pointer;white-space:nowrap}
+.goal-sim-qbtn:hover,.goal-sim-qbtn.on{border-color:var(--accent-primary);color:var(--accent-primary)}
+.goal-sim-qbtn.on{background:var(--accent-soft)}
+.goal-sim-inp{height:32px;min-height:32px;padding:4px 8px;font-size:12px}
+.goal-sim-tgt-wrap{display:flex;align-items:center;gap:4px;min-width:0}
+.goal-sim-tgt-wrap .goal-sim-inp{flex:1 1 auto;min-width:0}
+.goal-sim-step{flex:0 0 auto;height:32px;min-height:32px;padding:0 7px;border-radius:8px;border:1px solid var(--border-hairline);background:var(--bg-surface-solid);color:var(--text-secondary);font-size:11px;font-weight:800;font-family:inherit;line-height:1;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .2s,color .2s,background .2s}
+.goal-sim-step:hover{border-color:var(--accent-primary);color:var(--accent-primary)}
+.goal-sim-step:active{transform:scale(.96)}
+.goal-sim-hint{font-size:9.5px;color:var(--text-muted);line-height:1.3}
+.goal-sim-rate-row{display:flex;align-items:center;gap:8px;height:32px}
+.goal-sim-range{flex:1 1 auto;min-width:0;height:32px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--pct:30%}
+.goal-sim-range:focus{outline:none}
+.goal-sim-range::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent-primary) 0%,var(--accent-primary) var(--pct),var(--border-hover) var(--pct),var(--border-hover) 100%)}
+.goal-sim-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--accent-primary);border:2px solid var(--card);box-shadow:0 0 0 3px var(--accent-soft);transition:transform .15s var(--ease-luxury),box-shadow .2s}
+.goal-sim-range:hover::-webkit-slider-thumb{transform:scale(1.08)}
+.goal-sim-range:active::-webkit-slider-thumb,.goal-sim-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--accent-soft)}
+.goal-sim-range::-moz-range-track{height:4px;border-radius:999px;background:var(--border-hover)}
+.goal-sim-range::-moz-range-progress{height:4px;border-radius:999px;background:var(--accent-primary)}
+.goal-sim-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent-primary);border:2px solid var(--card);box-shadow:0 0 0 3px var(--accent-soft)}
+.goal-sim-rate-inp{width:64px;flex:0 0 64px;height:32px;min-height:32px;padding:4px 6px;font-size:12px}
+.goal-sim-chart{margin-top:2px}
+@media (max-width:700px){
+  .goal-sim-ctl{grid-template-columns:1fr;}
+  .goal-sim-head{flex-wrap:wrap;row-gap:6px}
+  .goal-sim-head .goal-sim-badge{margin-left:0}
+  .goal-sim-lbl-row{height:auto;min-height:16px;flex-wrap:wrap;row-gap:4px}
+  .goal-sim-qbtn{height:24px;padding:0 7px;font-size:10.5px}
+}
+
+/* 2B) 배당 커버 100% 달성 예상 — 알약 테두리 없이 1줄 타이포 */
+.cover-eta-line{display:block;font-size:11.5px;font-weight:600;line-height:1.6;color:var(--text-secondary);text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.cover-eta-line .pb-ic{display:inline-block;vertical-align:-2px;margin-right:4px;width:13px;height:13px;color:var(--accent-primary)}
+.cover-eta-line .cover-eta-em{font-weight:800;color:var(--accent-primary)}
+.cover-eta-line.done .pb-ic,.cover-eta-line.done .cover-eta-em{color:var(--accent-gold)}
+.cover-eta-line.over .pb-ic{color:var(--accent-gold)}
+.cover-eta-line.muted .pb-ic{color:var(--text-muted)}
+.cover-eta-line .cover-eta-sub{color:var(--text-muted);font-weight:600}
+.cover-eta-line .cover-eta-nb{white-space:nowrap}
+.cover-eta-line.center{text-align:center}
+.cover-eta-wrap{display:block;margin-top:8px}
+.dash-cover-eta{display:block;margin-top:2px}
+
+/* 3) 결산 인증 카드 모달 */
+.wb-cert-modal{max-width:460px}
+.wb-cert-tools{display:flex;justify-content:center;margin-bottom:10px}
+.wb-cert-themes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border-hairline);width:100%;max-width:260px}
+.wb-cert-tab{height:32px;border:0;border-radius:9px;background:transparent;color:var(--text-secondary);font-size:12px;font-weight:800;font-family:inherit;cursor:pointer}
+.wb-cert-tab.on{background:var(--accent-soft);color:var(--accent-primary);box-shadow:inset 0 0 0 1px rgba(45,212,191,.28)}
+.wb-cert-preview{width:100%;border-radius:16px;background:var(--bg-elevated);border:1px solid var(--border-hairline);padding:8px;display:flex;align-items:center;justify-content:center;min-height:200px}
+.wb-cert-preview img{display:block;width:100%;max-width:340px;height:auto;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38)}
+.wb-cert-loading{font-size:12px;color:var(--text-muted);font-weight:600;padding:40px 0}
+.wb-cert-note{margin:9px 0 0;font-size:11px;color:var(--text-muted);line-height:1.45;text-align:center}
+.wb-cert-actions{display:flex;justify-content:center;margin-top:10px}
+.wb-cert-actions .btn{width:100%;justify-content:center}
+
+/* ═══════════ v78 v6 수정 3건 (v5 → v6) ═══════════ */
+/* 1) 자산 요약 · 목표 달성률(배당 커버) 하단 4칸 금액 넘침 수정 — 해상도별 유동 글자 크기·자간·패딩 */
+@media (max-width:959px){
+  .dash-goal-eq{gap:4px!important}
+  .dash-goal-eq .dash-mini{padding:7px 2px!important}
+  .dash-goal-eq .dash-mini b{font-size:clamp(8px,calc(4vw - 5.6px),11px)!important;letter-spacing:-0.04em!important}
+}
+@media (max-width:380px){
+  .dash-goal-eq .dash-mini span{font-size:8.5px!important;letter-spacing:-0.03em!important}
+}
+@media (min-width:960px){
+  .dash-goal-eq .dash-mini{padding:9px 6px!important}
+  .dash-goal-eq .dash-mini b{font-size:clamp(8.8px,calc(2.667vw - 16.8px),12px)!important;letter-spacing:-0.04em!important}
+}
+/* 2) 현재 탭 · 매월 1일 작성 카드 라벨 3개 가운데 정렬 (전 해상도) */
+.close-grid .field > label{text-align:center!important}
+/* 3) 배당 예상표 · 커버 안내 2줄 분리 (첫째 줄: 100% 달성 예상 · 둘째 줄: 부족액 안내) */
+.cover-eta-line.cover-eta-2l{display:flex;flex-direction:column;gap:0}
+.cover-eta-line.cover-eta-2l .cover-eta-r1{display:block}
+.cover-eta-line.cover-eta-2l .cover-eta-r2{display:block;color:var(--text-muted);font-weight:600}
+@media (max-width:414px){ .cover-eta-line.cover-eta-2l{font-size:10.75px} }
+@media (max-width:381px){ .cover-eta-line.cover-eta-2l{font-size:10.25px} }
+@media (max-width:372px){ .cover-eta-line.cover-eta-2l{font-size:9.75px} }
+@media (max-width:343px){ .cover-eta-line.cover-eta-2l{font-size:8.5px} }
+/* 4) 자산 요약 · 배당 커버 1줄 — 모바일 390px·360px에서도 딱 1줄 (배당 예상표 #divCoverEta와 같은 톤·단계별 크기) */
+#dashCoverEta .cover-eta-line[data-cover-eta="eta"]{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+@media (max-width:414px){ #dashCoverEta .cover-eta-line[data-cover-eta="eta"]{font-size:10.75px} }
+@media (max-width:386px){ #dashCoverEta .cover-eta-line[data-cover-eta="eta"]{font-size:10.25px} }
+@media (max-width:370px){ #dashCoverEta .cover-eta-line[data-cover-eta="eta"]{font-size:9.75px} }
+@media (max-width:355px){ #dashCoverEta .cover-eta-line[data-cover-eta="eta"]{font-size:9.25px} }
+@media (max-width:341px){ #dashCoverEta .cover-eta-line[data-cover-eta="eta"]{font-size:8.5px} }
+@media (max-width:320px){ #dashCoverEta .cover-eta-line[data-cover-eta="eta"]{font-size:8px} }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1560,6 +1735,7 @@ html[data-theme="light"] #salAddBtn:hover{
           <div class="hero-title-wrap">
             <div class="mob-title-row"><span class="mob-brand-ic"><img src="data:image/jpeg;base64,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" alt="웰스보드"></span><h1>웰스보드 (WealthBoard)</h1></div>
           </div>
+          <button type="button" class="btn btn-icon" id="wbCertBtn" title="결산 인증 카드 저장·공유" aria-label="결산 인증 카드 저장·공유"><svg class="pb-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></button>
           <button type="button" class="btn btn-icon" id="themeBtn" title="라이트/다크 전환" aria-label="라이트/다크 전환"><svg class="pb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.414 1.414"/><path d="m17.657 17.657 1.414 1.414"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.344 17.657-1.414 1.414"/><path d="m19.071 4.93-1.414 1.414"/></svg></button>
         </div>
         <div class="hero-row-sub">
@@ -1699,6 +1875,57 @@ html[data-theme="light"] #salAddBtn:hover{
   </div>
 </div>
 
+<div class="modal-bg" id="rebAddModal">
+  <div class="modal wb-addbuy-modal" role="dialog" aria-modal="true" aria-labelledby="rebAddModalTitle">
+    <div class="modal-head">
+      <h3 id="rebAddModalTitle">추가 투자 배분 계산기</h3>
+      <button type="button" class="modal-x" id="rebAddClose" aria-label="닫기"><svg class="pb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <p class="reb-add-lead">기존 자산을 팔지 않고, 이번 달 추가 투자금을 기준 비중보다 부족한 자산군에 나눠 담는 금액을 계산해요.</p>
+    <div class="reb-add-box">
+      <div class="reb-add-head">
+        <div class="reb-add-title"><svg class="pb-ic pb-ic-sm" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg><span>이번 달 추가 투자금</span></div>
+        <span class="reb-add-newbase num" id="rebAddNewBase">새 기준금액 0원</span>
+      </div>
+      <div class="reb-add-inp-wrap">
+        <button type="button" class="reb-add-step" id="addInvestMinusBtn" data-addstep="-100000" aria-label="10만 원 빼기">−10만</button>
+        <div class="reb-add-inp-field">
+          <input class="inp inp-num" id="addInvestInp" inputmode="numeric" value="0" aria-label="이번 달 추가 투자금 (원)"><span>원</span>
+        </div>
+        <button type="button" class="reb-add-step" id="addInvestPlusBtn" data-addstep="100000" aria-label="10만 원 더하기">+10만</button>
+      </div>
+      <div class="reb-add-quick">
+        <button type="button" class="reb-add-qbtn" data-addq="500000">+50만</button>
+        <button type="button" class="reb-add-qbtn" data-addq="1000000">+100만</button>
+        <button type="button" class="reb-add-qbtn" data-addq="3000000">+300만</button>
+        <button type="button" class="reb-add-qbtn" data-addq="0">0원</button>
+      </div>
+      <div class="reb-add-res" id="rebAddRes"></div>
+    </div>
+    <p class="reb-add-foot">※ 계산 전용 도구예요. 실제 자산과 적정 비중 비교 표에는 반영되지 않습니다.</p>
+  </div>
+</div>
+
+<div class="modal-bg" id="wbCertModal">
+  <div class="modal wb-cert-modal">
+    <div class="modal-head">
+      <h3><svg class="pb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> 결산 인증 카드</h3>
+      <button type="button" class="modal-x" id="wbCertClose" aria-label="닫기"><svg class="pb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="wb-cert-tools">
+      <div class="wb-cert-themes" role="group" aria-label="카드 테마">
+        <button type="button" class="wb-cert-tab on" id="wbCertThemeDark" data-cert-theme="dark">다크 PB</button>
+        <button type="button" class="wb-cert-tab" id="wbCertThemeLight" data-cert-theme="light">라이트 PB</button>
+      </div>
+    </div>
+    <div class="wb-cert-preview" id="wbCertPreview"><div class="wb-cert-loading">카드를 만드는 중…</div></div>
+    <p class="wb-cert-note">원화 금액은 모두 숨기고 비중·증감률·달성률만 담은 1080×1350 공유용 이미지예요.</p>
+    <div class="wb-cert-actions">
+      <button type="button" class="btn btn-primary" id="wbCertSave">이미지 저장 · 공유</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1752,6 +1979,7 @@ const PB_ICON_PATHS = {
   "chevron-up": '<polyline points="18 15 12 9 6 15"/>',
   "grip": '<path d="M9 6h.01"/><path d="M9 12h.01"/><path d="M9 18h.01"/><path d="M15 6h.01"/><path d="M15 12h.01"/><path d="M15 18h.01"/>',
   "sparkles": '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
+  "image": '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   "dot": '<circle cx="12" cy="12" r="3"/>'
 };
 function pbIcon(name, cls){
@@ -2543,6 +2771,7 @@ function loadState(){
       if (Array.isArray(parsed.groups)) {
         parsed.groups.forEach(g => { if (g && g.color === "#ec4899") g.color = "#22d3ee"; });
       }
+      if (parsed && typeof parsed === "object") delete parsed.addInvestAmt;
       return parsed;
     }
   } catch {}
@@ -2611,6 +2840,899 @@ function calcExpSummary(){
   const total = gSums.reduce((s,g)=>s+g.total,0);
   return { gSums, total, fixed: gSums[0].total, life: gSums[1].total, save: gSums[2].total };
 }
+/* ════════════════════════════════════════════════════════════════
+   v78 시안 신규 기능
+   1) 현재 탭 · 매도 없는 추가 매수 배분 계산기
+   2A) 연간 추이 · 목표 순자산 달성 시뮬레이터
+   2B) 자산 요약 · 배당 예상표 · 배당 커버 100% 달성 시점 역산 배지
+   3) 공통 우상단 · 금액 숨김 '결산 인증 카드' PNG 저장
+   ════════════════════════════════════════════════════════════════ */
+
+/* ───────────── 1) 매도 없는 추가 매수 배분 ───────────── */
+function getRebRows(t){
+  const tt = t || calcTotals();
+  const base = Math.max(1, tt.liquid);
+  const goldAmt = sumItemsByKeywords(["금 현물", "골드바", "금 ETF", "KRX 금"]);
+  const usdAmt = sumItemsByKeywords(["달러", "미국채", "채권"]);
+  const jpyAmt = sumItemsByKeywords(["엔화"]);
+  const reitAmt = sumItemsByKeywords(["리츠"]);
+  const tg = getTargets();
+  const rows = [
+    { key:"won", cat:"원화", sub:"비상금 CMA/예금 · 그외 기타 현금성", cur:tt.jc + tt.sc, tgt:tg.won/100, color:"var(--donut-1)" },
+    { key:"div", cat:"배당", sub:"부부 배당 총액", cur:tt.div, tgt:tg.div/100, color:"var(--donut-2)" },
+    { key:"usd", cat:"달러 합", sub:"달러 RP · 미국채 ETF", cur:usdAmt, tgt:tg.usd/100, color:"var(--donut-3)" },
+    { key:"jpy", cat:"엔화 RP", sub:"엔화 RP", cur:jpyAmt, tgt:tg.jpy/100, color:"var(--donut-5)" },
+    { key:"gold", cat:"골드 합", sub:"금 현물 · 골드바", cur:goldAmt, tgt:tg.gold/100, color:"var(--donut-4)" },
+    { key:"reit", cat:"리츠", sub:"리츠 미국부동산", cur:reitAmt, tgt:tg.reit/100, color:"var(--donut-3)" },
+    { key:"coin", cat:"코인", sub:"가상자산 및 예수금", cur:tt.coin, tgt:tg.coin/100, color:"var(--donut-4)" }
+  ];
+  return { rows, base, tg };
+}
+/* 매도 없이 이번 달 추가 투자금(addAmt)만 부족분 비율대로 배분 — 원 단위 정확 합계 보장 */
+function calcAddBuyAllocation(addAmt){
+  const t = calcTotals();
+  const { rows } = getRebRows(t);
+  const add = Math.max(0, Math.round(num(addAmt)));
+  const newBase = t.liquid + add;
+  const out = rows.map(r => ({ key:r.key, cat:r.cat, sub:r.sub, cur:r.cur, tgt:r.tgt, color:r.color, alloc:0 }));
+  const shorts = out.map(o => Math.max(0, newBase * o.tgt - o.cur));
+  const totalShort = shorts.reduce((s, v) => s + v, 0);
+  let mode = "none";
+  if (add > 0) {
+    if (totalShort > 0) {
+      mode = "shortfall";
+      let used = 0;
+      out.forEach((o, i) => { o.alloc = Math.floor(add * shorts[i] / totalShort); used += o.alloc; });
+      let rem = add - used;
+      if (rem > 0) {           // 원 단위 반올림 차이는 부족분이 가장 큰 자산에 합산
+        let bi = 0;
+        shorts.forEach((v, i) => { if (v > shorts[bi]) bi = i; });
+        out[bi].alloc += rem;
+      }
+    } else {
+      // 모든 자산이 이미 기준을 충족 → 기준 비중 비율대로 배분
+      mode = "target";
+      const sumTgt = out.reduce((s, o) => s + o.tgt, 0);
+      if (sumTgt > 0) {
+        let used = 0;
+        out.forEach(o => { o.alloc = Math.floor(add * o.tgt / sumTgt); used += o.alloc; });
+        let rem = add - used;
+        if (rem > 0) {
+          let bi = 0;
+          out.forEach((o, i) => { if (o.tgt > out[bi].tgt) bi = i; });
+          out[bi].alloc += rem;
+        }
+      } else {
+        out[0].alloc = add;
+      }
+    }
+  }
+  out.forEach(o => {
+    o.postPct = newBase > 0 ? (o.cur + o.alloc) / newBase * 100 : 0;
+    o.shortfall = 0;
+  });
+  shorts.forEach((v, i) => { out[i].shortfall = v; });
+  return { add, newBase, rows: out, totalShort, mode, allocTotal: out.reduce((s, o) => s + o.alloc, 0) };
+}
+function addBuyResultHTML(addAmt){
+  const r = calcAddBuyAllocation(addAmt);
+  if (r.add <= 0) {
+    return `<p class="reb-add-hint">이번 달 추가 투자금을 입력하면, 기존 자산을 팔지 않고 부족한 자산군에 나눠 담을 금액을 계산해 드려요.</p>`;
+  }
+  const buys = r.rows.filter(o => o.alloc > 0);
+  const holds = r.rows.filter(o => o.alloc <= 0);
+  const buyHtml = buys.map(o => `<div class="reb-add-row" data-add-row="${o.key}">
+      <span class="reb-add-name"><i style="background:${o.color}"></i>${esc(o.cat)}</span>
+      <b class="num reb-add-amt">+${won(o.alloc)}</b>
+      <span class="num reb-add-pct">→ ${o.postPct.toFixed(1)}%</span>
+    </div>`).join("");
+  const holdHtml = holds.length
+    ? `<div class="reb-add-hold">매수 보류: ${holds.map(o => esc(o.cat)).join(" · ")} 0원</div>`
+    : "";
+  return buyHtml + holdHtml;
+}
+
+function rebAddQuickBtnState(amt){
+  const v = Math.round(num(amt));
+  document.querySelectorAll("#rebAddModal [data-addq]").forEach(b => {
+    const q = num(b.dataset.addq);
+    b.classList.toggle("on", q > 0 && v === q);
+  });
+}
+let rebAddAmt = 0; /* 1회성 계산기 입력값 — state에 저장하지 않고 모달을 열 때마다 0원으로 시작 */
+function refreshRebAddModal(reformat){
+  const modal = document.getElementById("rebAddModal");
+  if (!modal) return;
+  const inp = document.getElementById("addInvestInp");
+  const cur = Math.max(0, Math.round(num(rebAddAmt)));
+  rebAddAmt = cur;
+  if (inp && (reformat || document.activeElement !== inp)) inp.value = fmt(cur);
+  const nbEl = document.getElementById("rebAddNewBase");
+  if (nbEl) nbEl.textContent = "새 기준금액 " + shortWon(calcTotals().liquid + cur) + "원";
+  const resEl = document.getElementById("rebAddRes");
+  if (resEl) resEl.innerHTML = addBuyResultHTML(cur);
+  rebAddQuickBtnState(cur);
+}
+function openRebAddModal(){
+  const m = document.getElementById("rebAddModal");
+  if (!m) return;
+  rebAddAmt = 0; /* 열 때마다 0원에서 새로 계산 (이전 입력값 잔존 없음 · 저장 안 함) */
+  const inp0 = document.getElementById("addInvestInp");
+  if (inp0) inp0.value = "0";
+  refreshRebAddModal(true);
+  m.classList.add("open");
+  setTimeout(()=>{ try { const i = document.getElementById("addInvestInp"); if (i) i.focus(); } catch(e){} }, 60);
+}
+function closeRebAddModal(){
+  const m = document.getElementById("rebAddModal");
+  if (m) m.classList.remove("open");
+}
+function rebAddModalInit(){
+  const m = document.getElementById("rebAddModal");
+  if (!m) return;
+  const inp = document.getElementById("addInvestInp");
+  if (inp) {
+    inp.addEventListener("input", () => { rebAddAmt = Math.max(0, num(inp.value)); refreshRebAddModal(false); });
+    inp.addEventListener("change", () => { rebAddAmt = Math.max(0, Math.round(num(inp.value))); refreshRebAddModal(true); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); try { inp.blur(); } catch(_){} } });
+  }
+  m.querySelectorAll("[data-addq]").forEach(b => b.addEventListener("click", () => {
+    const q = num(b.dataset.addq);
+    const baseAmt = Math.max(0, Math.round(num(rebAddAmt)));
+    rebAddAmt = q === 0 ? 0 : baseAmt + q;
+    refreshRebAddModal(true);
+  }));
+  m.querySelectorAll("[data-addstep]").forEach(b => b.addEventListener("click", () => {
+    const d = num(b.dataset.addstep);
+    rebAddAmt = Math.max(0, Math.round(num(rebAddAmt)) + d);
+    refreshRebAddModal(true);
+  }));
+  const closeBtn = document.getElementById("rebAddClose");
+  if (closeBtn) closeBtn.addEventListener("click", closeRebAddModal);
+  m.addEventListener("click", e => { if (e.target.id === "rebAddModal") closeRebAddModal(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      const mm = document.getElementById("rebAddModal");
+      if (mm && mm.classList.contains("open")) closeRebAddModal();
+    }
+  });
+}
+
+/* ───────────── 2A) 목표 순자산 달성 시뮬레이터 ───────────── */
+function normalizeGoalSim(src){
+  const o = (src && typeof src === "object" && !Array.isArray(src)) ? src : {};
+  const tRaw = Number(o.target);
+  const mRaw = o.monthly;
+  let monthly = null;
+  if (mRaw !== null && mRaw !== undefined && mRaw !== "") {
+    const mn = Number(String(mRaw).replace(/[^0-9.-]/g, ""));
+    if (Number.isFinite(mn)) monthly = Math.max(0, Math.round(mn));
+  }
+  let rate = 6;
+  const rRaw = o.rate;
+  if (rRaw !== null && rRaw !== undefined && rRaw !== "") {
+    const rn = Number(rRaw);
+    if (Number.isFinite(rn)) rate = Math.min(20, Math.max(0, rn));
+  }
+  return { target: (Number.isFinite(tRaw) && tRaw > 0) ? Math.round(tRaw) : 0, monthly, rate };
+}
+function defaultGoalTarget(netWorth){
+  const nw = Number(netWorth) || 0;
+  const milestones = [100000000, 300000000, 500000000, 1000000000];
+  for (const m of milestones) if (m > nw) return m;
+  return Math.ceil((nw + 1) / 100000000) * 100000000;
+}
+function getGoalSim(){
+  const nw = calcTotals().netWorth;
+  const ex = calcExpSummary();
+  const raw = state.goalSim;
+  const gs = (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+  const tRaw = Number(gs.target);
+  const targetAuto = !(Number.isFinite(tRaw) && tRaw > 0);
+  const target = targetAuto ? defaultGoalTarget(nw) : Math.round(tRaw);
+  const mRaw = gs.monthly;
+  const monthlyAuto = !(mRaw !== null && mRaw !== undefined && mRaw !== "" && Number.isFinite(Number(mRaw)));
+  const monthly = monthlyAuto ? Math.max(0, ex.save) : Math.max(0, Math.round(Number(mRaw)));
+  let rate = 6;
+  const rRaw = gs.rate;
+  if (rRaw !== null && rRaw !== undefined && rRaw !== "" && Number.isFinite(Number(rRaw))) rate = Math.min(20, Math.max(0, Number(rRaw)));
+  return { target, monthly, rate, start: nw, monthlyAuto, targetAuto };
+}
+function addMonthsToYm(ym, add){
+  const p = String(ym || "2026-12").split("-");
+  let y = Number(p[0]) || 2026;
+  let m = (Number(p[1]) || 12) - 1 + Math.round(Number(add) || 0);
+  y += Math.floor(m / 12);
+  m = ((m % 12) + 12) % 12;
+  return `${y}-${String(m + 1).padStart(2, "0")}`;
+}
+function ymToKr(ym){
+  const p = String(ym || "").split("-");
+  if (p.length < 2) return String(ym || "");
+  return `${p[0]}년 ${Number(p[1])}월`;
+}
+function durTxt(months){
+  const m = Math.max(0, Math.round(Number(months) || 0));
+  const y = Math.floor(m / 12), mo = m % 12;
+  if (y > 0 && mo > 0) return `${y}년 ${mo}개월 후`;
+  if (y > 0) return `${y}년 후`;
+  return `${mo}개월 후`;
+}
+function simulateGoalSim(s){
+  const baseYm = state.baseMonth || "2026-12";
+  const MAX_M = 480;
+  const start = Number(s.start) || 0;
+  const target = Math.max(1, Number(s.target) || 1);
+  const monthly = Math.max(0, Number(s.monthly) || 0);
+  const mr = (Math.max(0, Number(s.rate) || 0) / 100) / 12;
+  const series = [start];
+  let bal = start;
+  for (let m = 1; m <= MAX_M; m++) {
+    bal = bal * (1 + mr) + monthly;
+    if (!Number.isFinite(bal)) bal = 1e18;
+    series.push(bal);
+  }
+  let status = "over", months = null, ym = null;
+  if (start >= target) { status = "done"; months = 0; ym = baseYm; }
+  else {
+    for (let m = 1; m <= MAX_M; m++) {
+      if (series[m] >= target) { status = "reached"; months = m; ym = addMonthsToYm(baseYm, m); break; }
+    }
+  }
+  return { status, months, ym, target, start, monthly, rate: s.rate, series, balance: status === "reached" ? series[months] : series[MAX_M], baseYm };
+}
+function getGoalSimView(){
+  const s = getGoalSim();
+  return Object.assign({}, s, { sim: simulateGoalSim(s) });
+}
+function goalSimBadgeCls(sim){
+  return sim.status === "done" ? "done" : (sim.status === "reached" ? "eta" : "over");
+}
+function goalSimBadgeText(sim){
+  if (sim.status === "done") return "목표 달성 완료";
+  if (sim.status === "reached") return `${ymToKr(sim.ym)} 달성 예상 · ${durTxt(sim.months)}`;
+  return "40년 내 달성 어려움 · 월 추가 저축액이나 수익률을 조정해 보세요";
+}
+function goalSimBadgeHTML(sim){
+  const iconName = sim.status === "over" ? "target" : "sparkles";
+  return `${pbIcon(iconName, "pb-ic-sm")}<span>${esc(goalSimBadgeText(sim))}</span>`;
+}
+function goalSimChartSVG(sim, s){
+  const W = 560, H = 220, PL = 62, PR = 20, PT = 26, PB = 28;
+  const narrow = (window.innerWidth || 1200) < 960;
+  const baseYm = sim.baseYm || state.baseMonth || "2026-12";
+  const series = sim.series || [s.start];
+  const maxIdx = series.length - 1;
+  const horizon = sim.status === "done" ? Math.min(maxIdx, 120) : (sim.status === "reached" ? sim.months : maxIdx);
+  const vals = series.slice(0, horizon + 1);
+  const target = sim.target;
+  const lo = Math.min(...vals, target), hi = Math.max(...vals, target);
+  const span = Math.max(1, hi - lo);
+  const minV = lo - span * 0.08, maxV = hi + span * 0.10;
+  const sx = i => PL + (horizon <= 0 ? (W - PL - PR) / 2 : i / horizon * (W - PL - PR));
+  const sy = v => H - PB - (v - minV) / (maxV - minV) * (H - PT - PB);
+  const step = Math.max(1, Math.ceil(horizon / 160));
+  const pts = [];
+  for (let i = 0; i <= horizon; i += step) pts.push([sx(i), sy(vals[i])]);
+  if (pts.length && Math.abs(pts[pts.length - 1][0] - sx(horizon)) > 0.05) pts.push([sx(horizon), sy(vals[horizon])]);
+  const path = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const area = `${path} L${sx(horizon).toFixed(1)},${(H - PB).toFixed(1)} L${sx(0).toFixed(1)},${(H - PB).toFixed(1)} Z`;
+  const ticks = [0, .25, .5, .75, 1].map(f => {
+    const v = minV + (maxV - minV) * f, y = sy(v);
+    return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W - PR}" y2="${y.toFixed(1)}" style="stroke:var(--chart-grid)"/><text x="${PL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" style="fill:var(--chart-axis)" font-size="11">${shortWon(v)}</text>`;
+  }).join("");
+  const yT = sy(target);
+  const tfs = narrow ? 13.5 : 10.5;
+  const targetLabel = `목표 ${shortWon(target)}`;
+  const tLabelW = targetLabel.length * (narrow ? 10.5 : 7.4) + 6;
+  // 도달 지점이 오른쪽 끝이면(도달/40년 초과) 목표 라벨을 왼쪽으로 옮겨 겹침을 피한다
+  const hitNearRight = sim.status === "reached" ? (sx(sim.months) > W - PR - tLabelW - 34) : (sim.status === "over");
+  const tLabelX = hitNearRight ? PL + 4 : W - PR;
+  const tLabelAnchor = hitNearRight ? "start" : "end";
+  const labelBox = hitNearRight ? { x0: PL + 2, x1: PL + 4 + tLabelW, y0: yT - (narrow ? 18 : 15), y1: yT + 1 } : { x0: W - PR - tLabelW, x1: W - PR, y0: yT - (narrow ? 18 : 15), y1: yT + 1 };
+  const targetLine = `<line x1="${PL}" y1="${yT.toFixed(1)}" x2="${W - PR}" y2="${yT.toFixed(1)}" style="stroke:var(--accent-gold)" stroke-width="1.5" stroke-dasharray="5 4" opacity=".95"/><text x="${tLabelX}" y="${(yT - 6).toFixed(1)}" text-anchor="${tLabelAnchor}" style="fill:var(--accent-gold)" font-size="${tfs}" font-weight="800">${esc(targetLabel)}</text>`;
+  const BFS = narrow ? 14.5 : 10.5, BH = narrow ? 24 : 18, BR = BH / 2;
+  const bubble = (txt, px, py, color) => {
+    const bw = Math.max(BH * 4, txt.length * (narrow ? 12 : 8.0) + (narrow ? 20 : 14));
+    const bx = Math.min(W - PR - bw / 2, Math.max(PL + bw / 2, px));
+    let above = (py - BH - 12) >= 2;
+    const rectAbove = { x0: bx - bw / 2, x1: bx + bw / 2, y0: py - BH - 12, y1: py - 12 };
+    if (above && !(rectAbove.x1 < labelBox.x0 - 4 || rectAbove.x0 > labelBox.x1 + 4 || rectAbove.y1 < labelBox.y0 || rectAbove.y0 > labelBox.y1)) above = false;
+    const by = above ? (py - BH - 12) : (py + 12);   // rect top
+    const cy = by + BH / 2;
+    const tri = above
+      ? `<polygon points="${px.toFixed(1)},${(py - 4).toFixed(1)} ${(px - 4.5).toFixed(1)},${(by + BH).toFixed(1)} ${(px + 4.5).toFixed(1)},${(by + BH).toFixed(1)}" style="fill:${color}"/>`
+      : `<polygon points="${px.toFixed(1)},${(py + 4).toFixed(1)} ${(px - 4.5).toFixed(1)},${by.toFixed(1)} ${(px + 4.5).toFixed(1)},${by.toFixed(1)}" style="fill:${color}"/>`;
+    return `${tri}<rect x="${(bx - bw / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${BH}" rx="${BR}" style="fill:var(--chart-tip)" fill-opacity=".95" stroke="${color}" stroke-width="1"/><text x="${bx.toFixed(1)}" y="${(cy + BH * 0.22).toFixed(1)}" text-anchor="middle" style="fill:${color}" font-size="${BFS}" font-weight="800">${esc(txt)}</text>`;
+  };
+  let mark = "";
+  if (sim.status === "reached") {
+    const px = sx(sim.months), py = sy(series[sim.months]);
+    mark = `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" style="fill:var(--accent-gold)" stroke="var(--chart-tip)" stroke-width="2"/>${bubble(ymToKr(sim.ym), px, py, "var(--accent-gold)")}`;
+  } else if (sim.status === "done") {
+    const px = sx(0), py = sy(series[0]);
+    mark = `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" style="fill:var(--accent-gold)" stroke="var(--chart-tip)" stroke-width="2"/>${bubble("목표 달성 완료", px, py, "var(--accent-gold)")}`;
+  } else {
+    const px = sx(horizon), py = sy(series[horizon]);
+    mark = `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" style="fill:var(--chart-1)" stroke="var(--chart-tip)" stroke-width="2"/>${bubble(shortWon(series[horizon]) + "원", px, py, "var(--chart-1)")}`;
+  }
+  const xl = (i, anchor) => `<text x="${sx(i).toFixed(1)}" y="${H - 10}" text-anchor="${anchor}" style="fill:var(--chart-axis)" font-size="${narrow ? 11 : 10}">${addMonthsToYm(baseYm, i).replace("-", ".")}</text>`;
+  const xLabels = horizon <= 0 ? xl(0, "middle") : `${xl(0, "start")}${xl(Math.round(horizon / 2), "middle")}${xl(horizon, "end")}`;
+  return `
+    <div class="chart-legend"><span><i style="background:var(--chart-1)"></i>예상 순자산</span><span><i style="background:var(--accent-gold)"></i>목표 ${shortWon(target)}</span></div>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="width:100%;height:auto;min-height:190px;display:block;aspect-ratio:${W}/${H}" role="img" aria-label="목표 순자산 달성 시뮬레이션 곡선">
+        <defs>
+          <linearGradient id="wbGoalAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" style="stop-color:var(--chart-2);stop-opacity:.24"/>
+            <stop offset="100%" style="stop-color:var(--chart-2);stop-opacity:0"/>
+          </linearGradient>
+        </defs>
+        ${ticks}
+        <path d="${area}" fill="url(#wbGoalAreaGrad)"/>
+        ${targetLine}
+        <path d="${path}" fill="none" style="stroke:var(--chart-1)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        ${mark}
+        ${xLabels}
+      </svg>
+    </div>`;
+}
+function renderGoalSimCardHTML(){
+  const s = getGoalSimView();
+  return `
+    <section class="card goal-sim-card" id="goalSimCard">
+      <div class="card-head goal-sim-head"><h2 class="card-title">${pbIcon("target")}<span>목표 순자산 달성 시뮬레이터</span></h2><span class="goal-sim-badge ${goalSimBadgeCls(s.sim)}" id="goalSimBadge">${goalSimBadgeHTML(s.sim)}</span></div>
+      <div class="goal-sim-ctl">
+        <div class="goal-sim-field">
+          <div class="goal-sim-lbl-row">
+            <label for="goalSimTarget">목표 순자산 (원)</label>
+            <div class="goal-sim-quick">${[100000000, 300000000, 500000000, 1000000000].map(v => `<button type="button" class="goal-sim-qbtn${s.target === v ? " on" : ""}" data-goalq="${v}">${shortWon(v)}</button>`).join("")}</div>
+          </div>
+          <div class="goal-sim-tgt-wrap">
+            <button type="button" class="goal-sim-step" data-goalstep="-50000000" aria-label="5천만 원 빼기">−5천</button>
+            <input class="inp inp-num goal-sim-inp" id="goalSimTarget" inputmode="numeric" value="${fmt(s.target)}" aria-label="목표 순자산 (원)">
+            <button type="button" class="goal-sim-step" data-goalstep="50000000" aria-label="5천만 원 더하기">+5천</button>
+          </div>
+        </div>
+        <div class="goal-sim-field">
+          <div class="goal-sim-lbl-row"><label for="goalSimMonthly">월 추가 저축·투자액 (원)</label></div>
+          <input class="inp inp-num goal-sim-inp" id="goalSimMonthly" inputmode="numeric" value="${fmt(s.monthly)}" aria-label="월 추가 저축·투자액 (원)">
+          <span class="goal-sim-hint" id="goalSimMonthlyHint">${s.monthlyAuto ? "고정지출 탭 '저축·투자·연금' 자동 연동 중" : "직접 입력값 사용 중"}</span>
+        </div>
+        <div class="goal-sim-field">
+          <div class="goal-sim-lbl-row"><label for="goalSimRate">예상 연 수익률 (%)</label></div>
+          <div class="goal-sim-rate-row">
+            <input type="range" id="goalSimRateRange" class="goal-sim-range" style="--pct:${(Math.min(20, Math.max(0, Number(s.rate) || 0)) / 20 * 100).toFixed(1)}%" min="0" max="20" step="0.5" value="${s.rate}" aria-label="예상 연 수익률 슬라이더">
+            <input type="number" id="goalSimRate" class="inp inp-num goal-sim-rate-inp" min="0" max="20" step="0.1" value="${s.rate}" aria-label="예상 연 수익률 (%)">
+          </div>
+          <span class="goal-sim-hint" id="goalSimRateHint">연 ${s.rate}% 복리 · 0~20% 범위</span>
+        </div>
+      </div>
+      <div class="goal-sim-chart" id="goalSimChart">${goalSimChartSVG(s.sim, s)}</div>
+      <p class="card-note">최대 40년 기준 · 출발 자본(순자산) ${won(s.start)} · 매월 복리(연 수익률÷12) + 월 추가 저축·투자액 기준, 세금·물가는 반영하지 않아요.</p>
+    </section>`;
+}
+function bindGoalSimUi(){
+  const card = document.getElementById("goalSimCard");
+  if (!card) return;
+  const tInp = document.getElementById("goalSimTarget");
+  const mInp = document.getElementById("goalSimMonthly");
+  const mHint = document.getElementById("goalSimMonthlyHint");
+  const rInp = document.getElementById("goalSimRate");
+  const rRange = document.getElementById("goalSimRateRange");
+  const rHint = document.getElementById("goalSimRateHint");
+  const apply = () => {
+    const s = getGoalSimView();
+    const badge = document.getElementById("goalSimBadge");
+    if (badge) { badge.className = "goal-sim-badge " + goalSimBadgeCls(s.sim); badge.innerHTML = goalSimBadgeHTML(s.sim); }
+    const ch = document.getElementById("goalSimChart");
+    if (ch) ch.innerHTML = goalSimChartSVG(s.sim, s);
+    card.querySelectorAll(".goal-sim-qbtn").forEach(b => b.classList.toggle("on", num(b.dataset.goalq) === s.target));
+    if (rRange) rRange.style.setProperty("--pct", (Math.min(20, Math.max(0, Number(s.rate) || 0)) / 20 * 100).toFixed(1) + "%");
+    if (rHint) rHint.textContent = `연 ${s.rate}% 복리 · 0~20% 범위`;
+    if (mHint) mHint.textContent = s.monthlyAuto ? "고정지출 탭 '저축·투자·연금' 자동 연동 중" : "직접 입력값 사용 중";
+  };
+  const commit = (patch) => {
+    const cur = getGoalSim();
+    const hasMonthly = Object.prototype.hasOwnProperty.call(patch, "monthly");
+    const next = Object.assign({ target: cur.target, monthly: cur.monthly, rate: cur.rate }, patch);
+    const rateNum = Math.min(20, Math.max(0, Number(next.rate) || 0));
+    /* 고정지출 자동 연동(monthlyAuto) 상태에서 목표·수익률만 바꾼 경우에는 monthly를 null로 유지해 자동 연동을 깨지 않는다 */
+    const keepAutoMonthly = (!hasMonthly && cur.monthlyAuto === true);
+    state.goalSim = {
+      target: Math.max(0, Math.round(Number(next.target) || 0)),
+      monthly: keepAutoMonthly ? null : Math.max(0, Math.round(Number(next.monthly) || 0)),
+      rate: Math.round(rateNum * 100) / 100
+    };
+    save();
+    apply();
+  };
+  if (tInp) {
+    tInp.addEventListener("input", () => { commit({ target: Math.max(0, num(tInp.value)) }); });
+    tInp.addEventListener("change", () => { const v = Math.max(0, num(tInp.value)); tInp.value = fmt(v); commit({ target: v }); });
+  }
+  if (mInp) {
+    mInp.addEventListener("input", () => { commit({ monthly: Math.max(0, num(mInp.value)) }); });
+    mInp.addEventListener("change", () => { const v = Math.max(0, num(mInp.value)); mInp.value = fmt(v); commit({ monthly: v }); });
+  }
+  const setRate = (raw, syncRange, syncNum) => {
+    let v = Number(raw);
+    if (!Number.isFinite(v)) v = 0;
+    v = Math.min(20, Math.max(0, Math.round(v * 10) / 10));
+    if (syncRange && rRange) rRange.value = v;
+    if (syncNum && rInp) rInp.value = v;
+    commit({ rate: v });
+  };
+  if (rRange) rRange.addEventListener("input", () => setRate(rRange.value, false, true));
+  if (rInp) {
+    rInp.addEventListener("input", () => { if (rInp.value === "") return; setRate(rInp.value, true, false); });
+    rInp.addEventListener("change", () => setRate(rInp.value, true, true));
+  }
+  card.querySelectorAll(".goal-sim-qbtn").forEach(b => b.addEventListener("click", () => {
+    const v = num(b.dataset.goalq);
+    if (tInp) tInp.value = fmt(v);
+    commit({ target: v });
+  }));
+  card.querySelectorAll(".goal-sim-step").forEach(b => b.addEventListener("click", () => {
+    const d = num(b.dataset.goalstep);
+    /* 입력창에 보이는 현재 목표값 기준으로 ±5천만 원 (5천만 원 미만 방지) */
+    const base = tInp ? Math.max(0, Math.round(num(tInp.value))) : Math.round(num(getGoalSim().target));
+    const v = Math.max(50000000, base + d);
+    if (tInp) tInp.value = fmt(v);
+    commit({ target: v });
+  }));
+}
+
+/* ───────────── 2B) 배당 커버 100% 달성 시점 역산 ───────────── */
+/* 배당 예상표의 자동 연동 규칙을 공통 함수로 분리 (renderDividend와 동일 계산) */
+function getDivAutoRule(){
+  const annSorted = [...state.annual].sort((a, b) => String(a.ym).localeCompare(String(b.ym)));
+  const latestRec = annSorted.length ? annSorted[annSorted.length - 1] : null;
+  const firstRec = annSorted.length ? annSorted[0] : null;
+  let autoStartYear = state.sim.startYear || 2027;
+  let autoBaseMonth = "12";
+  let basePrin = 0;
+  let baseEval = 0;
+  let autoMonthlyAdd = state.sim.annual / 12;
+  let autoRatePct = state.sim.rate;
+  let ruleBasisTxt = "기본 설정값 기준";
+  if (latestRec) {
+    const ymStr = String(latestRec.ym || "2026-12");
+    const latestYr = Number(ymStr.slice(0, 4)) || 2026;
+    autoBaseMonth = ymStr.slice(5, 7) || "12";
+    autoStartYear = latestYr + 1;
+    basePrin = num(latestRec.krBuy);
+    // Keep base and yield strictly consistent on cost basis (Yield on Cost) so starting annual dividend matches actual latest annDiv exactly
+    baseEval = basePrin > 0 ? basePrin : num(latestRec.div);
+    const latestYrDiv = num(latestRec.annDiv);
+    if (basePrin > 0 && latestYrDiv > 0) autoRatePct = latestYrDiv / basePrin * 100;
+    else if (num(latestRec.div) > 0 && latestYrDiv > 0) {
+      baseEval = num(latestRec.div);
+      autoRatePct = latestYrDiv / baseEval * 100;
+    }
+    if (annSorted.length >= 2) {
+      const ymdToMonths = s => { const p = String(s || "").split("-"); return (Number(p[0]) || 0) * 12 + (Number(p[1]) || 0); };
+      const monthsDiff = ymdToMonths(latestRec.ym) - ymdToMonths(firstRec.ym);
+      const prinGrowth = num(latestRec.krBuy) - num(firstRec.krBuy);
+      autoMonthlyAdd = (monthsDiff > 0 && prinGrowth > 0) ? prinGrowth / monthsDiff : state.sim.annual / 12;
+      ruleBasisTxt = `${latestRec.ym} 기준 · 매입원금 ${shortWon(basePrin)}원 출발 · 월 매입 +${shortWon(Math.round(autoMonthlyAdd))}원 · 매입금 대비 연 ${autoRatePct.toFixed(2)}% (세전, 시세차익 제외)`;
+    } else {
+      ruleBasisTxt = `${latestRec.ym} 기준 · 매입원금 ${shortWon(basePrin)}원 출발 · 월 매입 ${shortWon(Math.round(autoMonthlyAdd))}원 · 매입금 대비 연 ${autoRatePct.toFixed(2)}% (세전, 시세차익 제외)`;
+    }
+  }
+  return { annSorted, latestRec, firstRec, autoStartYear, autoBaseMonth, basePrin, baseEval, autoMonthlyAdd, autoRatePct, ruleBasisTxt };
+}
+/* 월 예상 배당이 '월 고정지출 + 생활비'를 100% 넘어서는 시점 역산 (최대 50년·600개월) */
+function calcDivCover100(){
+  const ex = calcExpSummary();
+  const coverTarget = ex.fixed + ex.life;
+  if (!(coverTarget > 0)) {
+    return { status: "nodata", months: null, ym: null, text: "고정지출·생활비를 입력하면 100% 달성 시점을 계산해요", target: coverTarget };
+  }
+  const rule = getDivAutoRule();
+  const startYm = (rule.latestRec && rule.latestRec.ym) ? rule.latestRec.ym : (state.baseMonth || "2026-12");
+  const curMoDiv = Math.max(num(state.annDiv) / 12, rule.latestRec ? (num(rule.latestRec.annDiv) / 12) : 0);
+  if (curMoDiv >= coverTarget) {
+    return { status: "done", months: 0, ym: startYm, text: "배당 커버 100% 달성 완료", target: coverTarget };
+  }
+  const annualRate = rule.autoRatePct / 100;
+  const mRate = annualRate / 12;
+  let curE = rule.baseEval;
+  for (let m = 1; m <= 600; m++) {
+    curE += rule.autoMonthlyAdd + curE * mRate;
+    const curMo = curE * annualRate / 12;
+    if (curMo >= coverTarget) {
+      const ym = addMonthsToYm(startYm, m);
+      return { status: "eta", months: m, ym, text: `100% 달성 예상 ${ymToKr(ym)} · ${durTxt(m)}`, target: coverTarget };
+    }
+  }
+  return { status: "over", months: null, ym: null, text: "50년 내 100% 달성 어려움 · 투자·배당을 늘려 보세요", target: coverTarget };
+}
+function coverEtaBadgeHTML(res){
+  const r = res || calcDivCover100();
+  const cls = r.status === "done" ? "done" : (r.status === "eta" ? "eta" : "muted");
+  const iconName = r.status === "done" ? "sparkles" : "target";
+  return `<span class="cover-eta ${cls}" data-cover-eta="${r.status}">${pbIcon(iconName, "pb-ic-sm")}<span>${esc(r.text)}</span></span>`;
+}
+/* v78 v2 · 알약 테두리 없이 1줄 타이포 (opts.center: 가운데 정렬, opts.withGap+gap: 배당 카드에서 부족액 안내와 한 줄로 통합) */
+function coverEtaLineHTML(res, opts){
+  const r = res || calcDivCover100();
+  const o = opts || {};
+  const cls = r.status === "done" ? "done" : (r.status === "eta" ? "eta" : (r.status === "over" ? "over" : "muted"));
+  const iconName = (r.status === "done" || r.status === "eta") ? "sparkles" : "target";
+  /* v78 v6 · 배당 예상표(withGap) 안내 2줄 분리
+     1줄: 현재 속도로 재투자하면 YYYY년 M월 (N년 N개월 후) 100% 달성 예상
+     2줄: 월 X원이 더 있으면 고정지출과 생활비를 배당으로 모두 커버합니다. */
+  if (o.withGap) {
+    let l1 = "", l2 = "";
+    if (r.status === "eta") {
+      l1 = `현재 속도로 재투자하면 <b class="cover-eta-em">${esc(ymToKr(r.ym))}</b> <span class="cover-eta-sub">(${esc(durTxt(r.months))})</span> <span class="cover-eta-nb">100% 달성 예상</span>`;
+      if (num(o.gap) > 0) l2 = `월 ${won(num(o.gap))}이 더 있으면 고정지출과 생활비를 배당으로 모두 커버합니다.`;
+    } else if (r.status === "done") {
+      l1 = `<b class="cover-eta-em">배당만으로 이미 100% 달성</b>`;
+      l2 = `고정지출과 생활비를 배당으로 모두 커버하고 있어요`;
+    } else if (r.status === "over") {
+      l1 = `현재 속도로는 50년 내 100% 달성 어려움`;
+      l2 = `투자·배당을 늘려 보세요` + (num(o.gap) > 0 ? ` · 월 ${won(num(o.gap))} 부족` : ``);
+    } else {
+      l1 = `고정지출·생활비를 입력하면 100% 달성 시점을 계산해요`;
+    }
+    return `<div class="cover-eta-line cover-eta-2l ${cls}" data-cover-eta="${r.status}">`
+      + `<div class="cover-eta-r1">${pbIcon(iconName, "pb-ic-sm")}<span class="cover-eta-tx">${l1}</span></div>`
+      + (l2 ? `<div class="cover-eta-r2">${l2}</div>` : ``)
+      + `</div>`;
+  }
+  let body;
+  if (r.status === "eta") {
+    body = `현재 속도로 재투자하면 <b class="cover-eta-em">${esc(ymToKr(r.ym))}</b> <span class="cover-eta-sub">(${esc(durTxt(r.months))})</span> <span class="cover-eta-nb">100% 달성 예상</span>`;
+  } else if (r.status === "done") {
+    body = `<b class="cover-eta-em">배당만으로 이미 100% 달성</b> · 고정지출과 생활비를 배당으로 모두 커버하고 있어요`;
+  } else if (r.status === "over") {
+    body = `현재 속도로는 50년 내 100% 달성 어려움 · 투자·배당을 늘려 보세요`;
+  } else {
+    body = `고정지출·생활비를 입력하면 100% 달성 시점을 계산해요`;
+  }
+  return `<div class="cover-eta-line ${cls}${o.center ? " center" : ""}" data-cover-eta="${r.status}">${pbIcon(iconName, "pb-ic-sm")}<span class="cover-eta-tx">${body}</span></div>`;
+}
+
+/* ───────────── 3) 결산 인증 카드 (1080×1350 PNG) ───────────── */
+let wbCertTheme = "dark";
+let wbCertLast = null;
+let wbCertSeq = 0;
+function wbCertPalette(themeKey){
+  if (themeKey === "light") {
+    return {
+      bgTop: "#FFFFFF", bgBottom: "#F1F4F8", glow: "rgba(13,148,136,0.10)",
+      frame: "rgba(15,23,42,0.10)", tile: "#F8FAFC", tileBorder: "rgba(15,23,42,0.09)",
+      divider: "rgba(15,23,42,0.10)",
+      text: "#0F172A", sub: "#475569", muted: "#64748B",
+      accent: "#0D9488", accentSoft: "rgba(13,148,136,0.10)", accentLine: "rgba(13,148,136,0.38)",
+      gold: "#B4842E", goldSoft: "rgba(180,132,46,0.12)", goldLine: "rgba(180,132,46,0.50)",
+      up: "#059669", down: "#DC2626",
+      donut: ["#0284C7", "#0D9488", "#6366F1", "#C59338", "#64748B", "#94A3B8"],
+      donutTrack: "rgba(15,23,42,0.08)"
+    };
+  }
+  return {
+    bgTop: "#141B27", bgBottom: "#090B0F", glow: "rgba(45,212,191,0.12)",
+    frame: "rgba(255,255,255,0.10)", tile: "#11161F", tileBorder: "rgba(255,255,255,0.08)",
+    divider: "rgba(255,255,255,0.09)",
+    text: "#F8FAFC", sub: "#94A3B8", muted: "#64748B",
+    accent: "#2DD4BF", accentSoft: "rgba(45,212,191,0.12)", accentLine: "rgba(45,212,191,0.40)",
+    gold: "#E2B76B", goldSoft: "rgba(226,183,107,0.14)", goldLine: "rgba(226,183,107,0.55)",
+    up: "#34D399", down: "#F87171",
+    donut: ["#38BDF8", "#2DD4BF", "#818CF8", "#E2B76B", "#64748B", "#334155"],
+    donutTrack: "rgba(255,255,255,0.08)"
+  };
+}
+function wbCertRR(ctx, x, y, w, h, r){
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+async function wbCertEnsureFonts(){
+  try {
+    if (document.fonts && document.fonts.load) {
+      const loads = [
+        document.fonts.load('500 20px "Pretendard Variable"'),
+        document.fonts.load('600 24px "Pretendard Variable"'),
+        document.fonts.load('800 40px "Pretendard Variable"'),
+        document.fonts.load('900 60px "Pretendard Variable"')
+      ];
+      await Promise.race([Promise.all(loads), new Promise(r => setTimeout(r, 2500))]);
+    }
+    if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+  } catch (e) {}
+}
+/* 카드에 담는 값 — 원화 금액은 모두 숨기고 기준월·비중(%)·증감률·달성률만 담는다 */
+function buildCertCardData(){
+  const t = calcTotals();
+  const slices = allocationSlices(false).map(s => ({ name: String(s.name || ""), val: Math.max(0, Number(s.val) || 0) }));
+  const total = slices.reduce((a, b) => a + b.val, 0);
+  slices.forEach(s => { s.pct = total > 0 ? s.val / total * 100 : 0; });
+  const sorted = [...(state.annual || [])].sort((a, b) => a.ym < b.ym ? -1 : 1);
+  const lastAnn = sorted.length ? sorted[sorted.length - 1] : null;
+  const prev = !lastAnn ? null : (lastAnn.ym === state.baseMonth ? (sorted.length >= 2 ? sorted[sorted.length - 2] : null) : lastAnn);
+  let momPct = null;
+  if (prev) {
+    const pNW = prev.jc + prev.sc + prev.div + prev.coin + prev.safe + prev.pen + prev.tan - prev.ds - prev.dl;
+    if (pNW !== 0) momPct = (t.netWorth - pNW) / Math.abs(pNW) * 100;
+  }
+  const liquidRatio = t.netWorth !== 0 ? t.liquid / t.netWorth * 100 : 0;
+  const ex = calcExpSummary();
+  const coverTarget = ex.fixed + ex.life;
+  const moDiv = state.annDiv / 12;
+  const coverPct = coverTarget > 0 ? Math.min(999, moDiv / coverTarget * 100) : 0;
+  const coverEta = calcDivCover100();
+  const bm = state.baseMonth || "2026-12";
+  return {
+    baseMonth: bm,
+    baseLabel: krMonth(bm),
+    slices, total,
+    momPct,
+    liquidRatio,
+    coverPct,
+    coverEta: coverEta.text,
+    coverEtaStatus: coverEta.status
+  };
+}
+/* 실제 앱 로고 이미지(.sb-brand-mark img)를 불러온다 — 로드 실패 시 null (그라데이션 W fallback) */
+function wbCertLoadLogo(){
+  return new Promise(resolve => {
+    try {
+      const domImg = document.querySelector(".sb-brand-mark img") || document.querySelector(".mob-brand-ic img");
+      if (domImg && domImg.complete && domImg.naturalWidth > 0) { resolve(domImg); return; }
+      const src = domImg ? domImg.src : "";
+      if (!src) { resolve(null); return; }
+      const im = new Image();
+      let done = false;
+      const fin = v => { if (!done) { done = true; resolve(v); } };
+      im.onload = () => fin(im.naturalWidth > 0 ? im : null);
+      im.onerror = () => fin(null);
+      im.src = src;
+      setTimeout(() => fin(im.complete && im.naturalWidth > 0 ? im : null), 2500);
+    } catch (e) { resolve(null); }
+  });
+}
+/* measureText 기반 말줄임 — 긴 자산명이 비중(%)과 겹치지 않게 */
+function wbCertFitText(ctx, text, maxW, fontSpec){
+  const s = String(text == null ? "" : text);
+  if (fontSpec) ctx.font = fontSpec;
+  if (!(maxW > 0)) return "";
+  if (ctx.measureText(s).width <= maxW) return s;
+  const ell = "…";
+  let lo = 0, hi = s.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (ctx.measureText(s.slice(0, mid) + ell).width <= maxW) lo = mid; else hi = mid - 1;
+  }
+  return lo > 0 ? s.slice(0, lo).trimEnd() + ell : ell;
+}
+async function wbCertRenderCanvas(themeKey){
+  await wbCertEnsureFonts();
+  const logoImg = await wbCertLoadLogo();
+  const data = buildCertCardData();
+  const pal = wbCertPalette(themeKey);
+  const W = 1080, H = 1350;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  const texts = [];
+  const FF = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+  const font = (w, size) => `${w} ${size}px ${FF}`;
+  const T = (txt, x, y, w, size, color, align, baseline) => {
+    ctx.font = font(w, size);
+    ctx.fillStyle = color;
+    ctx.textAlign = align || "left";
+    ctx.textBaseline = baseline || "alphabetic";
+    ctx.fillText(String(txt), x, y);
+    texts.push(String(txt));
+  };
+
+  // 배경 + 은은한 상단 글로우
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, pal.bgTop); bg.addColorStop(1, pal.bgBottom);
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W * 0.82, 40, 10, W * 0.82, 40, 760);
+  glow.addColorStop(0, pal.glow); glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+  // 외곽 프레임
+  wbCertRR(ctx, 30, 30, W - 60, H - 60, 42);
+  ctx.strokeStyle = pal.frame; ctx.lineWidth = 2; ctx.stroke();
+
+  // ── 헤더 (로고: 실제 앱 로고 이미지, 실패 시 그라데이션 W fallback) ──
+  let logoDrawn = false;
+  if (logoImg && logoImg.naturalWidth > 0) {
+    ctx.save();
+    wbCertRR(ctx, 72, 68, 58, 58, 16);
+    ctx.clip();
+    ctx.imageSmoothingEnabled = true;
+    if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(logoImg, 72, 68, 58, 58);
+    ctx.restore();
+    wbCertRR(ctx, 72, 68, 58, 58, 16);
+    ctx.strokeStyle = pal.frame; ctx.lineWidth = 1.5; ctx.stroke();
+    logoDrawn = true;
+  } else {
+    const mg = ctx.createLinearGradient(72, 68, 132, 128);
+    mg.addColorStop(0, pal.accent); mg.addColorStop(1, pal.gold);
+    wbCertRR(ctx, 72, 68, 58, 58, 17); ctx.fillStyle = mg; ctx.fill();
+    T("W", 101, 109, 900, 32, "#FFFFFF", "center");
+  }
+  T("웰스보드", 148, 96, 800, 30, pal.text);
+  T("결산 인증 카드", 148, 125, 600, 18, pal.sub);
+
+  // 금액 비공개 배지
+  const pillTxt = "금액 비공개";
+  ctx.font = font(800, 21);
+  const pw = ctx.measureText(pillTxt).width + 48, ph = 44, px = W - 72 - pw, py = 76;
+  wbCertRR(ctx, px, py, pw, ph, 22); ctx.fillStyle = pal.goldSoft; ctx.fill();
+  ctx.strokeStyle = pal.goldLine; ctx.lineWidth = 1.6; ctx.stroke();
+  T(pillTxt, px + pw / 2, py + 29, 800, 21, pal.gold, "center");
+
+  // 기준월 타이틀
+  T(`${data.baseLabel} 결산`, 72, 258, 900, 58, pal.text);
+  T("자산 배분과 달성률 요약", 72, 300, 600, 22, pal.sub);
+  ctx.fillStyle = pal.divider; ctx.fillRect(72, 334, W - 144, 2);
+
+  // ── 자산 배분 도넛 ──
+  const cx = 262, cy = 580, ro = 168, ri = 104;
+  const midR = (ro + ri) / 2, ringW = ro - ri;
+  ctx.beginPath(); ctx.arc(cx, cy, midR, 0, Math.PI * 2);
+  ctx.strokeStyle = pal.donutTrack; ctx.lineWidth = ringW; ctx.stroke();
+  if (data.total > 0) {
+    const nz = data.slices.map((s, i) => ({ val: s.val, color: pal.donut[i % pal.donut.length] })).filter(s => s.val > 0);
+    let a0 = -Math.PI / 2;
+    nz.forEach((s, i) => {
+      const a1 = i === nz.length - 1 ? (-Math.PI / 2 + Math.PI * 2) : a0 + (s.val / data.total) * Math.PI * 2;
+      ctx.beginPath(); ctx.arc(cx, cy, midR, a0, a1);
+      ctx.strokeStyle = s.color; ctx.lineWidth = ringW; ctx.lineCap = "butt"; ctx.stroke();
+      a0 = a1;
+    });
+  }
+  T("자산 배분", cx, cy - 2, 800, 26, pal.text, "center");
+  T("총자산 비중", cx, cy + 30, 500, 19, pal.muted, "center");
+
+  // 범례 (비중 %) — 구분선 없이 여백으로 구분 · 긴 이름은 말줄임으로 비중과 겹침 방지
+  const lx = 486, lx2 = W - 72, rowH = 58, startY = 404;
+  ctx.font = font(800, 25);
+  const maxPctW = data.slices.reduce((m, s) => Math.max(m, ctx.measureText(`${s.pct.toFixed(1)}%`).width), 0);
+  const nameMaxW = Math.max(60, lx2 - (lx + 32) - maxPctW - 18);
+  data.slices.forEach((s, i) => {
+    const y = startY + i * rowH;
+    ctx.beginPath(); ctx.arc(lx + 9, y - 8, 9, 0, Math.PI * 2);
+    ctx.fillStyle = pal.donut[i % pal.donut.length]; ctx.fill();
+    const nm = wbCertFitText(ctx, s.name, nameMaxW, font(600, 23));
+    T(nm, lx + 32, y, 600, 23, pal.text);
+    T(`${s.pct.toFixed(1)}%`, lx2, y, 800, 25, pal.text, "right");
+  });
+
+  // ── 핵심 지표 3칸 ──
+  const tileY = 836, tileH = 172, tileW = 300, gap = 18;
+  const tileX = [72, 72 + tileW + gap, 72 + (tileW + gap) * 2];
+  const kpis = [
+    { label: "자본 전월 대비", value: data.momPct === null ? "-" : `${data.momPct >= 0 ? "+" : ""}${data.momPct.toFixed(1)}%`,
+      color: data.momPct === null ? pal.text : (data.momPct >= 0 ? pal.up : pal.down), sub: "전월 말 자본 대비" },
+    { label: "순 현금자본 비율", value: `${data.liquidRatio.toFixed(1)}%`, color: pal.accent, sub: "자본 대비 · 유형자산 제외" },
+    { label: "배당 커버 달성률", value: `${data.coverPct.toFixed(1)}%`, color: pal.text, sub: "목표 100%" }
+  ];
+  kpis.forEach((k, i) => {
+    const x = tileX[i];
+    wbCertRR(ctx, x, tileY, tileW, tileH, 24); ctx.fillStyle = pal.tile; ctx.fill();
+    ctx.strokeStyle = pal.tileBorder; ctx.lineWidth = 1.5; ctx.stroke();
+    T(k.label, x + 24, tileY + 46, 600, 21, pal.sub);
+    T(k.value, x + 24, tileY + 108, 900, 46, k.color);
+    T(k.sub, x + 24, tileY + 146, 500, 17, pal.muted);
+  });
+
+  // ── 배당 커버 100% 달성 시점 ──
+  const etaY = 1034, etaH = 112, etaX = 72, etaW = W - 144;
+  const etaDone = data.coverEtaStatus === "done";
+  wbCertRR(ctx, etaX, etaY, etaW, etaH, 24);
+  ctx.fillStyle = etaDone ? pal.goldSoft : pal.accentSoft; ctx.fill();
+  ctx.strokeStyle = etaDone ? pal.goldLine : pal.accentLine; ctx.lineWidth = 1.6; ctx.stroke();
+  T("배당 커버 100% 달성 시점", etaX + 28, etaY + 42, 600, 21, pal.sub);
+  const etaFit = wbCertFitText(ctx, data.coverEta, etaW - 56, font(800, 32));
+  T(etaFit, etaX + 28, etaY + 88, 800, 32, etaDone ? pal.gold : pal.text);
+
+  // ── 푸터 워터마크 ──
+  ctx.fillStyle = pal.divider; ctx.fillRect(72, 1184, W - 144, 2);
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "2px";
+  T("웰스보드 · 웰스크래프트", W / 2, 1244, 700, 27, pal.sub, "center");
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+  T("금액은 비공개로 표시됩니다", W / 2, 1284, 500, 18, pal.muted, "center");
+  ctx.fillStyle = pal.goldLine; ctx.fillRect(W / 2 - 36, 1308, 72, 3);
+
+  canvas.__wbCertTexts = texts;
+  canvas.__wbCertTheme = themeKey;
+  canvas.__wbCertLogoDrawn = logoDrawn;
+  return { canvas, data, texts, theme: themeKey, logoDrawn };
+}
+function wbCertSetThemeTab(){
+  const d = document.getElementById("wbCertThemeDark"), l = document.getElementById("wbCertThemeLight");
+  if (d) d.classList.toggle("on", wbCertTheme !== "light");
+  if (l) l.classList.toggle("on", wbCertTheme === "light");
+}
+async function wbCertRefreshPreview(){
+  const seq = ++wbCertSeq;
+  wbCertSetThemeTab();
+  const box = document.getElementById("wbCertPreview");
+  if (box) box.innerHTML = `<div class="wb-cert-loading">카드를 만드는 중…</div>`;
+  let res;
+  try { res = await wbCertRenderCanvas(wbCertTheme); }
+  catch (e) { if (seq === wbCertSeq && box) box.innerHTML = `<div class="wb-cert-loading">카드를 만들지 못했어요</div>`; return null; }
+  if (seq !== wbCertSeq) return null;
+  const blob = await new Promise(resolve => res.canvas.toBlob(b => resolve(b), "image/png"));
+  if (seq !== wbCertSeq || !blob) return null;
+  if (wbCertLast && wbCertLast.url) { try { URL.revokeObjectURL(wbCertLast.url); } catch (e) {} }
+  const url = URL.createObjectURL(blob);
+  wbCertLast = { theme: wbCertTheme, data: res.data, canvas: res.canvas, texts: res.texts, blob, url, logoDrawn: res.logoDrawn };
+  if (box) box.innerHTML = `<img id="wbCertImg" alt="결산 인증 카드 미리보기" src="${url}">`;
+  return wbCertLast;
+}
+function openCertModal(){
+  const m = document.getElementById("wbCertModal");
+  if (!m) return;
+  // 현재 앱 테마에 맞춰 기본 테마 자동 선택 (라이트 → 라이트 PB, 다크 → 다크 PB)
+  wbCertTheme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  m.classList.add("open");
+  wbCertRefreshPreview();
+}
+function closeCertModal(){
+  const m = document.getElementById("wbCertModal");
+  if (m) m.classList.remove("open");
+}
+async function wbCertSave(){
+  if (!wbCertLast || !wbCertLast.blob || wbCertLast.theme !== wbCertTheme) await wbCertRefreshPreview();
+  if (!wbCertLast || !wbCertLast.blob) { toast("인증 카드를 만들지 못했어요"); return; }
+  const bm = (state.baseMonth || "2026-12").replace("-", "");
+  const fname = `wealthboard-cert-${bm}-${wbCertTheme === "light" ? "light" : "dark"}.png`;
+  try {
+    const res = await saveBackupBlob(wbCertLast.blob, fname, "결산 인증 카드 저장 · 공유");
+    if (res && res.native === true) toast("공유 창을 열었어요 · 저장할 앱을 골라 주세요");
+    else toast("결산 인증 카드(PNG) 다운로드를 시작했어요");
+  } catch (e) {
+    if (isShareCanceled(e)) toast("저장을 취소했어요");
+    else toast("이미지를 저장하지 못했어요");
+  }
+}
+function wbCertInit(){
+  const btn = document.getElementById("wbCertBtn");
+  if (btn) btn.addEventListener("click", openCertModal);
+  const modal = document.getElementById("wbCertModal");
+  if (modal) modal.addEventListener("click", e => { if (e.target.id === "wbCertModal") closeCertModal(); });
+  const closeBtn = document.getElementById("wbCertClose");
+  if (closeBtn) closeBtn.addEventListener("click", closeCertModal);
+  const darkBtn = document.getElementById("wbCertThemeDark");
+  const lightBtn = document.getElementById("wbCertThemeLight");
+  if (darkBtn) darkBtn.addEventListener("click", () => { wbCertTheme = "dark"; wbCertRefreshPreview(); });
+  if (lightBtn) lightBtn.addEventListener("click", () => { wbCertTheme = "light"; wbCertRefreshPreview(); });
+  const saveBtn = document.getElementById("wbCertSave");
+  if (saveBtn) saveBtn.addEventListener("click", wbCertSave);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { const m = document.getElementById("wbCertModal"); if (m && m.classList.contains("open")) closeCertModal(); }
+  });
+}
+/* 헤더 아이콘 최종 순서 [공유 액자] [열쇠] [자물쇠] [테마] 보장 */
+function wbEnsureHeaderOrder(){
+  const row = document.querySelector(".hero-row-top");
+  if (!row) return false;
+  const els = ["wbCertBtn", "wbPinSetBtn", "wbLicenseLockBtn", "themeBtn"].map(id => document.getElementById(id));
+  if (els.some(e => !e)) return false;
+  if (els.some(e => e.parentNode !== row)) return false;
+  for (let i = 0; i < els.length - 1; i++) {
+    const cur = els[i], nxt = els[i + 1];
+    if (cur.nextElementSibling !== nxt) row.insertBefore(nxt, cur.nextElementSibling);
+  }
+  return true;
+}
+
 function krMonth(ym){
   const p = String(ym || "").split("-");
   if (p.length < 2 || !p[1]) return String(ym || "");
@@ -2728,21 +3850,7 @@ function renderCurrent(){
   const t = calcTotals();
   const pieSlices = allocationSlices(false);
 
-  const base = Math.max(1, t.liquid);
-  const goldAmt = sumItemsByKeywords(["금 현물", "골드바", "금 ETF", "KRX 금"]);
-  const usdAmt = sumItemsByKeywords(["달러", "미국채", "채권"]);
-  const jpyAmt = sumItemsByKeywords(["엔화"]);
-  const reitAmt = sumItemsByKeywords(["리츠"]);
-  const tg = getTargets();
-  const rebRows = [
-    { key:"won", cat:"원화", sub:"비상금 CMA/예금 · 그외 기타 현금성", cur:t.jc + t.sc, tgt:tg.won/100, color:"var(--donut-1)" },
-    { key:"div", cat:"배당", sub:"부부 배당 총액", cur:t.div, tgt:tg.div/100, color:"var(--donut-2)" },
-    { key:"usd", cat:"달러 합", sub:"달러 RP · 미국채 ETF", cur:usdAmt, tgt:tg.usd/100, color:"var(--donut-3)" },
-    { key:"jpy", cat:"엔화 RP", sub:"엔화 RP", cur:jpyAmt, tgt:tg.jpy/100, color:"var(--donut-5)" },
-    { key:"gold", cat:"골드 합", sub:"금 현물 · 골드바", cur:goldAmt, tgt:tg.gold/100, color:"var(--donut-4)" },
-    { key:"reit", cat:"리츠", sub:"리츠 미국부동산", cur:reitAmt, tgt:tg.reit/100, color:"var(--donut-3)" },
-    { key:"coin", cat:"코인", sub:"가상자산 및 예수금", cur:t.coin, tgt:tg.coin/100, color:"var(--donut-4)" }
-  ];
+  const { rows: rebRows, base, tg } = getRebRows(t);
   const rebSumCur = rebRows.reduce((s,r)=>s+r.cur,0);
   const rebSumNeed = rebRows.reduce((s,r)=>s+(base*r.tgt - r.cur),0);
   const rebSumTgt = rebRows.reduce((s,r)=>s+r.tgt,0);
@@ -2760,6 +3868,7 @@ function renderCurrent(){
     <section class="card">
       <div class="card-head">
         <h2 class="card-title">${pbIcon("scale")}<span>적정 비중 비교 (차/부동산 제외)</span></h2>
+        <button type="button" class="reb-add-open" id="rebAddOpenBtn" aria-haspopup="dialog" aria-label="추가 투자 배분 계산기 열기"><svg class="reb-add-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><rect x="7.5" y="6" width="9" height="3.5" rx="0.8"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg><span>추가 투자 배분 계산기</span></button>
       </div>
       <div class="reb-head"><span>종류 · 세부</span><span>현재</span><span>기준</span><span>추가 필요</span></div>
       ${rebRows.map(r=>{
@@ -2922,6 +4031,12 @@ function renderCurrent(){
       openRebTgtModal(btn.dataset.tkey, btn.dataset.tcat, btn.closest(".reb-tgt-wrap").querySelector(".num").textContent.trim());
     });
   });
+
+  // v78 · 추가 투자 배분 계산기 — 카드 헤더 PB 버튼 → 모달
+  {
+    const addOpenBtn = body.querySelector("#rebAddOpenBtn");
+    if (addOpenBtn) addOpenBtn.addEventListener("click", openRebAddModal);
+  }
 
   // Bind group items
   body.querySelectorAll("[data-gi]").forEach(inp=>{
@@ -3118,6 +4233,7 @@ function renderAnnual(){
       <div class="card-head"><h2 class="card-title">${pbIcon("trending-up")}<span>자본·순 현금자본 추이</span></h2></div>
       ${lineChartSVG(sorted)}
     </section>
+    ${renderGoalSimCardHTML()}
     <section class="card">
       <div class="card-head"><h2 class="card-title">${pbIcon("layers")}<span>연간 시트</span></h2><span class="card-meta">최신순 · 만/억 단위</span></div>
       <div class="pb-scroll-hint" aria-hidden="true"><svg class="pb-hint-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg><span>좌우로 밀어 전체 보기</span></div>
@@ -3180,6 +4296,7 @@ function renderAnnual(){
     state.annual = state.annual.filter(x=>x.ym!==btn.dataset.delYm);
     save(); renderAnnual(); toast(`${btn.dataset.delYm} 기록 삭제됨`);
   }));
+  bindGoalSimUi();
 }
 
 let dragInfo = null;
@@ -3367,6 +4484,7 @@ function renderDividend(){
   const moDiv = state.annDiv / 12;
   const pct = coverTarget > 0 ? Math.min(999, moDiv/coverTarget*100) : 0;
   const gap = Math.max(0, coverTarget - moDiv);
+  const coverEta = calcDivCover100();
 
   const annSorted = [...state.annual].sort((a,b)=>String(a.ym).localeCompare(String(b.ym)));
   let cumMoDiv = 0;
@@ -3406,42 +4524,9 @@ function renderDividend(){
     ${histOldN ? `<div class="hist-more-wrap" id="divHistMoreWrap"><button type="button" class="btn btn-sm hist-more-btn" id="divHistMoreBtn" data-old="${histOldN}">이전 ${histOldN}개월 펼치기 ${pbIcon("chevron-down","pb-ic-sm")}</button></div>` : ""}
   ` : `<p class="card-note" style="margin:6px 0 0">아직 반영된 월별 기록이 없습니다. <b>현재 탭 → 매월 1일 작성 → 전체 자산 입력 후 연간추이 반영</b>을 누르면 배당 내역이 이곳에 자동 누적됩니다.</p>`;
 
-  // Auto-derive rule from actual monthly dividend history (newest = base month, projection rolls 1 year ahead per row)
-  const latestRec = annSorted.length ? annSorted[annSorted.length - 1] : null;
-  const firstRec = annSorted.length ? annSorted[0] : null;
-  let autoStartYear = state.sim.startYear || 2027;
-  let autoBaseMonth = "12";
-  let basePrin = 0;
-  let baseEval = 0;
-  let autoMonthlyAdd = state.sim.annual / 12;
-  let autoRatePct = state.sim.rate;
-  let ruleBasisTxt = "기본 설정값 기준";
-
-  if (latestRec) {
-    const ymStr = String(latestRec.ym || "2026-12");
-    const latestYr = Number(ymStr.slice(0, 4)) || 2026;
-    autoBaseMonth = ymStr.slice(5, 7) || "12";
-    autoStartYear = latestYr + 1;
-    basePrin = num(latestRec.krBuy);
-    // Keep base and yield strictly consistent on cost basis (Yield on Cost) so starting annual dividend matches actual latest annDiv exactly
-    baseEval = basePrin > 0 ? basePrin : num(latestRec.div);
-    const latestYrDiv = num(latestRec.annDiv);
-    if (basePrin > 0 && latestYrDiv > 0) autoRatePct = latestYrDiv / basePrin * 100;
-    else if (num(latestRec.div) > 0 && latestYrDiv > 0) {
-      baseEval = num(latestRec.div);
-      autoRatePct = latestYrDiv / baseEval * 100;
-    }
-
-    if (annSorted.length >= 2) {
-      const ymdToMonths = s => { const p = String(s || "").split("-"); return (Number(p[0]) || 0) * 12 + (Number(p[1]) || 0); };
-      const monthsDiff = ymdToMonths(latestRec.ym) - ymdToMonths(firstRec.ym);
-      const prinGrowth = num(latestRec.krBuy) - num(firstRec.krBuy);
-      autoMonthlyAdd = (monthsDiff > 0 && prinGrowth > 0) ? prinGrowth / monthsDiff : state.sim.annual / 12;
-      ruleBasisTxt = `${latestRec.ym} 기준 · 매입원금 ${shortWon(basePrin)}원 출발 · 월 매입 +${shortWon(Math.round(autoMonthlyAdd))}원 · 매입금 대비 연 ${autoRatePct.toFixed(2)}% (세전, 시세차익 제외)`;
-    } else {
-      ruleBasisTxt = `${latestRec.ym} 기준 · 매입원금 ${shortWon(basePrin)}원 출발 · 월 매입 ${shortWon(Math.round(autoMonthlyAdd))}원 · 매입금 대비 연 ${autoRatePct.toFixed(2)}% (세전, 시세차익 제외)`;
-    }
-  }
+  // Auto-derive rule from actual monthly dividend history — v78: 공통 함수(getDivAutoRule)로 분리 · 배당 커버 100% 역산과 공유
+  const rule = getDivAutoRule();
+  const { latestRec, firstRec, autoStartYear, autoBaseMonth, basePrin, baseEval, autoMonthlyAdd, autoRatePct, ruleBasisTxt } = rule;
 
   // Monthly compounding 10-year forecast table (each row = 1 year from latest month)
   const autoRows = [];
@@ -3485,7 +4570,7 @@ function renderDividend(){
         <div class="cover-k"><span>달성률</span><b class="num" style="color:var(--sky)">${pct.toFixed(1)}%</b></div>
       </div>
       <div class="reb-bar-bg" style="height:10px"><div class="reb-bar-fill pb-cover-fill" style="width:${Math.min(100,pct)}%;background:linear-gradient(90deg,var(--chart-1),var(--accent-primary))"></div></div>
-      <p class="card-note">${gap>0?`월 ${won(gap)}이 더 있으면 고정지출과 생활비를 배당으로 모두 커버합니다.`:`${pbIcon("sparkles","pb-ic-inline")} 이미 배당만으로 고정지출과 생활비를 100% 커버하고 있어요!`}</p>
+      <div class="cover-eta-wrap" id="divCoverEta">${coverEtaLineHTML(coverEta, { withGap:true, gap:gap })}</div>
     </section>
 
     <section class="card">
@@ -3854,7 +4939,7 @@ function isShareCanceled(err){
   const m = String((err && (err.message || err.error || err)) || "");
   return /cancel/i.test(m);
 }
-async function saveBackupBlob(blob, fname){
+async function saveBackupBlob(blob, fname, dialogTitle){
   // 안드로이드 앱(WebView)에서는 Blob + <a download> 다운로드가 동작하지 않는다.
   // 앱 캐시에 파일을 쓰고 안드로이드 공유 창을 띄워 '파일 저장'·Drive·카톡 등으로 보낼 수 있게 한다.
   if (isNativeCapacitor()) {
@@ -3867,7 +4952,7 @@ async function saveBackupBlob(blob, fname){
       uri = got && got.uri;
     }
     if (!uri) throw new Error("파일 경로를 만들지 못했어요");
-    await Plugins.Share.share({ title: fname, files: [uri], dialogTitle: "백업 파일 저장 · 공유" });
+    await Plugins.Share.share({ title: dialogTitle || fname, files: [uri], dialogTitle: dialogTitle || "백업 파일 저장 · 공유" });
     return { native: true };
   }
   // PWA(브라우저): 기존 Blob + <a download> 다운로드
@@ -4115,6 +5200,7 @@ function renderDashboard(){
   const coverTarget = ex.fixed + ex.life;
   const moDiv = state.annDiv / 12;
   const coverPct = coverTarget > 0 ? Math.min(999, moDiv / coverTarget * 100) : 0;
+  const coverEta = calcDivCover100();
   const barW = Math.min(100, coverPct);
   const gDash = (Math.min(100, coverPct) / 100 * 440).toFixed(1);
 
@@ -4194,7 +5280,7 @@ function renderDashboard(){
           <div class="dash-cover">
             <div class="dash-cover-top"><b class="num">${coverPct.toFixed(1)}%</b><span>월 고정+생활비 대비</span></div>
             <div class="dash-cover-track"><div class="dash-cover-fill" style="width:${Math.max(2, Math.min(100, coverPct)).toFixed(1)}%"></div></div>
-            <p class="dash-cover-note">${coverTarget - moDiv > 0 ? "배당만으로는 고정지출과 생활비를 아직 다 메우지 못합니다." : `${pbIcon("sparkles","pb-ic-inline")} 배당만으로 고정지출과 생활비를 100% 커버하고 있어요!`}</p>
+            <div class="dash-cover-eta" id="dashCoverEta">${coverEtaLineHTML(coverEta, { center:true })}</div>
           </div>
           <div class="dash-goal-eq">
             <div class="dash-mini"><span>연 예상 배당</span><b class="num">${won(state.annDiv)}</b></div>
@@ -4212,6 +5298,28 @@ function renderDashboard(){
     btn.addEventListener("click", ()=>{ activeTab = btn.dataset.jump; render(); wbScrollTopInstant(); });
   });
   equalizeDashCards();
+  wbFitDashCoverEta();
+}
+
+/* v78 · 자산 요약 배당 커버 1줄 보정 — 문구가 길어졌을 때만 글자를 줄여 넘침 없이 1줄 유지 */
+function wbFitDashCoverEta(){
+  const wrap = document.getElementById("dashCoverEta");
+  if (!wrap) return;
+  const line = wrap.querySelector(".cover-eta-line");
+  if (!line) return;
+  line.style.fontSize = "";
+  if (line.getAttribute("data-cover-eta") !== "eta") return;
+  const avail = wrap.clientWidth;
+  if (!(avail > 0)) return;
+  const rng = document.createRange();
+  let fs = parseFloat(getComputedStyle(line).fontSize) || 11.5;
+  for (let i = 0; i < 12 && fs > 7; i++) {
+    rng.selectNodeContents(line);
+    const w = rng.getBoundingClientRect().width;
+    if (!(w > avail + 0.25)) break;
+    fs = Math.max(7, fs * (avail / w) * 0.99);
+    line.style.fontSize = fs.toFixed(2) + "px";
+  }
 }
 
 function equalizeDashCards(){
@@ -4311,6 +5419,7 @@ function resetAllDataToZero(){
   state.expAccounts.forEach(a => (a.items || []).forEach(it => { it.val = 0; }));
   state.salary.forEach(r => { r.base = 0; r.reg = 0; r.irreg = 0; });
   state.sim = { annual: 0, rate: 8, startYear: Number((state.baseMonth || "2026-12").slice(0,4)) || 2026, years: 5 };
+  state.goalSim = { target: 0, monthly: null, rate: 6 };
   save();
   activeTab = "dashboard";
   render();
@@ -4495,6 +5604,7 @@ function buildRestoredState(raw){
     closeMonth,
     krBuy: restoreNum(src.krBuy),
     annDiv: restoreNum(src.annDiv),
+    goalSim: normalizeGoalSim(src.goalSim),
     groups,
     plans: Array.isArray(src.plans) ? src.plans.filter(p => p && typeof p === "object" && !Array.isArray(p)) : [],
     memo: typeof src.memo === "string" ? src.memo : "",
@@ -4505,6 +5615,8 @@ function buildRestoredState(raw){
     salaryNote: typeof src.salaryNote === "string" ? src.salaryNote : "",
     targets: normalizeTargets(src.targets)
   });
+  /* 구버전 백업에 남아 있던 1회성 계산기 입력값(addInvestAmt)은 복원 시 조용히 무시 */
+  if (Object.prototype.hasOwnProperty.call(out, "addInvestAmt")) delete out.addInvestAmt;
   return { ok: true, state: out };
 }
 function setRestoreMsg(text, kind){
@@ -4682,6 +5794,8 @@ document.getElementById("themeBtn").addEventListener("click", ()=>{
   syncThemeColor(true);
 });
 
+wbCertInit();
+rebAddModalInit();
 render();
 </script>
 <div id="wbLock" role="dialog" aria-modal="true" aria-label="웰스보드 잠금 화면">
@@ -5759,6 +6873,7 @@ render();
 
     // 🔑 잠금 비밀번호(PIN) UI 연결
     setupPinUi(lockEl);
+    if (typeof wbEnsureHeaderOrder === "function") wbEnsureHeaderOrder();
 
     var form = byId("wbLockForm");
     if (form) {

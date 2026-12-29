@@ -557,10 +557,11 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 }
 </style>
 <meta name="theme-color" content="#090B0F">
+<script>try{if(localStorage.getItem("fp_theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#F3F5F8");}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=72">
+<link rel="manifest" href="./manifest.webmanifest?v=73">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -4619,9 +4620,41 @@ jsonBackupBtn.addEventListener("click", exportJsonBackup);
 document.getElementById("snapClose").addEventListener("click", ()=>document.getElementById("snapModal").classList.remove("open"));
 document.getElementById("snapModal").addEventListener("click", e=>{ if (e.target.id==="snapModal") e.target.classList.remove("open"); });
 
-function syncThemeColor(){
-  const m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute("content", document.documentElement.getAttribute("data-theme")==="light" ? "#F3F5F8" : "#090B0F");
+function syncThemeColor(force){
+  const color = document.documentElement.getAttribute("data-theme")==="light" ? "#F3F5F8" : "#090B0F";
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  if (force) {
+    // 크롬/폴더블이 상태바를 강제로 다시 그리도록 기존 메타 노드를 새 노드로 교체
+    for (let i = 0; i < metas.length; i++) metas[i].remove();
+    const nm = document.createElement("meta");
+    nm.setAttribute("name", "theme-color");
+    nm.setAttribute("content", color);
+    document.head.appendChild(nm);
+    return;
+  }
+  if (!metas.length) {
+    const nm = document.createElement("meta");
+    nm.setAttribute("name", "theme-color");
+    nm.setAttribute("content", color);
+    document.head.appendChild(nm);
+    return;
+  }
+  for (let i = 0; i < metas.length; i++) {
+    metas[i].setAttribute("content", color);
+    if (i > 0) metas[i].remove();
+  }
+}
+let __wbThemeColorT = 0;
+function syncThemeColorSoon(){
+  clearTimeout(__wbThemeColorT);
+  __wbThemeColorT = setTimeout(()=>{ __wbThemeColorT = 0; syncThemeColor(true); }, 150);
+}
+window.addEventListener("resize", syncThemeColorSoon, { passive: true });
+window.addEventListener("orientationchange", syncThemeColorSoon, { passive: true });
+window.addEventListener("pageshow", syncThemeColorSoon, { passive: true });
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState === "visible") syncThemeColorSoon(); });
+if (window.visualViewport && typeof window.visualViewport.addEventListener === "function") {
+  window.visualViewport.addEventListener("resize", syncThemeColorSoon, { passive: true });
 }
 const savedTheme = localStorage.getItem("fp_theme") || "dark";
 if (savedTheme === "light") { document.documentElement.setAttribute("data-theme","light"); document.getElementById("themeBtn").innerHTML = pbIcon("moon"); }
@@ -4630,7 +4663,7 @@ document.getElementById("themeBtn").addEventListener("click", ()=>{
   const isLight = document.documentElement.getAttribute("data-theme")==="light";
   if (isLight) { document.documentElement.removeAttribute("data-theme"); localStorage.setItem("fp_theme","dark"); document.getElementById("themeBtn").innerHTML=pbIcon("sun"); }
   else { document.documentElement.setAttribute("data-theme","light"); localStorage.setItem("fp_theme","light"); document.getElementById("themeBtn").innerHTML=pbIcon("moon"); }
-  syncThemeColor();
+  syncThemeColor(true);
 });
 
 render();

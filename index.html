@@ -556,11 +556,11 @@ html[data-theme="light"] .license-footer .lc-red{color:#dc2626}
 }
 </style>
 <meta name="theme-color" content="#090B0F">
-<script>try{if(localStorage.getItem("fp_theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#FFFFFF");}}catch(e){}</script>
+<script>try{if(localStorage.getItem("fp_theme")==="light"){document.documentElement.setAttribute("data-theme","light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#F3F5F8");}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="웰스보드">
-<link rel="manifest" href="./manifest.webmanifest?v=76">
+<link rel="manifest" href="./manifest.webmanifest?v=77">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-v66-blue.png">
 <link rel="apple-touch-icon" href="./icon-192-v66-blue.png">
 <style id="wbLockCss">
@@ -2652,7 +2652,7 @@ function updateHeader(){
     if (!prev) { el.innerHTML = ""; return; }
     const diff = cur - old;
     const pct = old !== 0 ? (diff / Math.abs(old) * 100) : 0;
-    const cls = diff === 0 ? "flat" : (diff > 0 ? "dn" : "neg-blue");
+    const cls = diff === 0 ? "flat" : (diff < 0 ? (invertGood ? "up" : "dn") : (invertGood ? "dn" : "up"));
     const sym = diff === 0 ? "▲" : (diff > 0 ? "▲" : "▼");
     const dStr = Math.abs(diff) >= 1e4 ? `${Math.round(Math.abs(diff)/1e4).toLocaleString("ko-KR")}만원` : `${won(Math.abs(diff))}`;
     const pStr = old !== 0 ? ` (${diff>=0?"+":""}${pct.toFixed(1)}%)` : "";
@@ -4247,7 +4247,7 @@ function render(){
 }
 
 let __wbRszT;
-window.addEventListener("resize", ()=>{ clearTimeout(__wbRszT); __wbRszT = setTimeout(()=>{ if (activeTab === "dashboard" && typeof renderDashboard === "function") renderDashboard(); }, 180); });
+window.addEventListener("resize", ()=>{ clearTimeout(__wbRszT); __wbRszT = setTimeout(()=>{ if (activeTab === "dashboard" && typeof renderDashboard === "function") renderDashboard(); else if (activeTab === "annual" && typeof renderAnnual === "function") renderAnnual(); }, 180); });
 /* v71 · 탭 전환 시 새 탭 맨 위로 즉시 이동 (html{scroll-behavior:smooth} 영향 없이 바로) */
 function wbScrollTopInstant(){
   if (!(window.scrollY > 0 || (window.pageYOffset || 0) > 0)) return;
@@ -4637,7 +4637,7 @@ document.getElementById("snapClose").addEventListener("click", ()=>document.getE
 document.getElementById("snapModal").addEventListener("click", e=>{ if (e.target.id==="snapModal") e.target.classList.remove("open"); });
 
 function syncThemeColor(force){
-  const color = document.documentElement.getAttribute("data-theme")==="light" ? "#FFFFFF" : "#090B0F";
+  const color = document.documentElement.getAttribute("data-theme")==="light" ? "#F3F5F8" : "#090B0F";
   const metas = document.querySelectorAll('meta[name="theme-color"]');
   if (force) {
     // 크롬/폴더블이 상태바를 강제로 다시 그리도록 기존 메타 노드를 새 노드로 교체
